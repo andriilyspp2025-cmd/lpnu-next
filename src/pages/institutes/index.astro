@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
+import { getCms } from '@/lib/cms/adapter';
+const institutes = await getCms().getInstitutes();
 ---
 
 <BaseLayout
@@ -23,5 +25,5 @@ import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
       { label: 'Структура університету (lpnu.ua)', href: 'https://lpnu.ua/systema-upravlinnia-iakistiu/struktura-universytetu', external: true }
     ]}
   />
-  <InstituteIndex client:load locale="uk" showSearch={true} useDirectoryUrls={true} />
+  <InstituteIndex client:load locale="uk" institutes={institutes} showSearch={true} useDirectoryUrls={true} />
 </BaseLayout>

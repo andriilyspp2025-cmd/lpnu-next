@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { PROGRAMS, type DegreeLevel, type StudyForm } from '@/data/programs';
-  import { INSTITUTES } from '@/lib/data/institutes';
+  import type { DegreeLevel, EducationalProgram, InstituteItem, StudyForm } from '@/lib/cms/types';
   import type { Locale } from '@/lib/i18n/navigation';
 
-  let { locale }: { locale: Locale } = $props();
+  let { locale, programs, institutes }: { locale: Locale; programs: EducationalProgram[]; institutes: InstituteItem[] } = $props();
   let degree = $state<'all' | DegreeLevel>('all');
   let form = $state<'all' | StudyForm>('all');
   let institute = $state<string>('all');
@@ -22,7 +21,7 @@
 
   let filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    return PROGRAMS.filter((p) => {
+    return programs.filter((p) => {
       if (degree !== 'all' && p.degree !== degree) return false;
       if (form !== 'all' && !p.forms.includes(form)) return false;
       if (institute !== 'all' && p.instituteSlug !== institute) return false;
@@ -38,7 +37,7 @@
   });
 
   function instName(slug: string): string {
-    const found = INSTITUTES.find((i) => i.slug === slug);
+    const found = institutes.find((i) => i.slug === slug);
     return found ? (uk ? found.acronymUk : found.acronymEn) : slug;
   }
 
@@ -72,7 +71,7 @@
       />
       <select bind:value={institute} aria-label={uk ? 'Фільтр за інститутом' : 'Filter by institute'} class="min-h-[44px] px-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
         <option value="all">{uk ? 'Усі інститути (17)' : 'All institutes (17)'}</option>
-        {#each INSTITUTES as inst}
+        {#each institutes as inst}
           <option value={inst.slug}>{uk ? `${inst.acronymUk} — ${inst.nameUk}` : `${inst.acronymEn} — ${inst.nameEn}`}</option>
         {/each}
       </select>
@@ -98,7 +97,7 @@
         <div aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[var(--brand-brass-light)] transition-all duration-300 ease-editorial" style={`width: ${barWidth}px; transform: translateX(${barLeft}px);`}></div>
       </div>
       <div class="text-[0.875rem] font-medium text-[var(--ink-muted)] tabular-nums pb-2">
-        {filtered.length} / {PROGRAMS.length}
+        {filtered.length} / {programs.length}
       </div>
     </div>
 

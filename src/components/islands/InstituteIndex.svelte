@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { INSTITUTES, type InstituteCategory } from '@/lib/data/institutes';
+  import type { InstituteCategory, InstituteItem } from '@/lib/cms/types';
   import type { Locale } from '@/lib/i18n/navigation';
 
   interface Props {
     locale: Locale;
+    institutes: InstituteItem[];
     showSearch?: boolean;
     useDirectoryUrls?: boolean;
   }
 
-  let { locale, showSearch = false, useDirectoryUrls = false }: Props = $props();
+  let { locale, institutes, showSearch = false, useDirectoryUrls = false }: Props = $props();
   let filter = $state<'all' | InstituteCategory>('all');
   let query = $state('');
   let tabEls = $state<Record<string, HTMLButtonElement | null>>({});
@@ -26,7 +27,7 @@
 
   let visibleInstitutes = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    return INSTITUTES.filter((item) => {
+    return institutes.filter((item) => {
       if (filter !== 'all' && item.category !== filter) return false;
       if (!q) return true;
       return (
@@ -73,7 +74,7 @@
         </p>
       </div>
       <div class="text-[0.9375rem] font-medium text-[var(--ink-muted)] tabular-nums">
-        {visibleInstitutes.length} / {INSTITUTES.length}
+        {visibleInstitutes.length} / {institutes.length}
       </div>
     </div>
 

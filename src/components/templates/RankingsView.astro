@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
-import { RANKING_ENTRIES } from '@/data/pages';
+import { getCms } from '@/lib/cms/adapter';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 const { locale } = Astro.props;
 const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
+const rankings = await getCms().getRankings();
 ---
 
 <BaseLayout
@@ -48,7 +49,7 @@ const pre = uk ? '' : '/en';
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border-hairline)] text-[0.9375rem]">
-            {RANKING_ENTRIES.map((r) => (
+            {rankings.map((r) => (
               <tr class="hover:bg-[var(--surface-canvas)] transition-colors">
                 <td class="p-4 font-semibold text-[var(--ink-primary)]">{uk ? r.systemUk : r.systemEn}</td>
                 <td class="p-4 tabular-nums text-[var(--ink-secondary)]">{r.year}</td>

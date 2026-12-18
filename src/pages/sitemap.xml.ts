@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
-import { INSTITUTE_DETAILS } from '@/data/institutes-detail';
-import { NEWS_ITEMS } from '@/data/news-full';
+import { getCms } from '@/lib/cms/adapter';
 
 interface SitemapPair {
   uk: string;
@@ -50,11 +49,13 @@ function entryXml(loc: string, ukUrl: string, enUrl: string): string {
   ].join('\n');
 }
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
+  const cms = getCms();
+  const [instituteDetails, newsItems] = await Promise.all([cms.getInstituteDetails(), cms.getNews()]);
   const origin = site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
   const pairs: SitemapPair[] = [...STATIC_PAIRS];
 
-  for (const inst of INSTITUTE_DETAILS) {
+  for (const inst of instituteDetails) {
     pairs.push({ uk: `/institutes${inst.slug}`, en: `/en/institutes${inst.slug}` });
     for (const dept of inst.departments) {
       if (dept.slug) {
@@ -66,7 +67,7 @@ export const GET: APIRoute = ({ site }) => {
     }
   }
 
-  for (const item of NEWS_ITEMS) {
+  for (const item of newsItems) {
     pairs.push({ uk: `/news/${item.slug}`, en: `/en/news/${item.slug}` });
   }
 

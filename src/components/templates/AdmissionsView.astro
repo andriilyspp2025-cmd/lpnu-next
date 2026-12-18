@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import NmtCalculator from '@/components/islands/NmtCalculator.svelte';
+import { getCms } from '@/lib/cms/adapter';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 const { locale } = Astro.props;
 const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
+const nmtRules = await getCms().getNmtRules();
 
 const steps = [
   { num: '01', href: `${pre}/programs`, ext: false, title: uk ? 'Вибір програми та розрахунок НМТ' : 'Choose a track & estimate NMT', desc: uk ? 'Перегляньте каталог спеціальностей і розрахуйте конкурсний бал нижче.' : 'Compare degree programs and estimate your competitive score below.' },
@@ -70,7 +72,7 @@ const docs2026 = [
         ))}
       </div>
 
-      <NmtCalculator client:load locale={locale} />
+      <NmtCalculator client:load locale={locale} rules={nmtRules} />
 
       <div class="grid md:grid-cols-3 gap-4">
         {docs2026.map((d) => (

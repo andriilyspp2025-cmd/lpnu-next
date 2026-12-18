@@ -1,10 +1,10 @@
 ---
 import InstitutePageView from '@/components/templates/InstitutePageView.astro';
 import NotFoundView from '@/components/templates/NotFoundView.astro';
-import { getInstituteDetail } from '@/data/institutes-detail';
+import { getCms } from '@/lib/cms/adapter';
 
 const { slug = '' } = Astro.params;
-const institute = getInstituteDetail(slug);
+const institute = await getCms().getInstituteBySlug(slug);
 if (!institute) Astro.response.status = 404;
 ---
 

@@ -1,9 +1,9 @@
 ---
 import NewsArticleView from '@/components/templates/NewsArticleView.astro';
 import NotFoundView from '@/components/templates/NotFoundView.astro';
-import { getNewsArticle } from '@/data/news-full';
+import { getCms } from '@/lib/cms/adapter';
 
-const article = getNewsArticle(Astro.params.slug ?? '');
+const article = await getCms().getNewsBySlug(Astro.params.slug ?? '');
 if (!article) {
   Astro.response.status = 404;
 }

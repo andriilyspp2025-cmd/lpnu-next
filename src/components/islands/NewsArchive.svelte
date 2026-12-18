@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { NEWS_ITEMS, type NewsCategory } from '@/data/news-full';
+  import type { FullNewsItem, NewsCategory } from '@/lib/cms/types';
   import type { Locale } from '@/lib/i18n/navigation';
 
-  let { locale }: { locale: Locale } = $props();
+  let { locale, items }: { locale: Locale; items: FullNewsItem[] } = $props();
   let filter = $state<'all' | NewsCategory>('all');
   let tabEls = $state<Record<string, HTMLButtonElement | null>>({});
   let barLeft = $state(0);
@@ -18,7 +18,7 @@
     { id: 'students' as const, label: uk ? 'Студентство' : 'Students' }
   ]);
 
-  let visible = $derived(filter === 'all' ? NEWS_ITEMS : NEWS_ITEMS.filter((n) => n.category === filter));
+  let visible = $derived(filter === 'all' ? items : items.filter((n) => n.category === filter));
 
   function syncUnderline() {
     const el = tabEls[filter];
