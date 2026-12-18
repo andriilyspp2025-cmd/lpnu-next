@@ -1,0 +1,95 @@
+---
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+
+const copy = {
+  eyebrow: uk ? 'ЗАСНОВАНО 1816 · ЛЬВІВ · 49.8355° N 24.0144° E' : 'FOUNDED 1816 · LVIV · 49.8355° N 24.0144° E',
+  h1: uk ? 'Національний університет «Львівська політехніка»' : 'Lviv Polytechnic National University',
+  lead: uk
+    ? 'Провідна інженерна та наукова школа України: 17 інститутів, 32 651 здобувач освіти, сучасні дослідження та безбар’єрні цифрові сервіси.'
+    : 'Ukraine’s leading engineering and research university: 17 institutes, 32,651 students, modern research labs, and accessible digital services.',
+  heroAlt: uk
+    ? 'Головний корпус Національного університету «Львівська політехніка» з колонадою та написом LITTERIS ET ARTIBUS на вул. Степана Бандери, 12'
+    : 'Main Building of Lviv Polytechnic National University on 12 Stepana Bandery Street, Lviv',
+  roles: uk
+    ? [
+        { label: 'Вступнику', href: '/vstupnyku' },
+        { label: 'Студенту', href: 'https://student.lpnu.ua', external: true },
+        { label: 'Працівнику', href: '/pratsivnyku' },
+        { label: 'Випускнику', href: '/vypusknyku' }
+      ]
+    : [
+        { label: 'Applicants', href: '/en/vstupnyku' },
+        { label: 'Students', href: 'https://student.lpnu.ua', external: true },
+        { label: 'Staff', href: '/en/staff' },
+        { label: 'Alumni', href: '/en/alumni' }
+      ],
+  kpis: uk
+    ? [
+        { value: '1816', label: 'Рік заснування університету' },
+        { value: '17', label: 'Навчально-наукових інститутів' },
+        { value: '32 651', label: 'Здобувачів освіти (01.01.2026)' },
+        { value: '#3 в Україні', label: 'Times Higher Education WUR 2027' }
+      ]
+    : [
+        { value: '1816', label: 'Year founded in Lviv' },
+        { value: '17', label: 'Academic & research institutes' },
+        { value: '32,651', label: 'Enrolled students (Jan 2026)' },
+        { value: '#3 in Ukraine', label: 'Times Higher Education WUR 2027' }
+      ]
+};
+---
+
+<section class="relative bg-[var(--surface-obsidian)] text-white overflow-hidden border-b border-[var(--border-hairline)]">
+  <img
+    src="/images/lpnu-main-building.jpg"
+    alt={copy.heroAlt}
+    width="1920"
+    height="1282"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover object-[center_38%]"
+  />
+  <div class="absolute inset-0" style="background: var(--scrim-hero);" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-[1440px] mx-auto px-[var(--gutter)] py-14 lg:py-20">
+    <p class="font-mono-tech text-xs font-bold tracking-wider text-[var(--ink-inverse)] mb-4 flex items-center gap-2.5">
+      <span class="inline-block w-7 h-0.5 bg-[var(--brand-ochre)]" aria-hidden="true"></span>
+      <span>{copy.eyebrow}</span>
+    </p>
+    <h1 class="font-display text-[clamp(1.95rem,3.8vw,3.5rem)] leading-[1.08] tracking-[-0.03em] font-bold m-0 mb-5 max-w-4xl text-white">
+      {copy.h1}
+    </h1>
+    <p class="text-lg text-[rgba(246,245,240,0.9)] max-w-2xl m-0 mb-8">{copy.lead}</p>
+
+    <nav aria-label={uk ? 'Швидкі переходи за ролями' : 'Role shortcuts'} class="flex flex-wrap gap-2.5">
+      {copy.roles.map((role) => (
+        <a
+          href={role.href}
+          target={role.external ? '_blank' : undefined}
+          rel={role.external ? 'noopener noreferrer' : undefined}
+          class="min-h-12 px-5 py-2.5 rounded-full border border-white/35 bg-[#0e1026]/75 text-white text-sm font-semibold no-underline inline-flex items-center gap-2 hover:bg-white hover:text-[#101324] transition-colors"
+        >
+          <span>{role.label}</span>
+          <span aria-hidden="true">{role.external ? '↗' : '→'}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 bg-[var(--surface-card)] text-[var(--ink-primary)] border-t border-[var(--border-hairline)]">
+    {copy.kpis.map((kpi) => (
+      <div class="p-5 border-r border-b border-[var(--border-hairline)]">
+        <div class="font-display text-[clamp(1.5rem,2.3vw,2.15rem)] font-bold tracking-tight text-[var(--brand-indigo)] leading-tight mb-1">
+          {kpi.value}
+        </div>
+        <div class="text-sm text-[var(--ink-secondary)] font-medium">{kpi.label}</div>
+      </div>
+    ))}
+  </div>
+</section>

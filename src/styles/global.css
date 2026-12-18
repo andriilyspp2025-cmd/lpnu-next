@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-stone: var(--surface-stone);
+  --color-obsidian: var(--surface-obsidian);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-indigo-brand: var(--brand-indigo);
+  --color-indigo-deep: var(--brand-indigo-deep);
+  --color-cobalt: var(--brand-cobalt);
+  --color-signal: var(--brand-signal);
+  --color-ochre: var(--brand-ochre);
+  --color-coral: var(--brand-coral);
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+[data-contrast='high'] [aria-pressed='true'],
+[data-contrast='high'] [aria-expanded='true'] {
+  color: #000000 !important;
+}

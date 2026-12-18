@@ -1,0 +1,44 @@
+---
+import type { BreadcrumbItem, Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  items: BreadcrumbItem[];
+}
+
+const { locale, items } = Astro.props;
+const ui = getUi(locale);
+const homeHref = locale === 'uk' ? '/' : '/en';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+
+const fullTrail: BreadcrumbItem[] = [{ label: ui.breadcrumbHome, href: homeHref }, ...items];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: fullTrail.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: `${siteUrl}${item.href}` } : {})
+  }))
+};
+---
+
+<nav aria-label={ui.breadcrumbLabel} class="border-b border-[var(--border-hairline)] bg-[var(--surface-card)]">
+  <ol class="max-w-[1440px] mx-auto px-[var(--gutter)] py-2.5 flex flex-wrap items-center gap-2 list-none m-0 text-sm">
+    {fullTrail.map((item, idx) => (
+      <li class="inline-flex items-center gap-2">
+        {idx > 0 && <span aria-hidden="true" class="text-[var(--ink-muted)]">/</span>}
+        {item.href && idx < fullTrail.length - 1 ? (
+          <a href={item.href} class="text-[var(--ink-secondary)] hover:text-[var(--brand-indigo)] no-underline hover:underline py-1">
+            {item.label}
+          </a>
+        ) : (
+          <span aria-current="page" class="font-semibold text-[var(--ink-primary)] py-1">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

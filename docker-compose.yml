@@ -1,0 +1,63 @@
+services:
+  astro:
+    build: .
+    container_name: lpnu-astro
+    restart: unless-stopped
+    env_file:
+      - .env.example
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4321
+      - MEILI_HOST=http://meilisearch:7700
+    depends_on:
+      - meilisearch
+      - valkey
+    networks:
+      - lpnu_net
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.12
+    container_name: lpnu-meilisearch
+    restart: unless-stopped
+    environment:
+      - MEILI_ENV=production
+      - MEILI_NO_ANALYTICS=true
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - lpnu_net
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: lpnu-valkey
+    restart: unless-stopped
+    volumes:
+      - valkey_data:/data
+    networks:
+      - lpnu_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: lpnu-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - astro
+    networks:
+      - lpnu_net
+
+networks:
+  lpnu_net:
+    driver: bridge
+
+volumes:
+  meili_data:
+  valkey_data:
+  caddy_data:
+  caddy_config:
