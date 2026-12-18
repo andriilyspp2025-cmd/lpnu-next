@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import SearchPage from '@/components/islands/SearchPage.svelte';
+import type { Locale } from '@/lib/i18n/navigation';
+import { searchSite } from '@/lib/search/meili';
+import { normalizeSearchType } from '@/lib/search/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+const query = (Astro.url.searchParams.get('q') ?? '').trim();
+const type = normalizeSearchType(Astro.url.searchParams.get('type'));
+const initialData = await searchSite({ query, locale, type, limit: 48 });
+const qSuffix = query ? `?q=${encodeURIComponent(query)}` : '';
+---
+
+<BaseLayout
+  locale={locale}
+  title={query
+    ? (uk ? `Пошук: ${query} | Львівська політехніка` : `Search: ${query} | Lviv Polytechnic`)
+    : (uk ? 'Пошук по порталу | Львівська політехніка' : 'Portal Search | Lviv Polytechnic')}
+  description={uk
+    ? 'Миттєвий пошук по інститутах, кафедрах, освітніх програмах, корпусах кампусу, новинах і сервісах НУ «Львівська політехніка».'
+    : 'Instant search across institutes, departments, degree programs, campus buildings, news, and services at Lviv Polytechnic.'}
+  canonicalPath={uk ? `/search${qSuffix}` : `/en/search${qSuffix}`}
+  alternatePath={uk ? `/en/search${qSuffix}` : `/search${qSuffix}`}
+  breadcrumbs={[{ label: uk ? 'Пошук' : 'Search' }]}
+  noindex={Boolean(query)}
+>
+  <PageHero
+    variant="stone"
+    eyebrow={uk ? 'Єдиний індекс університету' : 'Unified University Index'}
+    title={uk ? 'Пошук' : 'Search'}
+    italicAccent={uk ? 'по порталу' : 'Lviv Polytechnic'}
+    lead={uk
+      ? 'Знаходьте інститути, 125 кафедр, освітні програми, корпуси й гуртожитки кампусу, новини та цифрові сервіси.'
+      : 'Find institutes, 125 departments, degree programs, campus buildings and dormitories, news stories, and digital services.'}
+  />
+
+  <SearchPage
+    client:load
+    locale={locale}
+    initialQuery={query}
+    initialType={type}
+    initialData={initialData}
+  />
+</BaseLayout>

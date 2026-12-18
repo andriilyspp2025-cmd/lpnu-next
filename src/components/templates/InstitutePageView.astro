@@ -7,6 +7,7 @@ import InstituteSidebar from '@/components/sections/InstituteSidebar.astro';
 import { getCms } from '@/lib/cms/adapter';
 import type { InstituteDetail } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
+import { buildProgramsSchema } from '@/lib/seo/schema';
 
 interface Props {
   locale: Locale;
@@ -21,6 +22,8 @@ const pre = uk ? '' : '/en';
 const name = uk ? institute.nameUk : institute.nameEn;
 const acronym = uk ? institute.acronymUk : institute.acronymEn;
 const instPrograms = await getCms().getPrograms(institute.slug);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = instPrograms.length > 0 ? [buildProgramsSchema(origin, locale, instPrograms, [institute])] : undefined;
 const primaryPhone = institute.phones[0]?.number ?? '';
 const heroEmblem = institute.heroEmblem
   ? {
@@ -44,6 +47,7 @@ const heroEmblem = institute.heroEmblem
     { label: uk ? 'Інститути' : 'Institutes', href: `${pre}/institutes` },
     { label: acronym }
   ]}
+  schemas={schemas}
 >
   <PageHero
     variant="navy"

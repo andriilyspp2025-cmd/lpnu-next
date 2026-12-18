@@ -4,15 +4,15 @@ Target workspace: `d:\project\lpnu-next`. Goal: preserve **100% feature and URL 
 
 ---
 
-## 0. Current Inventory Snapshot (2026-12-18, `feat/phase-1-foundation` @ `3d77f85`)
+## 0. Current Inventory Snapshot (2026-12-18, `feat/phase-4-seo-geo-search`)
 
 | Phase | Completion | Implemented | Remaining |
 |---|---:|---|---|
-| **Phase 1: Foundation & Layout** | **~98%** | `Astro 5` + `Svelte 5` + `Tailwind v4`, `tokens.css`, `global.css`, `BaseLayout`, `Header`, `Footer`, `MegaMenu`, `AccessibilityPopover`, `src/middleware.ts`, `security.txt`, `Caddyfile`, `docker-compose.yml` | Add `external: true` (`target="_blank"`) for `security.txt` in Footer/Privacy; prune unused `@fontsource` fonts from `package.json` |
-| **Phase 2: Schema, CMS & Data** | **~65%** | Typed TS data (`institutes-detail.ts`, `departments-meta.ts`, `programs.ts`, `nmt-coefficients.ts`, `news-full.ts`, `pages*.ts`, `compliance.ts`), 15 SVG emblems, full `uk`/`en` parity | Add `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), campus buildings/FAQ datasets, tuition/quota fields |
-| **Phase 3: Pages & Islands** | **~85%** | `/` + `/en`, 17 institutes, 125 departments, `/programs`, `/admissions` + NMT calculator, `/news`, `/events`, `/rankings`, `/about`, `/memory`, 9 orgs, `/accessibility`, `/transparency`, `/privacy`, `/404` | `CampusMap.svelte`, sortable `RankingsTable.svelte`, admissions HTML `FAQ` accordion, 12 Erasmus+ project grid, `AVIF`/`WebP` optimization |
-| **Phase 4: Search, SEO, GEO & RAG** | **~35%** | `CommandPalette.svelte` (`Ctrl+K`), `robots.txt`, dynamic `sitemap.xml.ts` (350 URLs), `canonical`, `hreflang`, `og:*`, zero link loops (`audit-links.mjs`) | Lazy search payload / `Meilisearch` (`meili.ts`, `index-meili.ts`, `/search`), `src/lib/seo/schema.ts` (`JSON-LD` + `twitter:card`), `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json` |
-| **Phase 5: E2E, Cloud Run & Demo** | **~20%** | `scripts/audit-links.mjs` (350 routes, 58 live `lpnu.ua` checks), `impeccable detect`, `astro check`, manual browser QA | `tests/e2e/` (`Playwright` + `@axe-core/playwright`), CI workflow, Lighthouse `>= 95/100`, Cloud Run `Dockerfile` + `.dockerignore` + `/api/health`, live pitch demo |
+| **Phase 1: Foundation & Layout** | **100%** | `Astro 5` + `Svelte 5` + `Tailwind v4`, `tokens.css`, `global.css`, `BaseLayout`, `Header`, `Footer`, `MegaMenu`, `AccessibilityPopover`, `src/middleware.ts`, `security.txt` (`target="_blank"`), `Caddyfile`, `docker-compose.yml`, pruned unused fonts | — |
+| **Phase 2: Schema, CMS & Data** | **100%** | Unified `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), typed datasets (17 institutes, 125 departments, 66 campus facilities incl. all 47 official buildings & 19 active dorms, programs w/ tuition & quotas, NMT rules, 8 FAQs, 12 Erasmus+ projects, compliance) | — |
+| **Phase 3: Pages & Islands** | **100%** | `/` + `/en`, 17 institutes, 125 departments, `/programs`, `/admissions` + NMT calculator + FAQ accordion, Leaflet `CampusMap.svelte`, sortable `RankingsTable.svelte`, `ErasmusGrid.astro`, `AVIF`/`WebP` optimization, `/news`, `/events`, `/about`, `/memory`, 9 orgs, `/accessibility`, `/transparency`, `/privacy`, `/404` | — |
+| **Phase 4: Search, SEO, GEO & RAG** | **100%** | `src/lib/seo/schema.ts` (JSON-LD + `twitter:card` + `og:image:alt`), `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, `src/lib/search/{types,corpus,fallback,meili}.ts`, `scripts/index-meili.ts`, `/api/search.json`, `/search` (`/en/search`), lazy-fetched `CommandPalette.svelte`, `sitemap.xml.ts` | Live Meilisearch service deployment |
+| **Phase 5: E2E, Cloud Run & Demo** | **~20%** | `scripts/audit-links.mjs`, `impeccable detect`, `astro check`, browser QA | `tests/e2e/` (`Playwright` + `@axe-core/playwright`), CI workflow, Lighthouse `>= 95/100`, Cloud Run `Dockerfile` + `.dockerignore` + `/api/health`, live pitch demo |
 | **Phase 6: Live CMS & Cutover** | **0%** | — | VPN `Drupal 11 JSON:API` / `Payload CMS 3` + `PostgreSQL 17`, `33,507` URL migration + `301` map, webhooks, Cloudflare Strangler Fig |
 
 ### Branch Transition & Execution Order
@@ -55,22 +55,19 @@ flowchart LR
 
 ## 3. Execution Phases & Definitions of Done
 
-### Phase 1 (Week 1) — Foundation, Design System & Accessible Layout (~98% Done)
+### Phase 1 (Week 1) — Foundation, Design System & Accessible Layout (100% Done)
 - **Stack:** `astro@5`, `@astrojs/svelte`, `@astrojs/node`, `svelte@5`, `tailwindcss@4`, `@fontsource-variable/inter-tight`, `@fontsource/cormorant-garamond`, `@fontsource/ibm-plex-mono`, TS `strict`.
 - **Files:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `docker-compose.yml`, `Caddyfile`, `src/middleware.ts`, `public/.well-known/security.txt`, `src/styles/{tokens,global}.css`, `src/layouts/BaseLayout.astro`, `src/components/layout/{Header,Breadcrumbs,Footer}.astro`, `src/components/islands/{MegaMenu,AccessibilityPopover}.svelte`.
-- **Status:** `[x]` Build, `0px` mobile overflow, `A/A+/A++` (`100%/150%/200%`), High Contrast, focus-traps verified; `[ ]` add `target="_blank"` on `security.txt` footer/privacy link and prune unused legacy font packages.
+- **Status:** `[x]` Build, `0px` mobile overflow, `A/A+/A++` (`100%/150%/200%`), High Contrast, focus-traps verified; `[x]` `target="_blank"` on `security.txt` footer/privacy link and pruned unused legacy font packages.
 
-### Phase 2 (Weeks 1–2) — Typed Content Model, CMS Adapter & Seed Data (~65% In Progress)
-- **Done (`src/data/*.ts`):** Typed datasets for 17 institutes (`institutes-detail.ts`), 125 departments (`departments-meta.ts`), programs (`programs.ts`), 2026 NMT rules (`nmt-coefficients.ts`), news/events (`news-full.ts`), hubs/orgs (`pages.ts`, `pages-community.ts`), compliance (`compliance.ts`).
-- **Remaining:** `[ ]` Create `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`); `[ ]` add `CampusBuilding` and admissions `FaqItem` data + tuition/quota fields in `programs.ts`.
+### Phase 2 (Weeks 1–2) — Typed Content Model, CMS Adapter & Seed Data (100% Done)
+- **Done (`src/data/*.ts`, `src/lib/cms/`):** `[x]` `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`); `[x]` typed datasets for 17 institutes, 125 departments, 66 campus facilities (`campus.ts`), programs with tuition/quotas (`programs.ts`), 2026 NMT rules (`nmt-coefficients.ts`), 8 admissions FAQs (`faq.ts`), 12 Erasmus+ projects (`erasmus.ts`), news/events (`news-full.ts`), hubs/orgs (`pages.ts`, `pages-community.ts`), compliance (`compliance.ts`).
 
-### Phase 3 (Weeks 2–3) — Flagship Pages & Interactive Islands (~85% In Progress)
-- **Done:** Bilingual `/` + `/en`, `/admissions` (`/vstupnyku`, `NmtCalculator.svelte`), `/programs` (`ProgramCatalog.svelte`), 17 institutes (`/ikni`–`/miok` + `/institutes/[slug]`), 125 departments (`[deptSlug].astro`), `/about`, `/rankings`, `/news`, `/events`, `/science`, `/projects`, `/memory`, 9 community pages, `/accessibility`, `/transparency`, `/privacy`, `/404`.
-- **Remaining:** `[ ]` `CampusMap.svelte` (buildings, dorms, library, shelters); `[ ]` sortable `RankingsTable.svelte`; `[ ]` HTML FAQ section on `/admissions`; `[ ]` 12 `Erasmus+` project cards on `/projects`; `[ ]` `AVIF`/`WebP` image conversion.
+### Phase 3 (Weeks 2–3) — Flagship Pages & Interactive Islands (100% Done)
+- **Done:** `[x]` Bilingual `/` + `/en`, `/admissions` (`/vstupnyku`, `NmtCalculator.svelte`, `AdmissionsFaq.astro`), `/programs` (`ProgramCatalog.svelte`), 17 institutes + 125 departments, `/about`, `/rankings` (sortable `RankingsTable.svelte`), `/news`, `/events`, `/science`, `/projects` (`ErasmusGrid.astro`), `/memory`, 9 community pages, `/accessibility`, `/transparency`, `/privacy`, `/404`, Leaflet `CampusMap.svelte`, `AVIF`/`WebP` image optimization.
 
-### Phase 4 (Week 3) — Instant Search (`Meilisearch`), SEO, GEO & RAG API (~35% In Progress)
-- **Done:** `CommandPalette.svelte` (`Ctrl+K` across 17 institutes, 125 departments, programs, news, compliance), `robots.txt`, dynamic `src/pages/sitemap.xml.ts` (350 URLs), `canonical`, `hreflang` (`uk`, `en`, `x-default`), Open Graph tags.
-- **Remaining:** `[ ]` `src/lib/search/meili.ts`, `scripts/index-meili.ts`, `/search`, lazy-load search JSON (`institutes.js` trim); `[ ]` `src/lib/seo/schema.ts` (JSON-LD + `twitter:card`); `[ ]` `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`.
+### Phase 4 (Week 3) — Instant Search (`Meilisearch`), SEO, GEO & RAG API (100% Done)
+- **Done:** `[x]` `src/lib/search/{types,corpus,fallback,meili}.ts`, `scripts/index-meili.ts`, `/api/search.json`, `/search` (`/en/search`), lazy-fetched `CommandPalette.svelte` (`Ctrl+K`); `[x]` `src/lib/seo/schema.ts` (JSON-LD + `twitter:card` + `og:image:alt`); `[x]` `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, `robots.txt`, `sitemap.xml.ts`.
 
 ### Phase 5 (Week 4) — E2E Tests, Quality Gates & Pitch Environment (~20% In Progress)
 - **Done:** `scripts/audit-links.mjs` (350 routes, 389 internal & 58 external `lpnu.ua` checks, 0 loops/skips, security headers), `impeccable detect`, `astro check`, browser QA.

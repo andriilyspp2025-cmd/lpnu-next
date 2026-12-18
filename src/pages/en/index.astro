@@ -5,7 +5,10 @@ import UniversityImpact from '@/components/sections/UniversityImpact.astro';
 import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
 import EditorialUpdates from '@/components/sections/EditorialUpdates.astro';
 import { getCms } from '@/lib/cms/adapter';
+import { buildUniversitySchema, buildWebsiteSchema } from '@/lib/seo/schema';
 const institutes = await getCms().getInstitutes();
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = [buildUniversitySchema(origin, 'en'), buildWebsiteSchema(origin, 'en')];
 ---
 
 <BaseLayout
@@ -14,6 +17,7 @@ const institutes = await getCms().getInstitutes();
   description="Official portal of Lviv Polytechnic National University (LPNU): 17 academic institutes, degree programs, admissions, research, and global rankings."
   canonicalPath="/en"
   alternatePath="/"
+  schemas={schemas}
 >
   <EditorialHero locale="en" />
   <UniversityImpact locale="en" />

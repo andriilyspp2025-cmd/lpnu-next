@@ -2,7 +2,6 @@
 import AccessibilityPopover from '@/components/islands/AccessibilityPopover.svelte';
 import CommandPalette from '@/components/islands/CommandPalette.svelte';
 import MegaMenu from '@/components/islands/MegaMenu.svelte';
-import { getCms } from '@/lib/cms/adapter';
 import { getPrimaryNav, type Locale } from '@/lib/i18n/navigation';
 import { getUi } from '@/lib/i18n/ui';
 
@@ -14,11 +13,6 @@ interface Props {
 const { locale, alternatePath } = Astro.props;
 const ui = getUi(locale);
 const groups = getPrimaryNav(locale);
-const searchEntries = await getCms().getSearchEntries(locale, {
-  services: ui.searchGroupServices,
-  institutes: ui.searchGroupInstitutes,
-  programs: ui.searchGroupPrograms
-});
 const homeHref = locale === 'uk' ? '/' : '/en';
 const ukHref = locale === 'uk' ? '/' : alternatePath;
 const enHref = locale === 'en' ? '/en' : alternatePath;
@@ -61,7 +55,6 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
       <CommandPalette
         client:load
         locale={locale}
-        entries={searchEntries}
         triggerLabel={ui.searchTrigger}
         ariaLabel={ui.searchLabel}
         placeholder={ui.searchPlaceholder}

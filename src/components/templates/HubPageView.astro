@@ -6,6 +6,7 @@ import PageHero from '@/components/sections/PageHero.astro';
 import { getCms } from '@/lib/cms/adapter';
 import type { HubPageDef } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
+import { buildUniversitySchema } from '@/lib/seo/schema';
 
 interface Props {
   locale: Locale;
@@ -26,6 +27,8 @@ const lead = uk ? page.leadUk : page.leadEn;
 const canonicalPath = uk ? page.canonicalUk : page.canonicalEn;
 const alternatePath = uk ? page.canonicalEn : page.canonicalUk;
 const localizeHref = (h: string, ext?: boolean) => (ext || !h.startsWith('/') ? h : `${pre}${h}`);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = page.canonicalUk === '/about' ? [buildUniversitySchema(origin, locale)] : undefined;
 ---
 
 <BaseLayout
@@ -35,6 +38,7 @@ const localizeHref = (h: string, ext?: boolean) => (ext || !h.startsWith('/') ? 
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
   breadcrumbs={[{ label: accent ? `${title} ${accent}` : title }]}
+  schemas={schemas}
 >
   <PageHero
     variant={page.solemn ? 'navy' : 'stone'}
