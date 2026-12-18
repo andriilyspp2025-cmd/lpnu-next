@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Astro & Build artifacts
+dist/
+.astro/
+.output/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Search & Database local data
+data.ms/
+.meilisearch/
+*.sqlite
+*.db
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
