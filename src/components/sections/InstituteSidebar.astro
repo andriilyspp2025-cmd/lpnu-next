@@ -1,0 +1,112 @@
+---
+import type { InstituteDetail } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  institute: InstituteDetail;
+}
+
+const { locale, institute } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+const acronym = uk ? institute.acronymUk : institute.acronymEn;
+const name = uk ? institute.nameUk : institute.nameEn;
+const emblemSrc = institute.emblem ?? (uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg');
+const emblemAlt = institute.emblem
+  ? (uk ? `Емблема ${acronym} Львівської політехніки` : `${acronym} official emblem`)
+  : (uk ? 'Герб Національного університету «Львівська політехніка»' : 'Lviv Polytechnic crest');
+const toTel = (raw: string) => `tel:${raw.replace(/[^\d+]/g, '')}`;
+---
+
+<aside class="lg:col-span-5">
+  <div class="bg-[var(--surface-canvas)] border border-[var(--border-hairline)] p-6 sm:p-8 space-y-6">
+    <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 pb-6 border-b border-[var(--border-hairline)]">
+      <div class="emblem-plate w-[80px] h-[80px] sm:w-[92px] sm:h-[92px] p-2.5 flex items-center justify-center shrink-0">
+        <img src={emblemSrc} alt={emblemAlt} width="92" height="92" class="w-full h-full object-contain" />
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[0.8125rem] font-semibold tracking-wide text-[var(--brand-brass-text)]">{acronym}</div>
+        <div class="font-display text-[1.0625rem] font-medium leading-snug text-[var(--ink-primary)] mt-0.5 [overflow-wrap:anywhere]">{name}</div>
+      </div>
+    </div>
+
+    <div class="pb-6 border-b border-[var(--border-hairline)]">
+      <div class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">
+        {uk ? institute.directorRoleUk : institute.directorRoleEn}
+      </div>
+      <div class="font-display text-[1.125rem] font-medium text-[var(--ink-primary)] mt-1">
+        {uk ? institute.directorNameUk : institute.directorNameEn}
+      </div>
+      <div class="text-[0.875rem] text-[var(--ink-secondary)] mt-0.5">
+        {uk ? institute.directorTitleUk : institute.directorTitleEn}
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="font-display text-xl font-medium text-[var(--ink-primary)] m-0">
+        {uk ? 'Контакти деканату' : "Dean's Office Contacts"}
+      </h2>
+      <dl class="m-0 space-y-4 text-[0.9375rem]">
+        <div>
+          <dt class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">{uk ? 'Корпус, адреса та кімната' : 'Building, Address & Room'}</dt>
+          <dd class="m-0 mt-1 text-[var(--ink-primary)] font-medium">{uk ? institute.buildingUk : institute.buildingEn}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">Email</dt>
+          <dd class="m-0 mt-1 flex flex-col gap-1">
+            {institute.emails.map((mail) => (
+              <a href={`mailto:${mail}`} class="text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] font-medium break-all">
+                {mail}
+              </a>
+            ))}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">{uk ? 'Телефони' : 'Phones'}</dt>
+          <dd class="m-0 mt-1.5 space-y-2">
+            {institute.phones.map((p) => (
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <a href={toTel(p.number)} class="tabular-nums text-[var(--ink-primary)] hover:text-[var(--brand-navy)] font-medium no-underline hover:underline">
+                  {p.number}
+                </a>
+                {(p.labelUk || p.labelEn) && (
+                  <span class="text-[0.8125rem] text-[var(--ink-secondary)]">
+                    {uk ? p.labelUk : p.labelEn}
+                  </span>
+                )}
+              </div>
+            ))}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    {institute.socials.length > 0 && (
+      <div class="pt-5 border-t border-[var(--border-hairline)]">
+        <div class="text-[0.8125rem] font-semibold text-[var(--ink-muted)] mb-2.5">
+          {uk ? 'Офіційні сторінки' : 'Official Channels'}
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {institute.socials.map((s) => (
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[38px] px-3 py-1.5 border border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] bg-[var(--surface-card)] text-[0.875rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-navy)] inline-flex items-center gap-1.5 no-underline transition-colors"
+            >
+              <span>{s.label}</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="pt-4 border-t border-[var(--border-hairline)]">
+      <a href={`${pre}/institutes`} class="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline">
+        <span>{uk ? '← Усі 17 інститутів' : '← Back to all 17 institutes'}</span>
+      </a>
+    </div>
+  </div>
+</aside>

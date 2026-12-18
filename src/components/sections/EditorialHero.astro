@@ -1,0 +1,112 @@
+---
+import type { Locale } from '@/lib/i18n/navigation';
+import { imageSources } from '@/lib/ui/media';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const heroImg = imageSources('/images/lpnu-main-building.jpg');
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+
+const copy = {
+  titleMain: uk ? 'Національний університет' : 'Lviv Polytechnic',
+  titleAccent: uk ? '«Львівська політехніка»' : 'National University',
+  leadStart: uk ? '17 інститутів, понад 32 тисячі студентів та інженерна школа, що формує технології ' : '17 institutes, over 32,000 students, and an engineering school shaping technology ',
+  leadAccent: uk ? 'з 1816 року.' : 'since 1816.',
+  primaryCta: uk ? 'Обрати спеціальність' : 'Explore Programs',
+  primaryHref: `${pre}/admissions`,
+  secondaryCta: uk ? 'Каталог програм' : 'Program Directory',
+  secondaryHref: `${pre}/programs`,
+  rolesLabel: uk ? 'Швидкий вхід за ролями' : 'Quick navigation by role',
+  roles: [
+    { label: uk ? 'Студенту' : 'Students', href: `${pre}/students` },
+    { label: uk ? 'Працівнику' : 'Faculty & Staff', href: `${pre}/staff` },
+    { label: uk ? 'Випускнику' : 'Alumni', href: `${pre}/alumni` }
+  ],
+  imgAlt: uk
+    ? 'Головний корпус Національного університету «Львівська політехніка» на вулиці Степана Бандери, 12 у Львові'
+    : 'Main Building of Lviv Polytechnic National University at 12 Stepana Bandery Street, Lviv'
+};
+---
+
+<section class="bg-[var(--surface-canvas)] border-b border-[var(--border-hairline)] overflow-hidden">
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 items-stretch">
+    <div class="lg:col-span-5 px-[var(--gutter)] py-12 sm:py-16 lg:py-20 flex flex-col justify-center">
+      <h1 class="hero-stagger-1 font-display hanging-punct text-[clamp(2.25rem,3.6vw,3.45rem)] font-medium tracking-[-0.03em] leading-[1.06] text-[var(--ink-primary)] m-0">
+        {copy.titleMain}
+        <span class="font-editorial italic font-medium text-[1.15em] tracking-[-0.01em] leading-[1.04] text-[var(--brand-navy)] block mt-1">
+          {copy.titleAccent}
+        </span>
+      </h1>
+
+      <p class="hero-stagger-2 text-[1.0625rem] sm:text-[1.1875rem] font-normal text-[var(--ink-secondary)] leading-[1.6] max-w-[40ch] mt-6 mb-0">
+        {copy.leadStart}<em class="font-editorial italic font-medium text-[1.18em] text-[var(--ink-primary)]">{copy.leadAccent}</em>
+      </p>
+
+      <div class="hero-stagger-3 mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
+        <a
+          href={copy.primaryHref}
+          class="btn-sweep-primary min-h-[50px] px-7 py-3.5 rounded-full bg-[var(--brand-navy)] text-white btn-primary font-medium text-[1rem] inline-flex items-center gap-3 no-underline active:scale-[0.98] transition-all ease-editorial group"
+        >
+          <span>{copy.primaryCta}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-300 ease-editorial group-hover:translate-x-1">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+        <a
+          href={copy.secondaryHref}
+          class="btn-sweep-secondary min-h-[50px] px-6 py-3.5 rounded-full border border-[var(--border-strong)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] font-medium text-[1rem] inline-flex items-center gap-2.5 no-underline active:scale-[0.98] transition-all ease-editorial group"
+        >
+          <span>{copy.secondaryCta}</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-300 ease-editorial group-hover:translate-x-1">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+
+      <nav aria-label={copy.rolesLabel} class="hero-stagger-4 mt-10 pt-6 border-t border-[var(--border-hairline)]">
+        <div class="flex flex-wrap items-center gap-y-2">
+          {copy.roles.map((role, idx) => (
+            <Fragment>
+              {idx > 0 && <span aria-hidden="true" class="w-px h-4 bg-[var(--border-strong)] mx-3 sm:mx-4"></span>}
+              <a
+                href={role.href}
+                class="link-underline min-h-[44px] inline-flex items-center text-[0.9375rem] sm:text-[1rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-brass-text)] no-underline whitespace-nowrap transition-colors"
+              >
+                {role.label}
+              </a>
+            </Fragment>
+          ))}
+        </div>
+      </nav>
+    </div>
+
+    <div class="lg:col-span-7 lg:border-l border-t lg:border-t-0 border-[var(--border-hairline)] overflow-hidden bg-[var(--surface-stone)] min-h-[320px] sm:min-h-[460px] lg:min-h-[620px]">
+      <picture class="contents">
+        <source
+          srcset="/images/lpnu-main-building-720.avif 720w, /images/lpnu-main-building-1080.avif 1080w, /images/lpnu-main-building.avif 1920w"
+          sizes="(max-width: 1023px) 100vw, 58vw"
+          type="image/avif"
+        />
+        <source
+          srcset="/images/lpnu-main-building-720.webp 720w, /images/lpnu-main-building-1080.webp 1080w, /images/lpnu-main-building.webp 1920w"
+          sizes="(max-width: 1023px) 100vw, 58vw"
+          type="image/webp"
+        />
+        <img
+          data-hero-parallax
+          src={heroImg.fallback}
+          alt={copy.imgAlt}
+          width="1600"
+          height="1067"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-full object-cover object-center"
+        />
+      </picture>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import NewsArticleView from '@/components/templates/NewsArticleView.astro';
+import NotFoundView from '@/components/templates/NotFoundView.astro';
+import { getCms } from '@/lib/cms/adapter';
+
+const article = await getCms().getNewsBySlug(Astro.params.slug ?? '');
+if (!article) {
+  Astro.response.status = 404;
+}
+---
+
+{article ? <NewsArticleView locale="uk" article={article} /> : <NotFoundView locale="uk" />}

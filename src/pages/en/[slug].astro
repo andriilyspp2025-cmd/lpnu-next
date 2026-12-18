@@ -1,0 +1,36 @@
+---
+import AdmissionsView from '@/components/templates/AdmissionsView.astro';
+import CompliancePageView from '@/components/templates/CompliancePageView.astro';
+import HubPageView from '@/components/templates/HubPageView.astro';
+import InstitutePageView from '@/components/templates/InstitutePageView.astro';
+import NotFoundView from '@/components/templates/NotFoundView.astro';
+import { getCms } from '@/lib/cms/adapter';
+
+const cms = getCms();
+const { slug = '' } = Astro.params;
+const isAdmissions = slug === 'admissions' || slug === 'vstupnyku';
+const institute = isAdmissions ? undefined : await cms.getInstituteBySlug(slug);
+const compliancePage = isAdmissions || institute ? undefined : await cms.getCompliancePage(slug);
+const hubPage = isAdmissions || institute || compliancePage ? undefined : await cms.getHubPage(slug, 'en');
+
+if (!isAdmissions && !institute && !compliancePage && !hubPage) {
+  Astro.response.status = 404;
+}
+---
+
+{isAdmissions ? (
+  <AdmissionsView locale="en" />
+) : institute ? (
+  <InstitutePageView
+    locale="en"
+    institute={institute}
+    canonicalPath={`/en${institute.slug}`}
+    alternatePath={institute.slug}
+  />
+) : compliancePage ? (
+  <CompliancePageView locale="en" page={compliancePage} />
+) : hubPage ? (
+  <HubPageView locale="en" page={hubPage} />
+) : (
+  <NotFoundView locale="en" />
+)}

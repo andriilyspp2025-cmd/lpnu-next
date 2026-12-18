@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+---
+
+<BaseLayout
+  locale={locale}
+  title={uk ? 'Сторінку не знайдено (404) | Львівська політехніка' : 'Page Not Found (404) | Lviv Polytechnic'}
+  description={uk ? 'Запитувану сторінку не знайдено.' : 'The requested page could not be found.'}
+  canonicalPath={`${pre}/404`}
+  alternatePath={uk ? '/en/404' : '/404'}
+  noindex={true}
+  breadcrumbs={[{ label: uk ? 'Помилка 404' : 'Error 404' }]}
+>
+  <section class="max-w-[1440px] mx-auto px-[var(--gutter)] py-16">
+    <div class="text-[0.875rem] font-semibold text-[var(--brand-brass-text)] mb-3">{uk ? 'Помилка 404' : 'Error 404'}</div>
+    <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] m-0 mb-4 text-[var(--ink-primary)]">
+      {uk ? 'Запитувану сторінку не знайдено' : 'Page not found'}
+    </h1>
+    <p class="text-[var(--ink-secondary)] max-w-xl m-0 mb-8">
+      {uk ? 'Можливо, адреса змінилася або була введена з одруківкою. Скористайтеся головною сторінкою чи каталогом програм.' : 'The address may have changed. Return to the home page or browse our academic programs.'}
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href={pre || '/'} class="btn-sweep-primary min-h-[48px] px-6 rounded-full bg-[var(--brand-navy)] text-white btn-primary font-medium text-[0.9375rem] no-underline inline-flex items-center gap-2 active:scale-[0.98] transition-all">
+        <span>{uk ? 'На головну' : 'Go home'}</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </a>
+      <a href={`${pre}/programs`} class="btn-sweep-secondary min-h-[48px] px-6 rounded-full border border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] font-medium text-[0.9375rem] no-underline inline-flex items-center gap-2 active:scale-[0.98] transition-all">
+        <span>{uk ? 'Каталог програм' : 'Program Catalog'}</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

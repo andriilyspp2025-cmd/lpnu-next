@@ -1,0 +1,113 @@
+---
+import { getCms } from '@/lib/cms/adapter';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const services = await getCms().getCoreServices();
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+
+const kpis = [
+  {
+    value: '1816',
+    countTo: 1816,
+    label: uk ? 'Рік заснування' : 'Year Founded',
+    note: uk ? 'Найстаріший технічний університет України' : 'Oldest technical university in Ukraine',
+    href: `${pre}/about`
+  },
+  {
+    value: '17',
+    countTo: 17,
+    label: uk ? 'Інститутів у структурі' : 'Academic Institutes',
+    note: uk ? 'Від ІТ і архітектури до енергетики та права' : 'From computing & architecture to energy & law',
+    href: `${pre}/institutes`
+  },
+  {
+    value: '32 651',
+    countTo: 32651,
+    countFormat: 'space',
+    label: uk ? 'Здобувач освіти' : 'Enrolled Students',
+    note: uk ? 'Бакалаврат, магістратура та аспірантура' : 'Bachelor, Master, and Doctoral tracks',
+    href: `${pre}/about#stats`
+  },
+  {
+    value: '#3',
+    countTo: 3,
+    countPrefix: '#',
+    label: uk ? 'В Україні за THE WUR' : 'In Ukraine (THE WUR)',
+    note: uk ? 'Лідерство у рейтингах Times Higher Education та QS' : 'Leading Times Higher Education & QS standings',
+    href: `${pre}/rankings`
+  }
+];
+---
+
+<section data-spotlight-group class="navy-atmosphere text-white reveal">
+  <div class="relative z-10 max-w-[1440px] mx-auto px-[var(--gutter)]">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-white/15">
+      {kpis.map((item, idx) => (
+        <a
+          href={item.href}
+          class:list={[
+            'spotlight-cell group py-9 sm:py-11 px-0 sm:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-7 no-underline border-t-2 border-transparent hover:border-[var(--brand-brass)] transition-colors duration-300 ease-editorial',
+            idx > 0 && 'border-b border-white/15 sm:border-b-0',
+            idx % 2 === 1 && 'sm:border-l sm:border-white/15',
+            idx > 0 && 'lg:border-l lg:border-white/15'
+          ]}
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span
+              data-count-to={item.countTo}
+              data-count-format={item.countFormat}
+              data-count-prefix={item.countPrefix}
+              class="font-display font-medium tabular-nums text-[clamp(2.75rem,4.8vw,4.5rem)] tracking-[-0.035em] text-white group-hover:text-[var(--brand-brass)] leading-none transition-colors duration-300"
+            >
+              {item.value}
+            </span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/45 group-hover:text-[var(--brand-brass)] group-hover:translate-x-1 transition-all duration-300 ease-editorial shrink-0 mt-1.5">
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-[1rem] font-medium text-white">{item.label}</div>
+            <div class="text-[0.875rem] text-white/75 mt-1 leading-snug">{item.note}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="py-10 sm:py-12">
+      <h2 class="font-display text-lg font-medium tracking-[-0.02em] text-white/90 m-0 mb-6">
+        {uk ? 'Цифрові сервіси університету' : 'Digital University Ecosystem'}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-white/15">
+        {services.map((service, idx) => (
+          <a
+            href={service.href}
+            target={service.external ? '_blank' : undefined}
+            rel={service.external ? 'noopener noreferrer' : undefined}
+            class:list={[
+              'spotlight-cell group py-6 sm:px-5 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-4 no-underline border-t-2 border-transparent hover:border-[var(--brand-brass)] transition-colors duration-300 ease-editorial border-b border-white/15 lg:border-b-0',
+              idx > 0 && 'lg:border-l lg:border-white/15'
+            ]}
+          >
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display text-[0.9375rem] font-medium text-white group-hover:text-[var(--brand-brass)] m-0 transition-colors duration-300">
+                {uk ? service.titleUk : service.titleEn}
+              </h3>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/45 group-hover:text-[var(--brand-brass)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ease-editorial shrink-0 mt-0.5">
+                <path d="M5 11 11 5M6 5h5v5" />
+              </svg>
+            </div>
+            <p class="text-[0.875rem] text-white/75 leading-snug m-0">
+              {uk ? service.descUk : service.descEn}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EditorialHero from '@/components/sections/EditorialHero.astro';
+import UniversityImpact from '@/components/sections/UniversityImpact.astro';
+import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
+import EditorialUpdates from '@/components/sections/EditorialUpdates.astro';
+import { getCms } from '@/lib/cms/adapter';
+import { buildUniversitySchema, buildWebsiteSchema } from '@/lib/seo/schema';
+const institutes = await getCms().getInstitutes();
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = [buildUniversitySchema(origin, 'uk'), buildWebsiteSchema(origin, 'uk')];
+---
+
+<BaseLayout
+  locale="uk"
+  title="Національний університет «Львівська політехніка» — офіційний портал"
+  description="Офіційний вебпортал Національного університету «Львівська політехніка» (НУ ЛП): 17 інститутів, освітні програми, вступ, наука та міжнародні рейтинги."
+  canonicalPath="/"
+  alternatePath="/en"
+  schemas={schemas}
+>
+  <EditorialHero locale="uk" />
+  <UniversityImpact locale="uk" />
+  <InstituteIndex client:visible locale="uk" institutes={institutes} />
+  <EditorialUpdates locale="uk" />
+</BaseLayout>

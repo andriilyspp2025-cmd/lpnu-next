@@ -1,0 +1,128 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/inter-tight';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import '@/styles/global.css';
+
+import Header from '@/components/layout/Header.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Footer from '@/components/layout/Footer.astro';
+import type { BreadcrumbItem, Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+import { buildBreadcrumbSchema, serializeJsonLd, type SchemaNode } from '@/lib/seo/schema';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePath: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: SchemaNode[];
+  noindex?: boolean;
+}
+
+const {
+  locale, title, description, canonicalPath, alternatePath,
+  ogImage = '/images/lpnu-main-building.jpg', ogImageAlt, ogType = 'website',
+  breadcrumbs, schemas = [], noindex = false
+} = Astro.props;
+
+const ui = getUi(locale);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const canonicalUrl = `${origin}${canonicalPath}`;
+const ukUrl = `${origin}${locale === 'uk' ? canonicalPath : alternatePath}`;
+const enUrl = `${origin}${locale === 'en' ? canonicalPath : alternatePath}`;
+const ogImageUrl = /^https?:\/\//i.test(ogImage) ? ogImage : `${origin}${ogImage}`;
+const resolvedOgAlt = ogImageAlt ?? ui.siteName;
+const allSchemas: SchemaNode[] = [
+  ...(breadcrumbs && breadcrumbs.length > 0 ? [buildBreadcrumbSchema(origin, locale, breadcrumbs, canonicalUrl)] : []),
+  ...schemas
+];
+---
+
+<!doctype html>
+<html lang={locale} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="uk" href={ukUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ukUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={resolvedOgAlt} />
+    <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'uk' ? 'en_US' : 'uk_UA'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={resolvedOgAlt} />
+    <meta name="theme-color" content="#0B132B" />
+    {allSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+    ))}
+    <ClientRouter />
+    <script is:inline>
+      (() => {
+        const applyStoredA11y = () => {
+          try {
+            const raw = localStorage.getItem('lpnu-a11y-prefs');
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            const el = document.documentElement;
+            if (p.fontSizePct && p.fontSizePct !== 100) el.setAttribute('data-fontsize', String(p.fontSizePct));
+            else el.removeAttribute('data-fontsize');
+            if (p.contrast === 'high') el.setAttribute('data-contrast', 'high');
+            else el.removeAttribute('data-contrast');
+            if (p.motion === 'reduced') el.setAttribute('data-motion', 'reduced');
+            else el.removeAttribute('data-motion');
+            if (p.spacing) el.setAttribute('data-spacing', 'wide');
+            else el.removeAttribute('data-spacing');
+            if (p.ruler) el.setAttribute('data-ruler', 'on');
+            else el.removeAttribute('data-ruler');
+            if (p.simplify) el.setAttribute('data-simplify', 'on');
+            else el.removeAttribute('data-simplify');
+            if (p.palette && p.palette !== 'default') el.setAttribute('data-palette', p.palette);
+            else el.removeAttribute('data-palette');
+          } catch {}
+        };
+        applyStoredA11y();
+        if (!window.__lpnuA11ySwapBound) {
+          window.__lpnuA11ySwapBound = true;
+          document.addEventListener('astro:after-swap', applyStoredA11y);
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
+    <Header locale={locale} alternatePath={alternatePath} />
+    {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs locale={locale} items={breadcrumbs} />}
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <div id="reading-ruler" aria-hidden="true"></div>
+    <script>
+      import { initPageEffects } from '@/lib/ui/motion';
+      initPageEffects();
+    </script>
+  </body>
+</html>

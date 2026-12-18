@@ -1,0 +1,39 @@
+---
+import type { AdmissionsFaqItem } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  items: AdmissionsFaqItem[];
+}
+
+const { locale, items } = Astro.props;
+const uk = locale === 'uk';
+---
+
+<section id="faq" class="bg-[var(--surface-card)] border border-[var(--border-hairline)] p-6 sm:p-8 lg:p-10">
+  <div class="mb-6">
+    <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-1">
+      {uk ? 'Поширені запитання' : 'Frequently Asked Questions'}
+    </div>
+    <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0">
+      {uk ? 'Довідник вступника' : 'Admissions FAQ'}
+    </h2>
+  </div>
+
+  <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+    {items.map((item) => (
+      <details class="group">
+        <summary class="min-h-[56px] py-4 flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-[1rem] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] transition-colors [&::-webkit-details-marker]:hidden">
+          <span>{uk ? item.questionUk : item.questionEn}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 text-[var(--brand-brass-text)] transition-transform duration-200 group-open:rotate-45">
+            <path d="M8 3v10M3 8h10" />
+          </svg>
+        </summary>
+        <div class="pb-5 pr-8 text-[0.9375rem] leading-relaxed text-[var(--ink-secondary)]">
+          {uk ? item.answerUk : item.answerEn}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

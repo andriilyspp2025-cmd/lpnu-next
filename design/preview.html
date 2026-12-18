@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дизайн-прототип v3 | Національний університет «Львівська політехніка» — lpnu-next</title>
+  <meta name="description" content="Інтерактивний прототип дизайн-системи lpnu-next із реальними фотографіями Львівської політехніки та шрифтами Unbounded і IBM Plex.">
+  <link rel="stylesheet" href="../src/styles/tokens.css">
+  <style>
+    /* Local Designer Fonts (Zero external Google Fonts calls) */
+    @font-face {
+      font-family: 'Unbounded Variable';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 200 900;
+      src: url('./fonts/unbounded-cyrillic-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+    }
+    @font-face {
+      font-family: 'Unbounded Variable';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 200 900;
+      src: url('./fonts/unbounded-latin-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD;
+    }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 400; src: url('./fonts/ibm-plex-sans-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 400; src: url('./fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 500; src: url('./fonts/ibm-plex-sans-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 500; src: url('./fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 600; src: url('./fonts/ibm-plex-sans-cyrillic-600-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 600; src: url('./fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 700; src: url('./fonts/ibm-plex-sans-cyrillic-700-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 700; src: url('./fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Serif'; font-style: normal; font-display: swap; font-weight: 500; src: url('./fonts/ibm-plex-serif-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Serif'; font-style: normal; font-display: swap; font-weight: 500; src: url('./fonts/ibm-plex-serif-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Serif'; font-style: normal; font-display: swap; font-weight: 600; src: url('./fonts/ibm-plex-serif-cyrillic-600-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Serif'; font-style: normal; font-display: swap; font-weight: 600; src: url('./fonts/ibm-plex-serif-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-display: swap; font-weight: 500; src: url('./fonts/ibm-plex-mono-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-display: swap; font-weight: 500; src: url('./fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-display: swap; font-weight: 700; src: url('./fonts/ibm-plex-mono-cyrillic-700-normal.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-display: swap; font-weight: 700; src: url('./fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+    .mono { font-family: var(--font-mono); font-size: var(--text-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .serif { font-family: var(--font-serif); }
+    a { color: inherit; }
+
+    /* Top Utility & WCAG Bar */
+    .utility-bar { background: var(--surface-stone); border-bottom: 1px solid var(--border-hairline); font-size: var(--text-small); }
+    .utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding-block: 0.35rem; }
+    .eco-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+    .eco-links a { text-decoration: none; color: var(--ink-secondary); padding-block: 0.4rem; display: inline-flex; align-items: center; gap: 0.3rem; transition: color var(--dur-fast) var(--ease-arch); }
+    .eco-links a:hover { color: var(--brand-indigo); text-decoration: underline; }
+    .a11y-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .util-btn {
+      min-height: 36px; min-width: 36px; padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border-strong); background: var(--surface-card); color: var(--ink-primary);
+      font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600;
+      border-radius: var(--radius-frame); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: all var(--dur-fast) var(--ease-arch);
+    }
+    .util-btn[aria-pressed='true'] { background: var(--brand-indigo); color: #ffffff; border-color: var(--brand-indigo); }
+    [data-contrast='high'] .util-btn[aria-pressed='true'] { color: #000000; }
+    .lang-pill { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-frame); overflow: hidden; background: var(--surface-card); }
+    .lang-pill span, .lang-pill a { padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700; text-decoration: none; }
+    .lang-pill .active { background: var(--brand-indigo); color: #ffffff; }
+    [data-contrast='high'] .lang-pill .active { color: #000000; }
+
+    /* Sticky Header & Curtain Mega-Menu */
+    .site-header { position: sticky; top: 0; z-index: 100; background: #ffffff; border-bottom: 1px solid var(--border-hairline); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; min-height: var(--tap-min); }
+    .brand-crest { width: 44px; height: 44px; flex-shrink: 0; background: var(--brand-indigo); border-radius: var(--radius-frame); display: grid; place-items: center; color: #ffffff; }
+    [data-contrast='high'] .brand-crest { color: #000000; }
+    .brand-title { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title strong { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-title span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.06em; }
+    .nav-list { display: none; list-style: none; margin: 0; padding: 0; align-items: center; gap: 0.25rem; }
+    @media (min-width: 1024px) { .nav-list { display: flex; } .mobile-menu-btn { display: none !important; } }
+    .nav-trigger {
+      min-height: var(--tap-min); padding: 0.5rem 0.85rem; border: 1px solid transparent; background: transparent;
+      color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 600;
+      border-radius: var(--radius-frame); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .nav-trigger:hover, .nav-trigger[aria-expanded='true'] { background: var(--brand-indigo-tint); color: var(--brand-indigo); border-color: var(--border-hairline); }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .search-trigger {
+      min-height: var(--tap-min); padding: 0.5rem 1rem; border: 1px solid var(--border-strong); background: var(--surface-canvas);
+      color: var(--ink-primary); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; transition: border-color var(--dur-fast), background var(--dur-fast);
+    }
+    .search-trigger:hover { border-color: var(--brand-indigo); background: var(--surface-card); }
+    .kbd-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.15rem 0.45rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface-card); color: var(--ink-secondary); }
+    .mobile-menu-btn { min-height: var(--tap-min); min-width: var(--tap-min); border: 1px solid var(--border-strong); background: var(--surface-card); color: var(--ink-primary); border-radius: var(--radius-frame); font-weight: 700; cursor: pointer; padding: 0 0.75rem; }
+
+    .mega-curtain { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface-card); border-bottom: 2px solid var(--brand-indigo); box-shadow: var(--shadow-float); padding-block: 2rem; z-index: 95; animation: reveal-up var(--dur-fast) var(--ease-arch) both; }
+    .mega-curtain[hidden] { display: none; }
+    .mega-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 900px) { .mega-grid { grid-template-columns: 300px 1fr; gap: 2.5rem; } }
+    .mega-hub { border-right: 1px solid var(--border-hairline); padding-right: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .mega-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .mega-links a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0.45rem 0.6rem; text-decoration: none; border-bottom: 1px solid var(--border-hairline); font-weight: 500; transition: color var(--dur-fast), padding-left var(--dur-fast); }
+    .mega-links a:hover { color: var(--brand-indigo); padding-left: 0.9rem; }
+
+    .mobile-drawer { background: var(--surface-card); border-bottom: 2px solid var(--brand-indigo); padding: 1rem var(--gutter) 1.5rem; }
+    .mobile-drawer[hidden] { display: none; }
+    .mobile-drawer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+    .mobile-drawer-list a { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap-min); padding: 0.65rem 0.9rem; border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); text-decoration: none; font-weight: 600; }
+
+    /* Full-Bleed Steady Photographic Hero (Real Lviv Polytechnic Main Building) */
+    .hero-wrap { position: relative; background: var(--surface-obsidian); color: #ffffff; overflow: hidden; border-bottom: 1px solid var(--border-hairline); }
+    .hero-bg-layer { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg-img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+    .hero-scrim { position: absolute; inset: 0; background: var(--scrim-hero); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; padding-block: clamp(3rem, 6vw, 5.25rem) clamp(2.5rem, 4.5vw, 3.75rem); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem; align-items: end; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 3rem; } }
+
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.65rem; color: #f6f5f0; opacity: 0.92; font-weight: 700; margin-bottom: 1rem; }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--brand-ochre); display: inline-block; }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 3.75vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin: 0 0 1.2rem;
+      color: #ffffff;
+    }
+    .hero-lead { font-size: 1.08rem; color: rgba(246, 245, 240, 0.9); max-width: 56ch; margin: 0 0 1.85rem; }
+
+    .hero-search-form { display: flex; gap: 0.5rem; max-width: 600px; margin-bottom: 1.5rem; }
+    .hero-search-btn-input {
+      flex: 1; min-height: 54px; padding: 0 1.15rem; border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-frame); background: #ffffff; color: var(--ink-secondary);
+      font-family: var(--font-sans); font-size: 0.95rem; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-float);
+      transition: border-color var(--dur-fast);
+    }
+    [data-contrast='high'] .hero-search-btn-input { background: #000000; color: #ffffff; border-color: #ffe600; }
+    .hero-search-btn-input:hover { border-color: var(--brand-cobalt); }
+    .btn-primary {
+      min-height: 54px; padding: 0 1.4rem; border: 1px solid var(--brand-cobalt); border-radius: var(--radius-frame);
+      background: var(--brand-cobalt); color: #ffffff; font-family: var(--font-sans); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      transition: background var(--dur-fast);
+    }
+    .btn-primary:hover { background: var(--brand-indigo); border-color: var(--brand-indigo); }
+    [data-contrast='high'] .btn-primary { background: #ffe600; color: #000000; border-color: #ffe600; }
+
+    .role-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .role-pill {
+      min-height: var(--tap-min); padding: 0.5rem 1.1rem; border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(14, 16, 38, 0.72); color: #ffffff; border-radius: var(--radius-pill);
+      text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;
+      transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+    }
+    .role-pill:hover { background: #ffffff; color: #101324; border-color: #ffffff; }
+    [data-contrast='high'] .role-pill { background: #000000; border-color: #ffe600; color: #ffe600; }
+
+    /* Solid Architectural Spotlight Card (No glassmorphism, no background flash) */
+    .spotlight-card {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--brand-indigo);
+      border-radius: var(--radius-frame);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      gap: 0.9rem;
+    }
+    [data-contrast='high'] .spotlight-card { border: 2px solid #ffe600; box-shadow: none; }
+    .spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .spotlight-badge { font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand-indigo); font-weight: 700; letter-spacing: 0.05em; }
+    .spotlight-title { font-family: var(--font-display); margin: 0; font-size: 1.1rem; line-height: 1.28; color: var(--ink-primary); font-weight: 700; }
+    .spotlight-desc { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); }
+    .spotlight-link { color: var(--brand-indigo); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; font-size: 0.9rem; }
+    .spotlight-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; padding-top: 0.25rem; }
+    .sp-tab {
+      min-height: 44px; padding: 0.45rem 0.55rem; border: 1px solid var(--border-strong);
+      background: var(--surface-stone); color: var(--ink-primary);
+      border-radius: var(--radius-frame); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-align: left; cursor: pointer;
+      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .sp-tab[aria-selected='true'] { background: var(--brand-indigo); color: #ffffff; border-color: var(--brand-indigo); }
+    [data-contrast='high'] .sp-tab[aria-selected='true'] { background: #ffe600; color: #000000; border-color: #ffe600; }
+
+    /* KPI Strip */
+    .kpi-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, 1fr); background: var(--surface-card); color: var(--ink-primary); border-top: 1px solid var(--border-hairline); }
+    @media (min-width: 900px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-cell { padding: 1.35rem 1.25rem; border-right: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+    .kpi-value { font-family: var(--font-display); font-size: clamp(1.55rem, 2.35vw, 2.15rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--brand-indigo); margin-bottom: 0.25rem; }
+    .kpi-label { font-size: 0.875rem; color: var(--ink-secondary); font-weight: 500; }
+
+    /* Sections & Common Typography */
+    .section { padding-block: clamp(2.75rem, 5vw, 4.75rem); border-bottom: 1px solid var(--border-hairline); }
+    .section-stone { background: var(--surface-stone); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .section-eyebrow { color: var(--brand-indigo); font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .section-eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--brand-ochre); display: inline-block; }
+    .section-h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.25vw, 2.2rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 700; margin: 0.35rem 0 0; }
+
+    /* Filter Pills */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filter-tab {
+      min-height: var(--tap-min); padding: 0.5rem 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+      background: var(--surface-card); color: var(--ink-primary); font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; transition: all var(--dur-fast) var(--ease-arch);
+    }
+    .filter-tab[aria-pressed='true'] { background: var(--brand-indigo); border-color: var(--brand-indigo); color: #ffffff; }
+    [data-contrast='high'] .filter-tab[aria-pressed='true'] { color: #000000; }
+
+    /* University News Magazine Grid */
+    .news-magazine { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 1024px) { .news-magazine { grid-template-columns: 1.18fr 0.82fr; } }
+    .news-card {
+      background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-frame);
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color var(--dur-fast) var(--ease-arch), transform var(--dur-med) var(--ease-arch);
+    }
+    .news-card:hover { border-color: var(--brand-indigo); transform: translateY(-2px); }
+    .news-card[hidden] { display: none; }
+    .news-media { overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface-stone); }
+    .news-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-slow) var(--ease-arch); }
+    .news-card:hover .news-media img { transform: scale(1.04); }
+    .news-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; justify-content: space-between; }
+    .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--ink-muted); }
+    .cat-tag { padding: 0.18rem 0.55rem; background: var(--brand-cobalt-tint); color: var(--brand-indigo); border-radius: var(--radius-frame); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+    .news-title { margin: 0; font-size: var(--text-h3); line-height: 1.28; font-weight: 700; }
+    .news-title a { text-decoration: none; }
+    .news-title a:hover { color: var(--brand-indigo); text-decoration: underline; }
+    .news-subgrid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+    @media (min-width: 768px) { .news-subgrid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Upcoming Events Calendar Strip */
+    .events-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .events-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .events-grid { grid-template-columns: repeat(4, 1fr); } }
+    .event-card {
+      background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-frame);
+      padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      text-decoration: none; transition: border-color var(--dur-fast) var(--ease-arch), transform var(--dur-fast) var(--ease-arch);
+    }
+    .event-card:hover { border-color: var(--brand-indigo); transform: translateY(-2px); }
+    .event-date-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    .event-stamp { border-left: 3px solid var(--brand-indigo); padding-left: 0.65rem; line-height: 1.1; }
+    .event-stamp strong { font-family: var(--font-display); display: block; font-size: 1.3rem; font-weight: 700; color: var(--brand-indigo); }
+    .event-stamp span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+    .live-dot { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--brand-coral); font-weight: 700; }
+    .live-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-coral); }
+
+    /* 4 Signature Institutional Highlights Bento */
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 900px) { .bento-grid { grid-template-columns: repeat(4, 1fr); } }
+    .bento-card {
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; min-height: 245px;
+      text-decoration: none; transition: transform var(--dur-med) var(--ease-arch), border-color var(--dur-fast);
+    }
+    .bento-card:hover { transform: translateY(-3px); border-color: var(--brand-indigo); }
+    .bento-indigo { background: var(--brand-indigo); color: #ffffff; border-color: var(--brand-indigo); }
+    [data-contrast='high'] .bento-indigo { background: var(--surface-card); color: var(--ink-primary); border-color: #ffe600; }
+    .bento-card-light { background: var(--surface-card); color: var(--ink-primary); }
+    .bento-photo { position: relative; overflow: hidden; padding: 0; border-color: var(--border-strong); color: #ffffff; }
+    .bento-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-arch); }
+    .bento-photo:hover img { transform: scale(1.05); }
+    .bento-photo-inner { position: relative; z-index: 2; padding: 1.5rem; height: 100%; background: var(--scrim-card); display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* 17-Institute Swiss Index */
+    .institute-index { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border-strong); background: var(--surface-card); }
+    @media (min-width: 900px) { .institute-index { grid-template-columns: repeat(2, 1fr); } }
+    .inst-row {
+      display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 1rem;
+      min-height: 64px; padding: 0.85rem 1.15rem; border-bottom: 1px solid var(--border-hairline); border-right: 1px solid var(--border-hairline);
+      text-decoration: none; transition: background var(--dur-fast) var(--ease-arch), padding-left var(--dur-fast) var(--ease-arch);
+    }
+    .inst-row:hover { background: var(--brand-indigo-tint); padding-left: 1.5rem; }
+    .inst-row[hidden] { display: none; }
+    .inst-code { color: var(--brand-indigo); font-weight: 700; }
+    .inst-name { font-weight: 600; font-size: 0.95rem; }
+    .inst-slug { color: var(--ink-muted); }
+
+    /* Anti-PDF Admissions Table */
+    .table-wrap { overflow-x: auto; background: var(--surface-card); border: 1px solid var(--border-strong); border-radius: var(--radius-frame); }
+    table.data-table { width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; }
+    table.data-table th { background: var(--surface-stone); padding: 0.9rem 1rem; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border-strong); }
+    table.data-table td { padding: 0.95rem 1rem; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
+    .ochre-tag { display: inline-block; padding: 0.2rem 0.55rem; background: var(--brand-ochre-tint); color: var(--ink-primary); border: 1px solid var(--brand-ochre); border-radius: var(--radius-frame); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
+
+    /* Solemn Obsidian Band (Zero Playful Motion) */
+    .solemn-band { background: var(--surface-obsidian); color: var(--ink-inverse); padding-block: clamp(3rem, 5vw, 4.75rem); border-bottom: 1px solid var(--border-obsidian); }
+    .solemn-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 900px) { .solemn-grid { grid-template-columns: repeat(3, 1fr); } }
+    .solemn-card { border: 1px solid var(--border-obsidian); background: var(--surface-obsidian-elevated); padding: 1.75rem; border-radius: var(--radius-frame); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .solemn-card h3 { font-family: var(--font-serif); font-size: 1.45rem; margin: 0; font-weight: 600; color: var(--ink-inverse); }
+    .solemn-card p { color: var(--ink-inverse-muted); margin: 0; }
+    .solemn-link { color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; min-height: var(--tap-min); display: inline-flex; align-items: center; }
+
+    /* Pausable Trust Ribbon & Footer */
+    .ribbon-section { background: var(--surface-stone); border-bottom: 1px solid var(--border-hairline); padding-block: 1.5rem; overflow: hidden; }
+    .ribbon-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .ribbon-viewport { overflow: hidden; width: 100%; }
+    .ribbon-track { display: flex; gap: 1rem; width: max-content; animation: ticker-scroll 34s linear infinite; }
+    .ribbon-track.paused, .ribbon-viewport:hover .ribbon-track { animation-play-state: paused; }
+    .ribbon-item { padding: 0.65rem 1.15rem; background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); font-weight: 700; font-size: 0.875rem; white-space: nowrap; }
+
+    .site-footer { background: var(--surface-obsidian); color: var(--ink-inverse); padding-block: 3.5rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-obsidian); }
+    @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1.1fr; } }
+    .footer-h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-inverse-muted); margin: 0 0 1rem; }
+    .footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+    .footer-list a { color: var(--ink-inverse); text-decoration: none; font-size: 0.92rem; padding-block: 0.2rem; display: inline-block; }
+    .footer-list a:hover { text-decoration: underline; }
+    .footer-bottom { padding-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--ink-inverse-muted); }
+
+    /* Ctrl+K Instant Search Modal */
+    dialog.search-dialog { width: min(780px, 94vw); max-height: 82vh; margin: 8vh auto auto; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-frame); background: var(--surface-card); color: var(--ink-primary); box-shadow: 0 32px 64px -16px rgba(14, 16, 38, 0.38); }
+    dialog.search-dialog::backdrop { background: rgba(14, 16, 38, 0.64); }
+    .dialog-top { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border-hairline); }
+    .dialog-input { flex: 1; border: none; outline: none; background: transparent; color: var(--ink-primary); font-family: var(--font-sans); font-size: 1.05rem; min-height: 44px; }
+    .dialog-facets { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem 1.1rem; border-bottom: 1px solid var(--border-hairline); background: var(--surface-stone); }
+    .dialog-results { padding: 1rem 1.1rem; max-height: 52vh; overflow-y: auto; display: grid; gap: 0.5rem; }
+    .result-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.9rem; border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); text-decoration: none; }
+    .result-row:hover { border-color: var(--brand-indigo); background: var(--brand-indigo-tint); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+  <!-- Ecosystem & Accessibility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <nav aria-label="Екосистема сервісів Львівської політехніки">
+        <ul class="eco-links">
+          <li><a href="https://directory.lpnu.ua" target="_blank" rel="noopener noreferrer">Каталог програм ↗</a></li>
+          <li><a href="https://vstup.lpnu.ua" target="_blank" rel="noopener noreferrer">Портал вступу ↗</a></li>
+          <li><a href="https://student.lpnu.ua" target="_blank" rel="noopener noreferrer">Кабінет студента ↗</a></li>
+          <li><a href="https://library.lpnu.ua" target="_blank" rel="noopener noreferrer">Бібліотека ↗</a></li>
+          <li><a href="https://ena.lpnu.ua" target="_blank" rel="noopener noreferrer">Науковий архів ↗</a></li>
+        </ul>
+      </nav>
+      <div class="a11y-controls" role="region" aria-label="Панель доступності та мови">
+        <button type="button" class="util-btn" id="contrast-toggle" aria-pressed="false">Високий контраст</button>
+        <button type="button" class="util-btn" data-scale="100" aria-pressed="true" aria-label="Стандартний розмір шрифту">A</button>
+        <button type="button" class="util-btn" data-scale="125" aria-pressed="false" aria-label="Збільшений розмір шрифту 125%">A+</button>
+        <button type="button" class="util-btn" data-scale="150" aria-pressed="false" aria-label="Великий розмір шрифту 150%">A++</button>
+        <div class="lang-pill" aria-label="Перемикач мови">
+          <span class="active">UK</span>
+          <a href="#en-preview" lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Architectural Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 20h16M6 20V9l6-4 6 4v11M9 20v-6a3 3 0 0 1 6 0v6"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <strong>Львівська політехніка</strong>
+          <span>НУ ЛП · 1816</span>
+        </div>
+      </a>
+
+      <nav aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-trigger" data-mega="polytechnica" aria-expanded="false">Політехніка ▾</button></li>
+          <li><button type="button" class="nav-trigger" data-mega="institutes" aria-expanded="false">Інститути ▾</button></li>
+          <li><button type="button" class="nav-trigger" data-mega="osvita" aria-expanded="false">Освіта ▾</button></li>
+          <li><button type="button" class="nav-trigger" data-mega="nauka" aria-expanded="false">Наука ▾</button></li>
+          <li><button type="button" class="nav-trigger" data-mega="projects" aria-expanded="false">Проєкти ▾</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" id="open-search-btn" aria-label="Відкрити швидкий пошук">
+          <span>Пошук</span>
+          <span class="kbd-badge">Ctrl+K</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Меню</button>
+      </div>
+    </div>
+
+    <div class="mega-curtain" id="mega-curtain" hidden>
+      <div class="container mega-grid" id="mega-content"></div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <ul class="mobile-drawer-list">
+        <li><a href="#news">Новини університету <span>→</span></a></li>
+        <li><a href="#events">Незабаром у Політехніці <span>→</span></a></li>
+        <li><a href="#institutes">Інститути (17) <span>→</span></a></li>
+        <li><a href="#admissions">Вступнику <span>→</span></a></li>
+        <li><a href="#solemn">Книга пам'яті / З ректорського столу <span>→</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Full-Bleed Steady Photographic Hero (Real Lviv Polytechnic Main Building) -->
+    <section class="hero-wrap" id="top">
+      <div class="hero-bg-layer">
+        <img class="hero-bg-img" src="./assets/lpnu-campus-architecture.jpg" width="1920" height="1282" fetchpriority="high" alt="Головний корпус Національного університету «Львівська політехніка» з колонадою та написом LITTERIS ET ARTIBUS на вул. Степана Бандери, 12">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow mono">ЗАСНОВАНО 1816 · ЛЬВІВ · 49.8355° N 24.0144° E</div>
+            <h1 class="hero-h1">Національний університет «Львівська політехніка»</h1>
+            <p class="hero-lead">
+              Інженерна та наукова школа у серці Львова: 17 інститутів, 32 651 студент, відкриті наукові лабораторії та безбар’єрні цифрові сервіси.
+            </p>
+
+            <div class="hero-search-form">
+              <button type="button" class="hero-search-btn-input" id="hero-search-trigger">
+                <span>Пошук програм, інститутів, новин, розкладу...</span>
+                <span class="kbd-badge">Ctrl+K</span>
+              </button>
+              <button type="button" class="btn-primary" id="hero-search-go">Знайти</button>
+            </div>
+
+            <div class="role-pills" role="navigation" aria-label="Швидкі переходи за ролями">
+              <a class="role-pill" href="#admissions">Вступнику →</a>
+              <a class="role-pill" href="https://student.lpnu.ua" target="_blank" rel="noopener noreferrer">Студенту ↗</a>
+              <a class="role-pill" href="#footer">Працівнику →</a>
+              <a class="role-pill" href="#footer">Випускнику →</a>
+            </div>
+          </div>
+
+          <!-- Solid Architectural Spotlight Card -->
+          <aside class="spotlight-card" aria-label="Ключові акценти тижня">
+            <div class="spotlight-top">
+              <span class="spotlight-badge" id="sp-badge">01 / ВСТУП 2026–2027</span>
+              <span class="ochre-tag">LITTERIS ET ARTIBUS</span>
+            </div>
+            <h2 class="spotlight-title" id="sp-title">Зимовий вступ та відкритий підбір спеціальностей</h2>
+            <p class="spotlight-desc" id="sp-desc">Порівнюйте умови прийому, предмети НМТ та вартість контракту у чистому HTML без завантаження PDF.</p>
+            <a id="sp-link" class="spotlight-link" href="#admissions">Перейти до програм вступу →</a>
+            <div class="spotlight-tabs" role="tablist" aria-label="Перемикач акцентів">
+              <button type="button" class="sp-tab" role="tab" aria-selected="true" data-sp="0">01 Вступ</button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="1">02 Наука</button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="2">03 THE #3</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-value">1816</div>
+          <div class="kpi-label">Рік заснування університету</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-value">17</div>
+          <div class="kpi-label">Навчально-наукових інститутів</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-value">32 651</div>
+          <div class="kpi-label">Здобувачів освіти (01.01.2026)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-value">#3 в Україні</div>
+          <div class="kpi-label">Times Higher Education WUR 2027</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- University News Magazine Section -->
+    <section class="section reveal" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">МЕДІАЦЕНТР · ЖИТТЯ УНІВЕРСИТЕТУ</span>
+            <h2 class="section-h2">Новини університету</h2>
+          </div>
+          <a href="#news" class="btn-primary" style="min-height:48px;">Усі новини університету →</a>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Фільтр новин за категорією">
+          <button type="button" class="filter-tab news-filter" data-ncat="all" aria-pressed="true">Усі новини</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="science" aria-pressed="false">Наука та Інновації</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="students" aria-pressed="false">Студентство</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="education" aria-pressed="false">Освіта і Вступ</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="world" aria-pressed="false">Міжнародна співпраця</button>
+        </div>
+
+        <div class="news-magazine" id="news-top-grid">
+          <article class="news-card" data-ncat="science">
+            <div class="news-media">
+              <img src="./assets/lpnu-assembly-hall.jpg" width="1920" height="1440" loading="lazy" alt="Актова зала Головного корпусу Національного університету «Львівська політехніка» з живописом та ліпниною">
+            </div>
+            <div class="news-body">
+              <div>
+                <div class="news-meta mono"><span class="cat-tag">НАУКА ТА ІННОВАЦІЇ</span><span>17 ГРУД 2026</span></div>
+                <h3 class="news-title" style="margin-top:0.65rem; font-size:1.45rem;">
+                  <a href="#news">Від атомної енергетики до ментальної стійкості: студенти Львівської політехніки перемогли в обласному конкурсі проєктів</a>
+                </h3>
+                <p style="color:var(--ink-secondary); margin:0.65rem 0 0;">Урочисте нагородження переможців відбулося в Актовій залі Головного корпусу за участі наукових керівників і партнерів.</p>
+              </div>
+              <span class="mono" style="color:var(--brand-indigo); font-weight:700;">Читати репортаж →</span>
+            </div>
+          </article>
+
+          <div style="display:grid; gap:1.5rem;">
+            <article class="news-card" data-ncat="education">
+              <div class="news-media">
+                <img src="./assets/lpnu-library.jpg" width="1600" height="900" loading="lazy" alt="Фасад Науково-технічної бібліотеки Львівської політехніки з латинським написом Hic mortui vivunt et muti loquuntur">
+              </div>
+              <div class="news-body">
+                <div class="news-meta mono"><span class="cat-tag">ОСВІТА І ВСТУП</span><span>15 ГРУД 2026</span></div>
+                <h3 class="news-title"><a href="#news">Науково-технічна бібліотека відкрила цілодобові читальні простори та інтеграцію з ENA</a></h3>
+              </div>
+            </article>
+
+            <article class="news-card" data-ncat="students">
+              <div class="news-media">
+                <img src="./assets/lpnu-main-building.jpg" width="1920" height="1280" loading="lazy" alt="Історичний фасад навчального корпусу Львівської політехніки зі скульптурними алегоріями науки й техніки">
+              </div>
+              <div class="news-body">
+                <div class="news-meta mono"><span class="cat-tag">СТУДЕНТСТВО</span><span>12 ГРУД 2026</span></div>
+                <h3 class="news-title"><a href="#news">Політехніка екскурсійна: відкрито зимовий сезон архітектурних маршрутів кампусом</a></h3>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="news-subgrid">
+          <article class="news-card" data-ncat="world">
+            <div class="news-body">
+              <div class="news-meta mono"><span class="cat-tag">МІЖНАРОДНА СПІВПРАЦЯ</span><span>10 ГРУД 2026</span></div>
+              <h3 class="news-title"><a href="#news">Нові академічні обміни Erasmus+ з університетами Німеччини, Польщі та Фінляндії</a></h3>
+              <span class="mono" style="color:var(--brand-indigo);">Детальніше →</span>
+            </div>
+          </article>
+          <article class="news-card" data-ncat="education">
+            <div class="news-body">
+              <div class="news-meta mono"><span class="cat-tag">ОСВІТА І ВСТУП</span><span>08 ГРУД 2026</span></div>
+              <h3 class="news-title"><a href="#admissions">Графік підготовчих курсів до НМТ-2027 та Зимового вступу</a></h3>
+              <span class="mono" style="color:var(--brand-indigo);">Детальніше →</span>
+            </div>
+          </article>
+          <article class="news-card" data-ncat="science">
+            <div class="news-body">
+              <div class="news-meta mono"><span class="cat-tag">НАУКА ТА ІННОВАЦІЇ</span><span>05 ГРУД 2026</span></div>
+              <h3 class="news-title"><a href="#highlights">Підсумки державної атестації наукових напрямів університету (категорії А і Б)</a></h3>
+              <span class="mono" style="color:var(--brand-indigo);">Детальніше →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Calendar Strip -->
+    <section class="section section-stone reveal" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">АФІША ПОДІЙ · КАЛЕНДАР КАМПУСУ</span>
+            <h2 class="section-h2">Незабаром у Львівській політехніці</h2>
+          </div>
+          <span class="mono">ОФЛАЙН + ОНЛАЙН ТРАНСЛЯЦІЇ</span>
+        </div>
+
+        <div class="events-grid">
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>19</strong><span>ГРУД 2026</span></div>
+              <span class="live-dot">ВІДКРИТО</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">День відкритих дверей ІКНІ та ІКТА</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">11:00 · 5-й н.к. + YouTube Live</p>
+            </div>
+          </a>
+
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>24</strong><span>ГРУД 2026</span></div>
+              <span class="ochre-tag">ЕКСКУРСІЯ</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">Політехніка екскурсійна: Головний корпус</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">14:00 · Актова зала, вул. Бандери, 12</p>
+            </div>
+          </a>
+
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>14</strong><span>СІЧ 2027</span></div>
+              <span class="live-dot">ДЕДЛАЙН</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">Старт Зимового вступу на підготовчі курси</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">10:00 · Приймальна комісія</p>
+            </div>
+          </a>
+
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>28</strong><span>СІЧ 2027</span></div>
+              <span class="ochre-tag">НАУКА</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">Зимовий Demo Day стартапів у SID City</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">15:30 · Tech Startup School</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Signature Institutional Highlights Bento -->
+    <section class="section reveal" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">КЛЮЧОВІ НАПРЯМИ УНІВЕРСИТЕТУ</span>
+            <h2 class="section-h2">Звіти, досягнення та рейтинги</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <a href="#solemn" class="bento-card bento-indigo">
+            <span class="mono" style="opacity:0.85;">01 / ПРОЗОРІСТЬ</span>
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.3rem;">Звіт ректора</h3>
+              <p style="margin:0; opacity:0.9; font-size:0.92rem;">Річні підсумки, фінансова відкритість та Стратегія розвитку до 2030 року.</p>
+            </div>
+            <span class="mono">Ознайомитись →</span>
+          </a>
+
+          <a href="#institutes" class="bento-card bento-card-light">
+            <span class="mono" style="color:var(--brand-indigo);">02 / ПІДРОЗДІЛИ</span>
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.3rem;">Інститути – досягнення</h3>
+              <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Наукові школи, лабораторії та міжнародні грантові перемоги 17 інститутів.</p>
+            </div>
+            <span class="mono" style="color:var(--brand-indigo);">Усі 17 інститутів →</span>
+          </a>
+
+          <a href="#events" class="bento-card bento-photo">
+            <img src="./assets/lpnu-campus-architecture.jpg" width="1920" height="1282" loading="lazy" alt="Фасад Головного корпусу Львівської політехніки для екскурсійної програми">
+            <div class="bento-photo-inner">
+              <span class="mono">03 / СПАДЩИНА</span>
+              <div>
+                <h3 style="margin:0 0 0.4rem; font-size:1.3rem;">Політехніка екскурсійна</h3>
+                <p style="margin:0; opacity:0.9; font-size:0.9rem;">Архітектурні маршрути Актовою залою та залою Захарієвича.</p>
+              </div>
+              <span class="mono">Замовити екскурсію →</span>
+            </div>
+          </a>
+
+          <a href="#highlights" class="bento-card bento-card-light">
+            <span class="ochre-tag">04 / THE WUR #3</span>
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.3rem;">Львівська політехніка у рейтингах</h3>
+              <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Times Higher Education WUR 2027 (№3 в Україні), QS World & Europe, Scopus.</p>
+            </div>
+            <span class="mono" style="color:var(--brand-indigo);">HTML-таблиці рейтингів →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17-Institute Swiss Index -->
+    <section class="section reveal" id="institutes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">СТРУКТУРА · 100% КАНОНІЧНИХ URL</span>
+            <h2 class="section-h2">Навчально-наукові інститути</h2>
+          </div>
+          <span class="mono">17 ПІДРОЗДІЛІВ · /ikni … /miok</span>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Фільтр інститутів за напрямом">
+          <button type="button" class="filter-tab inst-filter" data-cat="all" aria-pressed="true">Усі · 17</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="it" aria-pressed="false">IT та Електроніка</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="eng" aria-pressed="false">Інженерія та Енергетика</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="arch" aria-pressed="false">Архітектура та Будівництво</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="biz" aria-pressed="false">Бізнес, Право та Гуманітаристика</button>
+        </div>
+
+        <div class="institute-index" id="institute-index"></div>
+      </div>
+    </section>
+
+    <!-- Anti-PDF Admissions Showcase -->
+    <section class="section section-stone reveal" id="admissions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">ВСТУПНИКУ · СТРУКТУРОВАНІ ДАНІ ЗАМІСТЬ PDF-ПАСТКИ</span>
+            <h2 class="section-h2">Ключові освітні програми та умови вступу</h2>
+          </div>
+          <a href="https://vstup.lpnu.ua" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:48px;">Портал приймальної комісії ↗</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Код</th>
+                <th>Освітня програма</th>
+                <th>Інститут</th>
+                <th>Предмети НМТ</th>
+                <th>Форма / Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ochre-tag">F2</span></td><td><strong>Інженерія програмного забезпечення</strong></td><td>ІКНІ (<span class="mono">/ikni</span>)</td><td>Укр. мова, Математика, Історія, Іноземна / Фізика</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">F3</span></td><td><strong>Комп'ютерні науки та штучний інтелект</strong></td><td>ІКНІ (<span class="mono">/ikni</span>)</td><td>Укр. мова, Математика, Історія, Іноземна / Фізика</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">F7</span></td><td><strong>Комп’ютерна інженерія та кібербезпека</strong></td><td>ІКТА (<span class="mono">/ikta</span>)</td><td>Укр. мова, Математика, Історія, Фізика / Іноземна</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">G19</span></td><td><strong>Архітектура та містобудування</strong></td><td>ІАРД (<span class="mono">/iard</span>)</td><td>Укр. мова, Математика, Історія + Творчий конкурс</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">C1</span></td><td><strong>Економіка та міжнародний бізнес</strong></td><td>ІНЕМ (<span class="mono">/inem</span>)</td><td>Укр. мова, Математика, Історія, Іноземна мова</td><td>Денна / Заочна · Бюджет / Контракт</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dignified Solemn Obsidian Band (Zero Playful Motion) -->
+    <section class="solemn-band" id="solemn" aria-label="Пам'ять, служіння та офіційна позиція університету">
+      <div class="container">
+        <div class="solemn-grid">
+          <article class="solemn-card">
+            <div>
+              <span class="mono" style="color:var(--ink-inverse-muted);">МЕМОРІАЛ</span>
+              <h3 style="margin-top:0.5rem;">Книга пам'яті</h3>
+            </div>
+            <p>Вшанування студентів, випускників і працівників Львівської політехніки, які віддали життя за незалежність України.</p>
+            <a class="solemn-link" href="#solemn">Відкрити Книгу пам'яті →</a>
+          </article>
+
+          <article class="solemn-card">
+            <div>
+              <span class="mono" style="color:var(--ink-inverse-muted);">СПІЛЬНОТА</span>
+              <h3 style="margin-top:0.5rem;">Політехніки – для перемоги</h3>
+            </div>
+            <p>Волонтерські ініціативи, інженерні розробки, підтримка захисників та Ветеранський центр університету.</p>
+            <a class="solemn-link" href="#solemn">Дізнатися більше →</a>
+          </article>
+
+          <article class="solemn-card">
+            <div>
+              <span class="mono" style="color:var(--ink-inverse-muted);">КЕРІВНИЦТВО</span>
+              <h3 style="margin-top:0.5rem;">З ректорського столу</h3>
+            </div>
+            <p>Офіційні звернення ректора, стратегія розвитку 2030, щорічні звіти та ключові рішення Вченої ради.</p>
+            <a class="solemn-link" href="#solemn">Читати звернення →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pausable Innovation & Trust Ribbon -->
+    <section class="ribbon-section" aria-label="Інноваційні підрозділи та сертифікації">
+      <div class="container">
+        <div class="ribbon-header">
+          <span class="mono">ІННОВАЦІЙНА ЕКОСИСТЕМА ТА МІЖНАРОДНІ СТАНДАРТИ</span>
+          <button type="button" class="util-btn" id="ribbon-toggle" aria-pressed="false">Призупинити стрічку</button>
+        </div>
+      </div>
+      <div class="ribbon-viewport">
+        <div class="ribbon-track" id="ribbon-track">
+          <div class="ribbon-item">Tech Startup School</div>
+          <div class="ribbon-item">Tech Business School</div>
+          <div class="ribbon-item">SID City Scientific Park</div>
+          <div class="ribbon-item">ISO 9001:2015 Bureau Veritas</div>
+          <div class="ribbon-item">Erasmus+ Open4UA</div>
+          <div class="ribbon-item">Erasmus+ PROMENT</div>
+          <div class="ribbon-item">Erasmus+ OPTIMA</div>
+          <div class="ribbon-item">UNITWIN / UNESCO</div>
+          <div class="ribbon-item">Tech Startup School</div>
+          <div class="ribbon-item">Tech Business School</div>
+          <div class="ribbon-item">SID City Scientific Park</div>
+          <div class="ribbon-item">ISO 9001:2015 Bureau Veritas</div>
+          <div class="ribbon-item">Erasmus+ Open4UA</div>
+          <div class="ribbon-item">Erasmus+ PROMENT</div>
+          <div class="ribbon-item">Erasmus+ OPTIMA</div>
+          <div class="ribbon-item">UNITWIN / UNESCO</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-h3">Національний університет «Львівська політехніка»</h3>
+          <p style="color:var(--ink-inverse-muted); font-size:0.92rem; margin:0 0 1rem;">
+            79013, м. Львів, вул. Степана Бандери, 12<br>
+            Диспетчерська: +38 032 258-20-09
+          </p>
+          <p class="mono" style="color:var(--ink-inverse-muted);">ISO 9001:2015 · ERASMUS+ · WCAG 2.1 AA</p>
+        </div>
+
+        <div>
+          <h3 class="footer-h3">Громадські організації (8)</h3>
+          <ul class="footer-list">
+            <li><a href="#footer">Товариство «Просвіта»</a></li>
+            <li><a href="#footer">Первинна профспілкова організація працівників</a></li>
+            <li><a href="#footer">Колегія студентів</a></li>
+            <li><a href="#footer">Наукове товариство студентів та молодих вчених (НТСА)</a></li>
+            <li><a href="#footer">Профком студентів та аспірантів</a></li>
+            <li><a href="#footer">Асоціація випускників університету</a></li>
+            <li><a href="https://ntsh.org/" target="_blank" rel="noopener noreferrer">Наукове товариство ім. Т. Шевченка ↗</a></li>
+            <li><a href="https://best-lviv.org.ua/" target="_blank" rel="noopener noreferrer">BEST-Lviv ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-h3">Зворотний зв'язок та підтримка</h3>
+          <ul class="footer-list">
+            <li><a href="mailto:entrance@lpnu.ua">Приймальна комісія (entrance@lpnu.ua)</a></li>
+            <li><a href="mailto:coffice@lpnu.ua">Канцелярія університету (coffice@lpnu.ua)</a></li>
+            <li><a href="mailto:com.centre@lpnu.ua">Пресцентр «Центр комунікацій»</a></li>
+            <li><a href="#footer">Центр Ветеранського розвитку</a></li>
+            <li><a href="#footer">Інклюзивний освітній центр</a></li>
+            <li><a href="#footer">Психологічна служба</a></li>
+            <li><a href="https://www.youtube.com/@lpnu_official" target="_blank" rel="noopener noreferrer">YouTube (@lpnu_official) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Національний університет «Львівська політехніка», 1816–2026</span>
+        <span class="mono">Фото кампусу: <a href="./assets/CREDITS.md" style="color:var(--ink-inverse);">Wikimedia Commons (CC BY / CC BY-SA)</a> · lpnu-next</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ctrl+K Instant Search Modal -->
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="dialog-top">
+      <label for="search-input" id="search-dialog-title" class="mono" style="color:var(--brand-indigo); font-weight:700;">ПОШУК</label>
+      <input type="search" id="search-input" class="dialog-input" placeholder="Введіть: комп'ютерні науки, ІКНІ, вступ, екскурсія..." autocomplete="off">
+      <span class="mono" id="search-timing" style="color:var(--ink-muted);">1 мс</span>
+      <button type="button" class="util-btn" id="close-search-btn" aria-label="Закрити пошук">Esc</button>
+    </div>
+    <div class="dialog-facets" role="group" aria-label="Тип результатів">
+      <button type="button" class="util-btn search-facet" data-sfacet="all" aria-pressed="true">Усі</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Програма" aria-pressed="false">Програми</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Інститут" aria-pressed="false">Інститути</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Новина" aria-pressed="false">Новини</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Подія" aria-pressed="false">Події</button>
+    </div>
+    <div class="dialog-results" id="search-results" role="region" aria-live="polite"></div>
+  </dialog>
+
+  <script>
+    // 1. Canonical 17 Institutes Dataset
+    const INSTITUTES = [
+      { code: '01', abbr: 'ІКНІ', name: "Комп'ютерних наук та інформаційних технологій", slug: '/ikni', cat: 'it' },
+      { code: '02', abbr: 'ІКТА', name: 'Комп’ютерних технологій, автоматики та метрології', slug: '/ikta', cat: 'it' },
+      { code: '03', abbr: 'ІКТЕ', name: 'Інформаційно-комунікаційних технологій та електронної інженерії', slug: '/ikte', cat: 'it' },
+      { code: '04', abbr: 'ІМФН', name: 'Прикладної математики та фундаментальних наук', slug: '/imfn', cat: 'it' },
+      { code: '05', abbr: 'ІАРД', name: 'Архітектури та дизайну', slug: '/iard', cat: 'arch' },
+      { code: '06', abbr: 'ІБІБ', name: 'Будівництва, інфраструктури та безпеки життєдіяльності', slug: '/ibib', cat: 'arch' },
+      { code: '07', abbr: 'ІГДГ', name: 'Геодезії', slug: '/igdg', cat: 'arch' },
+      { code: '08', abbr: 'ІЕСК', name: 'Енергетики та систем керування', slug: '/iesk', cat: 'eng' },
+      { code: '09', abbr: 'ІМІТ', name: 'Механічної інженерії та транспорту', slug: '/imit', cat: 'eng' },
+      { code: '10', abbr: 'ІХХТ', name: 'Хімії та хімічних технологій', slug: '/ikhkht', cat: 'eng' },
+      { code: '11', abbr: 'ІПМТ', name: 'Поліграфії та медійних технологій', slug: '/ipmt', cat: 'eng' },
+      { code: '12', abbr: 'ІНЕМ', name: 'Економіки і менеджменту', slug: '/inem', cat: 'biz' },
+      { code: '13', abbr: 'ІВБІ', name: 'Державного управління, врядування та бізнесу', slug: '/ivbi', cat: 'biz' },
+      { code: '14', abbr: 'ІППО', name: 'Права, психології та інноваційної освіти', slug: '/ippo', cat: 'biz' },
+      { code: '15', abbr: 'ІГСН', name: 'Гуманітарних та соціальних наук', slug: '/igsn', cat: 'biz' },
+      { code: '16', abbr: 'ІПРО', name: 'Професійного розвитку та неперервної освіти', slug: '/ipro', cat: 'biz' },
+      { code: '17', abbr: 'МІОК', name: 'Міжнародний інститут освіти, культури та зв’язків з діаспорою', slug: '/miok', cat: 'biz' }
+    ];
+
+    const SEARCH_INDEX = [
+      ...INSTITUTES.map(i => ({ title: `${i.abbr} — Інститут ${i.name}`, type: 'Інститут', url: '#institutes', meta: i.slug })),
+      { title: 'F2 Інженерія програмного забезпечення (ІКНІ)', type: 'Програма', url: '#admissions', meta: 'НМТ · Бюджет/Контракт' },
+      { title: "F3 Комп'ютерні науки та штучний інтелект (ІКНІ)", type: 'Програма', url: '#admissions', meta: 'НМТ · Бюджет/Контракт' },
+      { title: 'F7 Комп’ютерна інженерія та кібербезпека (ІКТА)', type: 'Програма', url: '#admissions', meta: 'НМТ · Бюджет/Контракт' },
+      { title: 'G19 Архітектура та містобудування (ІАРД)', type: 'Програма', url: '#admissions', meta: 'Творчий конкурс' },
+      { title: 'C1 Економіка та міжнародний бізнес (ІНЕМ)', type: 'Програма', url: '#admissions', meta: 'НМТ · Денна / Заочна' },
+      { title: 'Студенти Львівської політехніки перемогли в конкурсі проєктів', type: 'Новина', url: '#news', meta: '17 груд. 2026 · Наука' },
+      { title: 'Науково-технічна бібліотека відкрила читальні простори', type: 'Новина', url: '#news', meta: '15 груд. 2026 · Освіта' },
+      { title: 'Львівська політехніка у рейтингах THE WUR 2027 (#3 в Україні)', type: 'Новина', url: '#highlights', meta: '/rankings' },
+      { title: 'День відкритих дверей ІКНІ та ІКТА (19 груд. 2026)', type: 'Подія', url: '#events', meta: '11:00 · 5-й н.к.' },
+      { title: 'Політехніка екскурсійна: Головний корпус (24 груд. 2026)', type: 'Подія', url: '#events', meta: '14:00 · Актова зала' },
+      { title: "Книга пам'яті та Політехніки – для перемоги", type: 'Подія', url: '#solemn', meta: 'Меморіал та спільнота' }
+    ];
+
+    // 2. Render & Filter 17 Institutes
+    const indexEl = document.getElementById('institute-index');
+    function renderInstitutes(filter) {
+      indexEl.innerHTML = INSTITUTES.map(item => {
+        const hidden = filter !== 'all' && item.cat !== filter ? 'hidden' : '';
+        return `<a class="inst-row" href="#institutes" data-cat="${item.cat}" ${hidden}>
+          <span class="mono inst-code">${item.code} / ${item.abbr}</span>
+          <span class="inst-name">${item.name}</span>
+          <span class="mono inst-slug">${item.slug} →</span>
+        </a>`;
+      }).join('');
+    }
+    renderInstitutes('all');
+
+    document.querySelectorAll('.inst-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.inst-filter').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        renderInstitutes(btn.dataset.cat);
+      });
+    });
+
+    // 3. Filter University News Magazine
+    document.querySelectorAll('.news-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-filter').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const cat = btn.dataset.ncat;
+        document.querySelectorAll('#news .news-card').forEach(card => {
+          card.hidden = cat !== 'all' && card.dataset.ncat !== cat;
+        });
+      });
+    });
+
+    // 4. Accessibility Controls
+    const contrastBtn = document.getElementById('contrast-toggle');
+    contrastBtn.addEventListener('click', () => {
+      const high = document.documentElement.getAttribute('data-contrast') === 'high';
+      if (high) {
+        document.documentElement.removeAttribute('data-contrast');
+        contrastBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        document.documentElement.setAttribute('data-contrast', 'high');
+        contrastBtn.setAttribute('aria-pressed', 'true');
+      }
+    });
+
+    document.querySelectorAll('[data-scale]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-scale]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const scale = btn.dataset.scale;
+        if (scale === '100') document.documentElement.removeAttribute('data-font-scale');
+        else document.documentElement.setAttribute('data-font-scale', scale);
+      });
+    });
+
+    // 5. Non-Freezing Curtain MegaMenu
+    const MEGA_DATA = {
+      polytechnica: { title: 'Політехніка', desc: 'Історія з 1816 року, Стратегія 2030, Вчена рада, публічна інформація та ISO 9001:2015.', links: ['Про Університет', 'Ректор та Керівництво', 'Стратегія 2030', 'Історія Університету', 'Публічна інформація', 'Академічна доброчесність'] },
+      institutes: { title: 'Інститути (17 підрозділів)', desc: 'Єдиний навігаційний індекс усіх 17 навчально-наукових інститутів зі збереженням канонічних адрес.', links: ['ІКНІ — Комп’ютерні науки', 'ІКТА — Автоматика та метрологія', 'ІКТЕ — Телекомунікації', 'ІАРД — Архітектура та дизайн', 'ІНЕМ — Економіка і менеджмент', 'Усі 17 інститутів →'] },
+      osvita: { title: 'Освіта', desc: 'Освітні програми, графіки навчального процесу, розклад занять, Центр підвищення кваліфікації фахівців.', links: ['Каталог освітніх програм (HTTPS)', 'Мікрокваліфікації', 'Аспірантура та докторантура', 'Центр підвищення кваліфікації фахівців', 'Графіки та розклад занять', 'Міжнародний офіс'] },
+      nauka: { title: 'Наука', desc: 'Наукові підрозділи, каталоги розробок, спецради, Науково-технічна бібліотека та ENA.', links: ['Наукові підрозділи', 'Каталог наукових розробок', 'Спеціалізовані вчені ради', 'Каталог дисертацій', 'Науково-технічна бібліотека', 'Електронний архів ENA'] },
+      projects: { title: 'Проєкти', desc: 'Активні міжнародні гранти, програми Erasmus+, інфраструктурні та інноваційні ініціативи університету.', links: ['Активні проєкти', 'Проєктний офіс', 'Офіс інфраструктурних проєктів', 'Erasmus+ (Open4UA, PROMENT, OPTIMA)'] }
+    };
+    const curtain = document.getElementById('mega-curtain');
+    const megaContent = document.getElementById('mega-content');
+    let activeMega = null;
+    function closeMega() {
+      activeMega = null;
+      curtain.hidden = true;
+      document.querySelectorAll('[data-mega]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    }
+    document.querySelectorAll('[data-mega]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.mega;
+        if (activeMega === key) return closeMega();
+        activeMega = key;
+        document.querySelectorAll('[data-mega]').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
+        const d = MEGA_DATA[key];
+        megaContent.innerHTML = `<div class="mega-hub"><div><span class="mono" style="color:var(--brand-indigo);">РОЗДІЛ</span><h3 style="margin:0.35rem 0 0.5rem; font-size:1.35rem;">${d.title}</h3><p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">${d.desc}</p></div><button type="button" class="util-btn" onclick="document.getElementById('mega-curtain').hidden=true;">Закрити меню ✕</button></div><ul class="mega-links">${d.links.map(l => `<li><a href="#main-content" onclick="document.getElementById('mega-curtain').hidden=true;"><span>${l}</span><span>→</span></a></li>`).join('')}</ul>`;
+        curtain.hidden = false;
+      });
+    });
+
+    // 6. Solid Architectural Spotlight Switcher (Manual switch, steady hero background)
+    const SPOTLIGHTS = [
+      { badge: '01 / ВСТУП 2026–2027', title: 'Зимовий вступ та відкритий підбір спеціальностей', desc: 'Порівнюйте умови прийому, предмети НМТ та вартість контракту у чистому HTML без завантаження PDF.', href: '#admissions', linkText: 'Перейти до програм вступу →' },
+      { badge: '02 / НАУКА ТА КАМПУС', title: 'Державна атестація наукових напрямів (А і Б)', desc: 'Лабораторії, каталоги розробок, Науково-технічна бібліотека та відкритий науковий архів ENA.', href: '#news', linkText: 'Читати новини науки →' },
+      { badge: '03 / THE WUR 2027', title: '№3 серед усіх університетів України', desc: 'Позиція 1801–2000 у світовому рейтингу Times Higher Education WUR 2027 та сильні позиції у QS.', href: '#highlights', linkText: 'Переглянути рейтинги →' }
+    ];
+    document.querySelectorAll('.sp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.sp);
+        const s = SPOTLIGHTS[idx];
+        document.getElementById('sp-badge').textContent = s.badge;
+        document.getElementById('sp-title').textContent = s.title;
+        document.getElementById('sp-desc').textContent = s.desc;
+        const link = document.getElementById('sp-link');
+        link.href = s.href;
+        link.textContent = s.linkText;
+        document.querySelectorAll('.sp-tab').forEach(t => t.setAttribute('aria-selected', String(Number(t.dataset.sp) === idx)));
+      });
+    });
+
+    // 7. Ctrl+K Instant Search Modal with Facets
+    const dialog = document.getElementById('search-dialog');
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+    const searchTiming = document.getElementById('search-timing');
+    let activeFacet = 'all';
+
+    function runSearch(query) {
+      const t0 = performance.now();
+      const q = query.trim().toLowerCase();
+      const matches = SEARCH_INDEX.filter(item => {
+        const facetOk = activeFacet === 'all' || item.type === activeFacet;
+        const textOk = !q || (item.title + ' ' + item.meta + ' ' + item.type).toLowerCase().includes(q);
+        return facetOk && textOk;
+      }).slice(0, 10);
+      const elapsed = Math.max(1, Math.round(performance.now() - t0));
+      searchTiming.textContent = `${elapsed} мс · ${matches.length} рез.`;
+      searchResults.innerHTML = matches.length
+        ? matches.map(m => `<a class="result-row" href="${m.url}" onclick="document.getElementById('search-dialog').close();"><div><strong>${m.title}</strong><div class="mono" style="color:var(--ink-muted);">${m.meta}</div></div><span class="ochre-tag">${m.type}</span></a>`).join('')
+        : '<p style="margin:0.5rem 0; color:var(--ink-secondary);">Нічого не знайдено. Спробуйте: «ІКНІ», «комп’ютерні науки», «вступ».</p>';
+    }
+    function openSearch() { closeMega(); dialog.showModal(); runSearch(searchInput.value); searchInput.focus(); }
+    ['open-search-btn', 'hero-search-trigger', 'hero-search-go'].forEach(id => document.getElementById(id).addEventListener('click', openSearch));
+    document.getElementById('close-search-btn').addEventListener('click', () => dialog.close());
+    searchInput.addEventListener('input', e => runSearch(e.target.value));
+    document.querySelectorAll('.search-facet').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.search-facet').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        activeFacet = btn.dataset.sfacet;
+        runSearch(searchInput.value);
+      });
+    });
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dialog.open ? dialog.close() : openSearch(); }
+      else if (e.key === 'Escape') { closeMega(); }
+    });
+
+    // 8. Mobile Drawer, Ribbon Pause & Scroll-Reveal Choreography
+    const mobileBtn = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileDrawer.hidden;
+      mobileDrawer.hidden = !open;
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    const ribbonBtn = document.getElementById('ribbon-toggle');
+    const ribbonTrack = document.getElementById('ribbon-track');
+    ribbonBtn.addEventListener('click', () => {
+      const paused = ribbonTrack.classList.toggle('paused');
+      ribbonBtn.setAttribute('aria-pressed', String(paused));
+      ribbonBtn.textContent = paused ? 'Відновити стрічку' : 'Призупинити стрічку';
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>

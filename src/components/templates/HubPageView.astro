@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CampusMap from '@/components/islands/CampusMap.svelte';
+import ErasmusGrid from '@/components/sections/ErasmusGrid.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { getCms } from '@/lib/cms/adapter';
+import type { HubPageDef } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+import { buildUniversitySchema } from '@/lib/seo/schema';
+
+interface Props {
+  locale: Locale;
+  page: HubPageDef;
+}
+
+const { locale, page } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+const showCampusMap = page.canonicalUk === '/students' || page.canonicalUk === '/about';
+const showErasmus = page.canonicalUk === '/projects';
+const cms = getCms();
+const campusBuildings = showCampusMap ? await cms.getCampusBuildings() : [];
+const erasmusProjects = showErasmus ? await cms.getErasmusProjects() : [];
+const title = uk ? page.titleUk : page.titleEn;
+const accent = uk ? page.accentUk : page.accentEn;
+const lead = uk ? page.leadUk : page.leadEn;
+const canonicalPath = uk ? page.canonicalUk : page.canonicalEn;
+const alternatePath = uk ? page.canonicalEn : page.canonicalUk;
+const localizeHref = (h: string, ext?: boolean) => (ext || !h.startsWith('/') ? h : `${pre}${h}`);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = page.canonicalUk === '/about' ? [buildUniversitySchema(origin, locale)] : undefined;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title}${accent ? ` ${accent}` : ''} | ${uk ? 'Львівська політехніка' : 'Lviv Polytechnic'}`}
+  description={lead}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+  breadcrumbs={[{ label: accent ? `${title} ${accent}` : title }]}
+  schemas={schemas}
+>
+  <PageHero
+    variant={page.solemn ? 'navy' : 'stone'}
+    eyebrow={uk ? page.eyebrowUk : page.eyebrowEn}
+    title={title}
+    italicAccent={accent}
+    lead={lead}
+    facts={page.facts?.map((f) => ({ value: f.value, label: uk ? f.labelUk : f.labelEn }))}
+    actions={page.actions?.map((a) => ({
+      label: uk ? a.labelUk : a.labelEn,
+      href: uk ? a.hrefUk : a.hrefEn,
+      external: a.external
+    }))}
+  />
+
+  <section class="bg-[var(--surface-card)] py-14 sm:py-20">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-14">
+      {page.sections.map((sec) => (
+        <div id={sec.id} class="grid lg:grid-cols-12 gap-8 pt-10 first:pt-0 border-t first:border-t-0 border-[var(--border-hairline)]">
+          <div class="lg:col-span-5">
+            <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0">
+              {uk ? sec.titleUk : sec.titleEn}
+            </h2>
+            <p class="text-[1rem] text-[var(--ink-secondary)] leading-relaxed mt-3 mb-0">
+              {uk ? sec.bodyUk : sec.bodyEn}
+            </p>
+          </div>
+          <div class="lg:col-span-7 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+            {sec.items?.map((item) => (
+              <a
+                href={localizeHref(item.href, item.external)}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="py-4 px-2 -mx-2 flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] transition-colors group"
+              >
+                <div class="min-w-0">
+                  <span class="block text-[1rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">
+                    {uk ? item.labelUk : item.labelEn}
+                  </span>
+                  {(item.descUk || item.descEn) && (
+                    <span class="block text-[0.875rem] text-[var(--ink-secondary)] mt-0.5">
+                      {uk ? item.descUk : item.descEn}
+                    </span>
+                  )}
+                </div>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
+                  {item.external ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {showCampusMap && <CampusMap client:visible locale={locale} buildings={campusBuildings} />}
+  {showErasmus && <ErasmusGrid locale={locale} projects={erasmusProjects} />}
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import type { InstituteDocument } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  documents: InstituteDocument[];
+}
+
+const { locale, documents } = Astro.props;
+const uk = locale === 'uk';
+---
+
+<div class="mt-12">
+  <div class="mb-6">
+    <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0">
+      {uk ? 'Документи та матеріали' : 'Documents & Resources'}
+    </h2>
+    <p class="text-[0.9375rem] text-[var(--ink-secondary)] mt-1.5 mb-0">
+      {uk
+        ? 'Офіційні буклети, програми вступних випробувань та положення відкриваються у новій вкладці або завантажуються в один клік.'
+        : 'Official institute booklets, syllabus references, and regulations open directly in a new tab or download in one click.'}
+    </p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    {documents.map((doc) => (
+      <article class="bg-[var(--surface-canvas)] border border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] p-5 flex flex-col justify-between gap-4 transition-colors">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[0.8125rem] font-semibold tracking-wide text-[var(--brand-brass-text)]">
+              {doc.type === 'PDF' ? 'PDF' : (uk ? 'Портал' : 'Resource')}
+            </span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] shrink-0">
+              {doc.type === 'PDF'
+                ? <path d="M4 2h5l3 3v9H4V2zm5 0v3h3M6 8h4M6 11h4" />
+                : <path d="M5 11 11 5M6 5h5v5" />}
+            </svg>
+          </div>
+          <h3 class="text-[1rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
+            {uk ? doc.titleUk : doc.titleEn}
+          </h3>
+          <p class="text-[0.875rem] text-[var(--ink-secondary)] mt-1 mb-0">
+            {uk ? doc.metaUk : doc.metaEn}
+          </p>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-4">
+          <a
+            href={doc.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[36px] inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline hover:underline"
+          >
+            <span>{doc.type === 'PDF' ? (uk ? 'Відкрити' : 'Open') : (uk ? 'Перейти на lpnu.ua' : 'View on lpnu.ua')}</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
+          </a>
+          {doc.downloadable && (
+            <a
+              href={doc.url}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[36px] inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline hover:underline"
+            >
+              <span>{uk ? 'Завантажити' : 'Download'}</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8m0 0-3-3m3 3 3-3M3 13h10" /></svg>
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

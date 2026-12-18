@@ -1,0 +1,5 @@
+Contact: mailto:web@lpnu.ua
+Contact: https://lpnu.ua/viddil-prvs
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: uk, en
+Canonical: https://lpnu.ua/.well-known/security.txt

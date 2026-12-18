@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
+import { getCms } from '@/lib/cms/adapter';
+const institutes = await getCms().getInstitutes();
+---
+
+<BaseLayout
+  locale="en"
+  title="17 Academic Institutes | Lviv Polytechnic"
+  description="Complete directory of all 17 academic and research institutes at Lviv Polytechnic National University."
+  canonicalPath="/en/institutes"
+  alternatePath="/institutes"
+  breadcrumbs={[{ label: 'Institutes' }]}
+>
+  <PageHero
+    variant="navy"
+    eyebrow="University Structure"
+    title="Academic and Research"
+    italicAccent="Institutes"
+    lead="Seventeen autonomous institutes spanning computer science, architecture, sustainable power, mechanical engineering, and social sciences."
+    actions={[
+      { label: 'Program Catalog', href: '/en/programs' },
+      { label: 'Official University Structure (lpnu.ua)', href: 'https://lpnu.ua/systema-upravlinnia-iakistiu/struktura-universytetu', external: true }
+    ]}
+  />
+  <InstituteIndex client:load locale="en" institutes={institutes} showSearch={true} useDirectoryUrls={true} />
+</BaseLayout>

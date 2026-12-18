@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCms } from '@/lib/cms/adapter';
+import type { FullNewsItem } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+import { imageSources } from '@/lib/ui/media';
+import { buildNewsArticleSchema } from '@/lib/seo/schema';
+
+interface Props {
+  locale: Locale;
+  article: FullNewsItem;
+}
+
+const { locale, article } = Astro.props;
+const heroImg = imageSources(article.image);
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+const title = uk ? article.titleUk : article.titleEn;
+const summary = uk ? article.summaryUk : article.summaryEn;
+const paragraphs = uk ? article.paragraphsUk : article.paragraphsEn;
+const quote = uk ? article.quoteUk : article.quoteEn;
+const allNews = await getCms().getNews();
+const related = allNews.filter((n) => n.slug !== article.slug).slice(0, 3);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = [buildNewsArticleSchema(origin, locale, article)];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} | ${uk ? 'Новини ЛП' : 'LPNU News'}`}
+  description={summary}
+  canonicalPath={`${pre}/news/${article.slug}`}
+  alternatePath={uk ? `/en/news/${article.slug}` : `/news/${article.slug}`}
+  ogImage={article.image}
+  ogImageAlt={uk ? article.altUk : article.altEn}
+  ogType="article"
+  breadcrumbs={[
+    { label: uk ? 'Новини' : 'News', href: `${pre}/news` },
+    { label: uk ? article.badgeUk : article.badgeEn }
+  ]}
+  schemas={schemas}
+>
+  <article class="bg-[var(--surface-canvas)] py-12 sm:py-16 border-b border-[var(--border-hairline)]">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 text-[0.875rem] mb-4">
+          <span class="font-semibold text-[var(--brand-brass-text)]">{uk ? article.badgeUk : article.badgeEn}</span>
+          <span aria-hidden="true" class="w-px h-3.5 bg-[var(--border-strong)]"></span>
+          <time class="text-[var(--ink-muted)] tabular-nums">{uk ? article.dateUk : article.dateEn}</time>
+          <span aria-hidden="true" class="w-px h-3.5 bg-[var(--border-strong)]"></span>
+          <span class="text-[var(--ink-muted)]">{uk ? article.readTimeUk : article.readTimeEn}</span>
+        </div>
+        <h1 class="font-display hanging-punct text-[clamp(1.85rem,3.4vw,3rem)] font-medium tracking-[-0.03em] leading-[1.1] text-[var(--ink-primary)] m-0">
+          {title}
+        </h1>
+        <p class="text-[1.125rem] sm:text-[1.25rem] text-[var(--ink-secondary)] leading-relaxed mt-5 mb-0">{summary}</p>
+      </div>
+
+      <figure class="my-10 overflow-hidden bg-[var(--surface-stone)] aspect-[16/9] max-h-[560px] w-full">
+        <picture class="contents"><source srcset={heroImg.avif} type="image/avif" /><source srcset={heroImg.webp} type="image/webp" /><img src={heroImg.fallback} alt={uk ? article.altUk : article.altEn} width="1440" height="810" loading="eager" class="w-full h-full object-cover" /></picture>
+      </figure>
+
+      <div class="max-w-[65ch] space-y-6 text-[1.0625rem] leading-[1.7] text-[var(--ink-primary)]">
+        {paragraphs.map((p) => <p class="m-0">{p}</p>)}
+        <blockquote class="my-8 pl-6 border-l-2 border-[var(--brand-brass-light)] font-editorial italic text-[1.45rem] sm:text-[1.65rem] leading-[1.35] text-[var(--brand-navy)]">
+          {quote}
+        </blockquote>
+        <div class="pt-6 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-4 text-[0.9375rem]">
+          <a href={`${pre}/news`} class="font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline">
+            {uk ? '← Усі новини' : '← All news stories'}
+          </a>
+          <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--brand-navy)]">
+            {uk ? 'Першоджерело на lpnu.ua ↗' : 'Original publication on lpnu.ua ↗'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="bg-[var(--surface-card)] py-12 sm:py-16">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
+      <h2 class="font-display text-xl font-medium text-[var(--ink-primary)] m-0 mb-8">
+        {uk ? 'Інші новини університету' : 'Related Stories'}
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {related.map((r) => (
+          <a href={`${pre}/news/${r.slug}`} class="group no-underline border-b border-[var(--border-hairline)] pb-5 block">
+            <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-1.5">{uk ? r.badgeUk : r.badgeEn} · {uk ? r.dateUk : r.dateEn}</div>
+            <div class="text-[1.0625rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] group-hover:underline leading-snug">{uk ? r.titleUk : r.titleEn}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

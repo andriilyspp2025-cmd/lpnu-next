@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ProgramCatalog from '@/components/islands/ProgramCatalog.svelte';
+import { getCms } from '@/lib/cms/adapter';
+import { buildProgramsSchema } from '@/lib/seo/schema';
+const cms = getCms();
+const [programs, institutes] = await Promise.all([cms.getPrograms(), cms.getInstitutes()]);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = [buildProgramsSchema(origin, 'en', programs, institutes)];
+---
+
+<BaseLayout
+  locale="en"
+  title="Degree Program Directory | Lviv Polytechnic"
+  description="Bachelor, Master, and Doctoral (PhD) degree programs across 17 academic and research institutes at Lviv Polytechnic National University."
+  canonicalPath="/en/programs"
+  alternatePath="/programs"
+  breadcrumbs={[{ label: 'Education', href: '/en/education' }, { label: 'Programs' }]}
+  schemas={schemas}
+>
+  <PageHero
+    variant="navy"
+    eyebrow="Academic Catalog"
+    title="Degree programs"
+    italicAccent="at Lviv Polytechnic"
+    lead="Search accredited Bachelor, Master, and Doctoral programs across 17 institutes by specialization, study mode, or code."
+    actions={[
+      { label: 'Official Catalog (directory.lpnu.ua)', href: 'https://directory.lpnu.ua', external: true },
+      { label: 'Admissions Rules (lpnu.ua)', href: 'https://lpnu.ua/pryimalna-komisiia/pravyla-pryiomu', external: true }
+    ]}
+  />
+  <ProgramCatalog client:load locale="en" programs={programs} institutes={institutes} />
+</BaseLayout>

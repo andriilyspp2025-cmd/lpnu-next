@@ -1,0 +1,32 @@
+---
+import type { BreadcrumbItem, Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  items: BreadcrumbItem[];
+}
+
+const { locale, items } = Astro.props;
+const ui = getUi(locale);
+const homeHref = locale === 'uk' ? '/' : '/en';
+
+const fullTrail: BreadcrumbItem[] = [{ label: ui.breadcrumbHome, href: homeHref }, ...items];
+---
+
+<nav aria-label={ui.breadcrumbLabel} class="border-b border-[var(--border-hairline)] bg-[var(--surface-card)]">
+  <ol class="max-w-[1440px] mx-auto px-[var(--gutter)] py-2.5 flex flex-wrap items-center gap-2 list-none m-0 text-sm">
+    {fullTrail.map((item, idx) => (
+      <li class="inline-flex items-center gap-2">
+        {idx > 0 && <span aria-hidden="true" class="text-[var(--ink-muted)]">/</span>}
+        {item.href && idx < fullTrail.length - 1 ? (
+          <a href={item.href} class="text-[var(--ink-secondary)] hover:text-[var(--brand-navy)] no-underline hover:underline py-1">
+            {item.label}
+          </a>
+        ) : (
+          <span aria-current="page" class="font-semibold text-[var(--ink-primary)] py-1">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

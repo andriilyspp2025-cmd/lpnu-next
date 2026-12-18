@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import type { CompliancePageDef } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  page: CompliancePageDef;
+}
+
+const { locale, page } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+const title = uk ? page.titleUk : page.titleEn;
+const accent = uk ? page.accentUk : page.accentEn;
+const lead = uk ? page.leadUk : page.leadEn;
+const canonicalPath = uk ? page.canonicalUk : page.canonicalEn;
+const alternatePath = uk ? page.canonicalEn : page.canonicalUk;
+const localizeHref = (h: string, ext?: boolean) => (ext || !h.startsWith('/') || h.startsWith('/.') || h === '/sitemap.xml' ? h : `${pre}${h}`);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title}${accent ? ` ${accent}` : ''} | ${uk ? 'Львівська політехніка' : 'Lviv Polytechnic'}`}
+  description={lead}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+  breadcrumbs={[{ label: accent ? `${title} ${accent}` : title }]}
+>
+  <PageHero
+    variant={page.variant}
+    eyebrow={uk ? page.eyebrowUk : page.eyebrowEn}
+    title={title}
+    italicAccent={accent}
+    lead={lead}
+    facts={page.facts.map((f) => ({ value: f.value, label: uk ? f.labelUk : f.labelEn }))}
+    actions={page.action ? [{ label: uk ? page.action.labelUk : page.action.labelEn, href: page.action.href, external: page.action.external }] : undefined}
+  />
+
+  <section class="bg-[var(--surface-card)] py-14 sm:py-20">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-12">
+      {page.sections.map((sec) => (
+        <div id={sec.id} class="grid lg:grid-cols-12 gap-8 pt-10 first:pt-0 border-t first:border-t-0 border-[var(--border-hairline)]">
+          <div class="lg:col-span-5">
+            <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0">
+              {uk ? sec.titleUk : sec.titleEn}
+            </h2>
+            <p class="text-[1rem] text-[var(--ink-secondary)] leading-relaxed mt-3 mb-0">
+              {uk ? sec.bodyUk : sec.bodyEn}
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            {(uk ? sec.bulletsUk : sec.bulletsEn) && (
+              <ul class="list-none m-0 p-0 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                {(uk ? sec.bulletsUk : sec.bulletsEn)?.map((b) => (
+                  <li class="py-3.5 text-[0.9375rem] leading-relaxed text-[var(--ink-primary)] flex items-start gap-3">
+                    <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--brand-brass-light)] shrink-0"></span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {sec.links && sec.links.length > 0 && (
+              <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                {sec.links.map((item) => (
+                  <a
+                    href={localizeHref(item.href, item.external)}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    class="py-4 px-2 -mx-2 flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] transition-colors group"
+                  >
+                    <span class="text-[1rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">
+                      {uk ? item.labelUk : item.labelEn}
+                    </span>
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
+                      {item.external ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import AccessibilityPopover from '@/components/islands/AccessibilityPopover.svelte';
+import CommandPalette from '@/components/islands/CommandPalette.svelte';
+import MegaMenu from '@/components/islands/MegaMenu.svelte';
+import { getPrimaryNav, type Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  alternatePath: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+const ui = getUi(locale);
+const groups = getPrimaryNav(locale);
+const homeHref = locale === 'uk' ? '/' : '/en';
+const ukHref = locale === 'uk' ? '/' : alternatePath;
+const enHref = locale === 'en' ? '/en' : alternatePath;
+const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg';
+---
+
+<header
+  transition:name="site-header"
+  transition:animate="none"
+  class="sticky top-0 z-40 border-b border-[var(--border-hairline)] backdrop-blur-md bg-[color-mix(in_srgb,var(--surface-canvas)_94%,transparent)]"
+>
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] min-h-[76px] py-2 flex items-center justify-between gap-1.5 sm:gap-4">
+    <a href={homeHref} aria-label={ui.siteName} class="inline-flex items-center gap-1.5 sm:gap-3 no-underline min-h-[44px] shrink-0 group">
+      <img
+        src={logoSrc}
+        alt=""
+        width="42"
+        height="40"
+        class="h-[30px] sm:h-[42px] w-auto shrink-0 lpnu-logo-light transition-transform duration-300 ease-editorial group-hover:scale-[1.03]"
+      />
+      <span class="font-display text-[0.75rem] sm:text-[1rem] font-semibold tracking-[-0.02em] leading-[1.1] text-[var(--ink-primary)] max-w-[82px] sm:max-w-none sm:whitespace-nowrap">
+        {ui.shortBrand}
+      </span>
+    </a>
+
+    <div class="nav-desktop-wrap items-center justify-center flex-1 min-w-0">
+      <MegaMenu
+        client:media="(min-width: 1180px)"
+        mode="desktop"
+        groups={groups}
+        navLabel={ui.mainNavLabel}
+        sectionLabel={ui.sectionLabel}
+        hubAction={ui.hubAction}
+        menuOpenLabel={ui.menuOpen}
+        menuCloseLabel={ui.menuClose}
+      />
+    </div>
+
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <CommandPalette
+        client:idle
+        locale={locale}
+        triggerLabel={ui.searchTrigger}
+        ariaLabel={ui.searchLabel}
+        placeholder={ui.searchPlaceholder}
+        emptyText={ui.searchEmpty}
+        hintText={ui.searchHint}
+        closeLabel={ui.closeLabel}
+      />
+
+      <a
+        href={locale === 'uk' ? enHref : ukHref}
+        hreflang={locale === 'uk' ? 'en' : 'uk'}
+        aria-label={`${locale === 'uk' ? 'EN' : 'UK'} — ${ui.langSwitchLabel}`}
+        class="md:hidden min-w-[44px] min-h-[44px] px-2.5 rounded-full border border-transparent hover:border-[var(--brand-brass-light)] bg-[color-mix(in_srgb,var(--ink-primary)_5%,transparent)] hover:bg-[var(--surface-card)] inline-flex items-center justify-center text-[0.8125rem] font-semibold text-[var(--ink-primary)] no-underline active:scale-[0.98] transition-all ease-editorial"
+      >
+        {locale === 'uk' ? 'EN' : 'UK'}
+      </a>
+
+      <div
+        class="hidden md:grid grid-cols-2 relative items-center rounded-full p-1 bg-[color-mix(in_srgb,var(--ink-primary)_5%,transparent)] border border-transparent hover:border-[var(--border-hairline)] min-h-[44px] transition-colors"
+        role="group"
+        aria-label={ui.langSwitchLabel}
+      >
+        <span
+          aria-hidden="true"
+          class:list={[
+            'lang-slider-bg z-0 pointer-events-none col-start-1 row-start-1 h-[34px] w-full rounded-full bg-[var(--surface-card)] shadow-[0_1px_3px_rgba(11,19,43,0.12)] transition-transform duration-300 ease-editorial',
+            locale === 'en' ? 'translate-x-full' : 'translate-x-0'
+          ]}
+        ></span>
+        {locale === 'uk' ? (
+          <span
+            aria-current="page"
+            class="relative z-10 col-start-1 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] lang-slider-active font-semibold text-[var(--brand-navy)] select-none"
+          >
+            UK
+          </span>
+        ) : (
+          <a
+            href={ukHref}
+            hreflang="uk"
+            class="relative z-10 col-start-1 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline transition-colors"
+          >
+            UK
+          </a>
+        )}
+        {locale === 'en' ? (
+          <span
+            aria-current="page"
+            class="relative z-10 col-start-2 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] lang-slider-active font-semibold text-[var(--brand-navy)] select-none"
+          >
+            EN
+          </span>
+        ) : (
+          <a
+            href={enHref}
+            hreflang="en"
+            class="relative z-10 col-start-2 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline transition-colors"
+          >
+            EN
+          </a>
+        )}
+      </div>
+
+      <AccessibilityPopover client:load locale={locale} />
+
+      <div class="nav-mobile-wrap">
+        <MegaMenu
+          client:media="(max-width: 1179px)"
+          mode="mobile"
+          groups={groups}
+          navLabel={ui.mainNavLabel}
+          sectionLabel={ui.sectionLabel}
+          hubAction={ui.hubAction}
+          menuOpenLabel={ui.menuOpen}
+          menuCloseLabel={ui.menuClose}
+        />
+      </div>
+    </div>
+  </div>
+</header>
