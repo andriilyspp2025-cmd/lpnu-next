@@ -17,6 +17,7 @@
   --color-indigo-brand: var(--brand-indigo);
   --color-indigo-deep: var(--brand-indigo-deep);
   --color-cobalt: var(--brand-cobalt);
+  --color-indigo-soft: var(--brand-indigo-soft);
   --color-signal: var(--brand-signal);
   --color-ochre: var(--brand-ochre);
   --color-coral: var(--brand-coral);
@@ -27,6 +28,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -37,7 +39,7 @@
     font-size: var(--text-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -45,16 +47,32 @@
   font-family: var(--font-display);
 }
 
-.font-mono-tech {
+.font-mono-tech,
+.mono-num {
   font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: 'tnum' 1, 'zero' 1;
 }
 
 .font-serif-editorial {
   font-family: var(--font-serif);
 }
 
+.hanging-punct {
+  hanging-punctuation: first allow-end last;
+}
+
+.shadow-subtle {
+  box-shadow: var(--shadow-subtle);
+}
+
+.shadow-popover {
+  box-shadow: var(--shadow-popover);
+}
+
+/* High-contrast active state text safety */
 [data-contrast='high'] [aria-pressed='true'],
-[data-contrast='high'] [aria-expanded='true'] {
+[data-contrast='high'] [aria-expanded='true'],
+[data-contrast='high'] .btn-primary {
   color: #000000 !important;
 }

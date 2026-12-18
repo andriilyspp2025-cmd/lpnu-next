@@ -1,34 +1,42 @@
 ---
+import AccessibilityPopover from '@/components/islands/AccessibilityPopover.svelte';
+import CommandPalette from '@/components/islands/CommandPalette.svelte';
 import MegaMenu from '@/components/islands/MegaMenu.svelte';
 import { getPrimaryNav, type Locale } from '@/lib/i18n/navigation';
 import { getUi } from '@/lib/i18n/ui';
 
 interface Props {
   locale: Locale;
+  alternatePath: string;
 }
 
-const { locale } = Astro.props;
+const { locale, alternatePath } = Astro.props;
 const ui = getUi(locale);
 const groups = getPrimaryNav(locale);
 const homeHref = locale === 'uk' ? '/' : '/en';
-const searchHref = locale === 'uk' ? '/search' : '/en/search';
+const ukHref = locale === 'uk' ? '/' : alternatePath;
+const enHref = locale === 'en' ? '/en' : alternatePath;
 ---
 
-<header class="sticky top-0 z-40 bg-[var(--surface-card)] border-b border-[var(--border-hairline)]">
-  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] min-h-[76px] flex items-center justify-between gap-4">
-    <a href={homeHref} class="inline-flex items-center gap-3.5 no-underline min-h-12 shrink-0">
-      <div class="w-11 h-11 rounded bg-[var(--brand-indigo)] grid place-items-center text-white shrink-0" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<header class="sticky top-0 z-40 border-b border-[var(--border-hairline)] backdrop-blur-md bg-[color-mix(in_srgb,var(--surface-canvas)_90%,transparent)]">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+    <a href={homeHref} aria-label={ui.siteName} class="inline-flex items-center gap-2 sm:gap-3 no-underline min-h-11 min-w-0 shrink group">
+      <div class="w-8 h-8 sm:w-9 sm:h-9 bg-[var(--brand-indigo)] grid place-items-center text-white shrink-0 transition-colors group-hover:bg-[var(--brand-indigo-deep)]" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M4 20h16M6 20V9l6-4 6 4v11M9 20v-6a3 3 0 0 1 6 0v6" />
         </svg>
       </div>
-      <span class="flex flex-col leading-tight">
-        <strong class="font-display text-[0.92rem] font-bold tracking-tight text-[var(--ink-primary)]">{ui.shortBrand}</strong>
-        <span class="font-mono-tech text-[0.7rem] text-[var(--ink-muted)] tracking-wider">{ui.tagline}</span>
+      <span class="flex flex-col leading-[1.1] min-w-0">
+        <strong class="font-display text-[0.65rem] sm:text-[0.94rem] font-semibold tracking-tight text-[var(--ink-primary)]">
+          {ui.shortBrand}
+        </strong>
+        <span class="mono-num text-[0.625rem] sm:text-[0.72rem] text-[var(--ink-muted)] tracking-[0.12em] mt-0.5">
+          {ui.tagline}
+        </span>
       </span>
     </a>
 
-    <div class="flex items-center gap-2 lg:gap-4">
+    <div class="hidden lg:flex items-center justify-center flex-1">
       <MegaMenu
         client:load
         groups={groups}
@@ -38,15 +46,90 @@ const searchHref = locale === 'uk' ? '/search' : '/en/search';
         menuOpenLabel={ui.menuOpen}
         menuCloseLabel={ui.menuClose}
       />
+    </div>
+
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <CommandPalette
+        client:load
+        locale={locale}
+        triggerLabel={ui.searchTrigger}
+        ariaLabel={ui.searchLabel}
+        placeholder={ui.searchPlaceholder}
+        emptyText={ui.searchEmpty}
+        hintText={ui.searchHint}
+        groupServicesLabel={ui.searchGroupServices}
+        groupInstitutesLabel={ui.searchGroupInstitutes}
+        groupProgramsLabel={ui.searchGroupPrograms}
+        closeLabel={ui.closeLabel}
+      />
 
       <a
-        href={searchHref}
-        aria-label={ui.searchLabel}
-        class="min-h-12 px-4 border border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-primary)] rounded-full text-sm font-semibold inline-flex items-center gap-2.5 no-underline hover:border-[var(--brand-indigo)] transition-colors"
+        href={locale === 'uk' ? enHref : ukHref}
+        hreflang={locale === 'uk' ? 'en' : 'uk'}
+        aria-label={ui.langSwitchLabel}
+        class="md:hidden w-11 h-11 inline-flex items-center justify-center border border-[var(--border-hairline)] bg-[var(--surface-card)] mono-num text-[0.8125rem] font-semibold text-[var(--ink-primary)] no-underline hover:border-[var(--brand-indigo)]"
       >
-        <span>{ui.searchLabel}</span>
-        <kbd class="hidden sm:inline-block font-mono-tech text-[0.7rem] px-2 py-0.5 border border-[var(--border-strong)] rounded-full bg-[var(--surface-card)] text-[var(--ink-secondary)]">Ctrl+K</kbd>
+        {locale === 'uk' ? 'EN' : 'UK'}
       </a>
+
+      <div
+        class="hidden md:inline-flex items-center border border-[var(--border-hairline)] bg-[var(--surface-card)] h-11 p-0.5"
+        role="group"
+        aria-label={ui.langSwitchLabel}
+      >
+        <a
+          href={ukHref}
+          hreflang="uk"
+          aria-current={locale === 'uk' ? 'page' : undefined}
+          class:list={[
+            'px-2.5 h-full inline-flex items-center mono-num text-[0.8125rem] font-semibold no-underline transition-colors',
+            locale === 'uk'
+              ? 'bg-[var(--brand-indigo)] text-white btn-primary'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          ]}
+        >
+          UK
+        </a>
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={locale === 'en' ? 'page' : undefined}
+          class:list={[
+            'px-2.5 h-full inline-flex items-center mono-num text-[0.8125rem] font-semibold no-underline transition-colors',
+            locale === 'en'
+              ? 'bg-[var(--brand-indigo)] text-white btn-primary'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <AccessibilityPopover
+        client:load
+        regionLabel={ui.a11yRegionLabel}
+        buttonLabel={ui.a11yButtonLabel}
+        menuTitle={ui.a11yMenuTitle}
+        contrastLabel={ui.contrastToggle}
+        reduceMotionLabel={ui.reduceMotionToggle}
+        fontScaleLabel={ui.fontScaleLabel}
+        fontReset={ui.fontReset}
+        font125={ui.font125}
+        font150={ui.font150}
+        closeLabel={ui.closeLabel}
+      />
+
+      <div class="lg:hidden">
+        <MegaMenu
+          client:load
+          groups={groups}
+          navLabel={ui.mainNavLabel}
+          sectionLabel={ui.sectionLabel}
+          hubAction={ui.hubAction}
+          menuOpenLabel={ui.menuOpen}
+          menuCloseLabel={ui.menuClose}
+        />
+      </div>
     </div>
   </div>
 </header>

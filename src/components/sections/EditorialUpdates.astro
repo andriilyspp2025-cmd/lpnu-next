@@ -1,0 +1,147 @@
+---
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+
+const stories = [
+  {
+    tag: uk ? 'З РЕКТОРСЬКОГО СТОЛУ' : "FROM THE RECTOR'S DESK",
+    date: '18.12.2026',
+    title: uk
+      ? 'Стратегія 2030: оновлення дослідницьких лабораторій, дуальна освіта та міжнародні гранти Horizon Europe'
+      : 'Strategy 2030: Research laboratory upgrades, dual education, and Horizon Europe grants',
+    href: `${pre}/lvivska-politekhnika#strategy`,
+    img: '/images/lpnu-assembly-hall.jpg',
+    alt: uk ? 'Актова зала Головного корпусу Львівської політехніки' : 'Assembly Hall of Lviv Polytechnic Main Building'
+  },
+  {
+    tag: uk ? 'ЗИМОВИЙ ВСТУП · ІННОВАЦІЇ' : 'WINTER ADMISSIONS · INNOVATION',
+    date: '15.12.2026',
+    title: uk
+      ? 'Зимовий вступ та інноваційна екосистема Tech Startup School і наукового парку SID City'
+      : 'Winter Admissions and the Tech Startup School / SID City innovation ecosystem',
+    href: `${pre}/vstupnyku`,
+    img: '/images/lpnu-library.jpg',
+    alt: uk ? 'Науково-технічна бібліотека Львівської політехніки' : 'Scientific and Technical Library of Lviv Polytechnic'
+  }
+];
+
+const events = [
+  {
+    date: '24.01',
+    type: uk ? 'АБІТУРІЄНТАМ' : 'ADMISSIONS',
+    title: uk ? 'День відкритих дверей ІКНІ, ІКТА та ІКТЕ у Головному корпусі' : 'ICSIT, ICTA & ICTE Open Day at the Main Building',
+    href: `${pre}/vstupnyku`
+  },
+  {
+    date: '06.02',
+    type: uk ? 'НАУКА' : 'RESEARCH',
+    title: uk ? 'Симпозіум молодих дослідників НТСА та конкурс інженерних стартапів' : 'NTSA Young Researchers Symposium and Engineering Startup Pitch',
+    href: `${pre}/nauka`
+  },
+  {
+    date: '18.02',
+    type: 'ERASMUS+',
+    title: uk ? 'Презентація 12 міжнародних освітніх проєктів та програм мобільності' : 'Showcase of 12 International Erasmus+ Mobility and Grant Projects',
+    href: `${pre}/projects`
+  }
+];
+---
+
+<section class="max-w-[1440px] mx-auto px-[var(--gutter)] pt-4 pb-16 reveal">
+  <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[var(--border-hairline)]">
+    <div>
+      <div class="mono-num text-[0.875rem] tracking-[0.12em] uppercase font-medium text-[var(--brand-indigo)] mb-2">
+        {uk ? 'АКТУАЛЬНО · КАМПУС І НАУКА' : 'NEWSROOM · CAMPUS & RESEARCH'}
+      </div>
+      <h2 class="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-bold tracking-tight text-[var(--ink-primary)] m-0">
+        {uk ? 'Події, новини та пам’ять університету' : 'University Updates, Events & Heritage'}
+      </h2>
+    </div>
+    <a href={`${pre}/projects`} class="mono-num text-[0.875rem] font-semibold text-[var(--brand-indigo)] no-underline hover:underline">
+      {uk ? 'Усі події та проєкти →' : 'All news and projects →'}
+    </a>
+  </div>
+
+  <div class="grid lg:grid-cols-12 bg-[var(--border-hairline)] gap-px border-x border-b border-[var(--border-hairline)]">
+    <div class="lg:col-span-8 grid sm:grid-cols-2 bg-[var(--border-hairline)] gap-px">
+      {stories.map((story) => (
+        <article class="bg-[var(--surface-card)] flex flex-col justify-between">
+          <a href={story.href} class="block overflow-hidden aspect-[16/10] bg-[var(--surface-stone)]">
+            <img
+              src={story.img}
+              alt={story.alt}
+              width="1200"
+              height="750"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+            />
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mono-num text-[0.8125rem] text-[var(--ink-muted)] mb-3">
+                <span class="font-semibold text-[var(--brand-indigo)]">{story.tag}</span>
+                <span>{story.date}</span>
+              </div>
+              <h3 class="text-[1.0625rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
+                <a href={story.href} class="no-underline text-inherit hover:text-[var(--brand-indigo)] transition-colors">
+                  {story.title}
+                </a>
+              </h3>
+            </div>
+            <a href={story.href} class="mono-num text-[0.875rem] font-medium text-[var(--brand-indigo)] no-underline hover:underline">
+              {uk ? 'Читати далі →' : 'Read overview →'}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="lg:col-span-4 bg-[var(--surface-card)] flex flex-col justify-between">
+      <div class="p-6 divide-y divide-[var(--border-hairline)]">
+        <div class="pb-3 mono-num text-[0.8125rem] font-semibold tracking-[0.1em] uppercase text-[var(--ink-secondary)]">
+          {uk ? 'КАЛЕНДАР ПОДІЙ' : 'UPCOMING SCHEDULE'}
+        </div>
+        {events.map((ev) => (
+          <a href={ev.href} class="block py-4 no-underline group">
+            <div class="flex items-center gap-3 mono-num text-[0.8125rem] text-[var(--brand-indigo)] mb-1">
+              <span class="font-bold">{ev.date}</span>
+              <span class="text-[var(--ink-muted)]">· {ev.type}</span>
+            </div>
+            <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] leading-snug">
+              {ev.title}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="bg-[var(--surface-obsidian)] text-white p-6 space-y-3 border-t border-[var(--border-hairline)]">
+        <div class="mono-num text-[0.75rem] tracking-[0.12em] uppercase text-white/70">
+          {uk ? 'ПАМ’ЯТЬ ТА СТІЙКІСТЬ' : 'MEMORY & RESILIENCE'}
+        </div>
+        <div class="grid gap-2">
+          <a
+            href={uk ? '/knyha-pamiati' : '/en/memory-book'}
+            class="flex items-center justify-between py-2 border-b border-white/15 text-[0.9375rem] font-medium text-white no-underline hover:text-[#FFE600]"
+          >
+            <span>«Книга пам'яті»</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={uk ? '/politekhniky-dlia-peremohy' : '/en/for-victory'}
+            class="flex items-center justify-between py-2 text-[0.9375rem] font-medium text-white no-underline hover:text-[#FFE600]"
+          >
+            <span>«Політехніки – для перемоги»</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

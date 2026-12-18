@@ -51,20 +51,19 @@ Load **local fonts ONLY** (`@fontsource-variable/unbounded`, `@fontsource/ibm-pl
 
 | Token | Value | Contrast / Purpose |
 |---|---|---|
-| `--surface-canvas` | `#F6F5F0` | Warm Architectural Limestone primary page canvas |
+| `--surface-canvas` | `#FAF9F6` | Warm Editorial Paper primary page canvas |
 | `--surface-card` | `#FFFFFF` | Pure crisp surface for cards, tables, modals |
-| `--surface-stone` | `#ECEAE2` | Subtle stone band for utility strips, filters, tabs |
-| `--surface-obsidian` | `#0E1026` | Solemn Obsidian band (`"Книга пам'яті"`, `"Політехніки – для перемоги"`) & deep footer |
-| `--border-hairline` | `#DFDDD3` / `#C5C2B4` | Swiss 12-col drafting grid lines (`1px solid`) |
-| `--ink-primary` | `#101324` | `> 16:1` WCAG AAA primary text on limestone/white |
-| `--ink-secondary` | `#484C63` | `> 7.2:1` WCAG AAA body copy and metadata |
-| `--ink-muted` | `#666A80` | `>= 4.8:1` WCAG AA captions and mono indices |
-| `--brand-indigo` | `#2E3192` / `#1B1E66` | LPNU Heritage Indigo crest, active borders, primary CTAs |
-| `--brand-cobalt` | `#2D5BFF` | Aalto-inspired dynamic accent for kinetic tags, highlights, active indicators |
-| `--brand-signal` | `#0076A8` | Interactive links and active focus accents |
-| `--brand-ochre` | `#C9922B` | Scholarly Drafting Ochre—rankings, `1816` heritage, institutional badges |
-| `--brand-coral` | `#D95338` | Live event & admissions deadline indicators only (strictly sparing) |
-| `[data-contrast="high"]` | `#000000` / `#FFFFFF` / `#FFE600` | Native WCAG AAA High-Contrast mode (`2px` crisp borders & focus rings) |
+| `--surface-stone` | `#F2F1EC` | Subtle stone band for utility strips, filters, tabs |
+| `--surface-obsidian` | `#0C1226` | Solemn Ultramarine-Obsidian band (`"Книга пам'яті"`, `"Політехніки – для перемоги"`) & footer |
+| `--border-hairline` | `rgba(17, 19, 24, 0.10)` | Barely-there 1px Swiss structural grid lines |
+| `--ink-primary` | `#111318` | `> 17:1` WCAG AAA deep graphite primary text |
+| `--ink-secondary` | `#3E4352` | `> 9:1` WCAG AAA body copy and metadata |
+| `--ink-muted` | `#5C6275` | `>= 5.7:1` WCAG AA captions and mono indices |
+| `--brand-indigo` | `#1434A4` | Single ultramarine engineering accent (crest, primary CTAs, active indicators) |
+| `--brand-indigo-deep` | `#0E2370` | Deeper shade of the same ultramarine hue for hover/active states |
+| `--brand-cobalt` | `#2349C7` | Lighter ultramarine tint within the same hue |
+| `--brand-indigo-soft` | `#EEF2FB` | Subtle single-hue tint for active menu items and hover cells |
+| `[data-contrast="high"]` | `#000000` / `#FFFFFF` / `#FFE600` | Native WCAG AAA High-Contrast mode (`2px–3px` crisp focus rings & borders) |
 
 ---
 

@@ -5,14 +5,26 @@ export interface UiDictionary {
   shortBrand: string;
   tagline: string;
   skipToContent: string;
-  ecoNavLabel: string;
   mainNavLabel: string;
   a11yRegionLabel: string;
+  a11yButtonLabel: string;
+  a11yMenuTitle: string;
   contrastToggle: string;
+  reduceMotionToggle: string;
+  fontScaleLabel: string;
   fontReset: string;
   font125: string;
   font150: string;
   searchLabel: string;
+  searchTrigger: string;
+  searchPlaceholder: string;
+  searchEmpty: string;
+  searchHint: string;
+  searchGroupServices: string;
+  searchGroupInstitutes: string;
+  searchGroupPrograms: string;
+  closeLabel: string;
+  langSwitchLabel: string;
   menuOpen: string;
   menuClose: string;
   sectionLabel: string;
@@ -33,16 +45,28 @@ const DICT: Record<Locale, UiDictionary> = {
   uk: {
     siteName: 'Національний університет «Львівська політехніка»',
     shortBrand: 'Львівська політехніка',
-    tagline: 'НУ ЛП · 1816',
+    tagline: 'EST. 1816',
     skipToContent: 'Перейти до основного вмісту',
-    ecoNavLabel: 'Екосистема сервісів Львівської політехніки',
     mainNavLabel: 'Головна навігація',
-    a11yRegionLabel: 'Панель доступності та вибору мови',
+    a11yRegionLabel: 'Налаштування доступності та інтерфейсу',
+    a11yButtonLabel: 'Доступність',
+    a11yMenuTitle: 'Доступність (WCAG AA)',
     contrastToggle: 'Високий контраст',
+    reduceMotionToggle: 'Зменшення руху',
+    fontScaleLabel: 'Розмір тексту',
     fontReset: 'A',
     font125: 'A+',
     font150: 'A++',
-    searchLabel: 'Пошук',
+    searchLabel: 'Швидкий пошук по сайту',
+    searchTrigger: 'Пошук',
+    searchPlaceholder: 'Пошук інститутів, програм, сервісів…',
+    searchEmpty: 'Збігів не знайдено. Спробуйте код інституту (напр. ІКНІ) або напрям.',
+    searchHint: 'Навігація ↑↓ · Enter — відкрити · Esc — закрити',
+    searchGroupServices: 'Цифрові сервіси',
+    searchGroupInstitutes: 'Навчально-наукові інститути (17)',
+    searchGroupPrograms: 'Освітні програми',
+    closeLabel: 'Закрити',
+    langSwitchLabel: 'Вибір мови інтерфейсу',
     menuOpen: 'Меню',
     menuClose: 'Закрити',
     sectionLabel: 'РОЗДІЛ',
@@ -79,16 +103,28 @@ const DICT: Record<Locale, UiDictionary> = {
   en: {
     siteName: 'Lviv Polytechnic National University',
     shortBrand: 'Lviv Polytechnic',
-    tagline: 'LPNU · 1816',
+    tagline: 'EST. 1816',
     skipToContent: 'Skip to main content',
-    ecoNavLabel: 'Lviv Polytechnic service ecosystem',
     mainNavLabel: 'Primary navigation',
-    a11yRegionLabel: 'Accessibility and language controls',
+    a11yRegionLabel: 'Accessibility and interface preferences',
+    a11yButtonLabel: 'Accessibility',
+    a11yMenuTitle: 'Accessibility (WCAG AA)',
     contrastToggle: 'High contrast',
+    reduceMotionToggle: 'Reduce motion',
+    fontScaleLabel: 'Text scale',
     fontReset: 'A',
     font125: 'A+',
     font150: 'A++',
-    searchLabel: 'Search',
+    searchLabel: 'Quick site search',
+    searchTrigger: 'Search',
+    searchPlaceholder: 'Search institutes, programs, services…',
+    searchEmpty: 'No results found. Try an institute code (e.g. ICSIT) or field.',
+    searchHint: 'Navigate ↑↓ · Enter to open · Esc to close',
+    searchGroupServices: 'Digital Services',
+    searchGroupInstitutes: 'Academic Institutes (17)',
+    searchGroupPrograms: 'Featured Programs',
+    closeLabel: 'Close',
+    langSwitchLabel: 'Interface language selector',
     menuOpen: 'Menu',
     menuClose: 'Close',
     sectionLabel: 'SECTION',

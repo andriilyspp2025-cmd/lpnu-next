@@ -1,211 +1,172 @@
-/* ==========================================================================
-   lpnu-next Design Tokens — Neo-Academic Architectural Precision (1816 x 2026)
-   ========================================================================== */
-
 :root {
-  /* Surfaces */
-  --surface-canvas: #f6f5f0;
-  --surface-card: #ffffff;
-  --surface-stone: #eceae2;
-  --surface-stone-hover: #e2dfd4;
-  --surface-obsidian: #0e1026;
-  --surface-obsidian-elevated: #161938;
+  /* Palette — Single-hue Swiss Engineering & Warm Paper Editorial */
+  --surface-canvas: #FAF9F6;
+  --surface-card: #FFFFFF;
+  --surface-stone: #F2F1EC;
+  --surface-obsidian: #0C1226;
 
-  /* Ink */
-  --ink-primary: #101324;
-  --ink-secondary: #484c63;
-  --ink-muted: #666a80;
-  --ink-inverse: #f6f5f0;
-  --ink-inverse-muted: #b8bbd0;
+  --ink-primary: #111318;
+  --ink-secondary: #3E4352;
+  --ink-muted: #5C6275;
+  --ink-inverse: #FAF9F6;
+  --ink-inverse-muted: rgba(250, 249, 246, 0.74);
+  --border-obsidian: rgba(250, 249, 246, 0.16);
 
-  /* Brand Heritage & Dynamic Accents */
-  --brand-indigo: #2e3192;
-  --brand-indigo-deep: #1b1e66;
-  --brand-indigo-tint: rgba(46, 49, 146, 0.08);
-  --brand-cobalt: #2d5bff;
-  --brand-cobalt-tint: rgba(45, 91, 255, 0.1);
-  --brand-signal: #0076a8;
-  --brand-signal-hover: #005b82;
-  --brand-ochre: #c9922b;
-  --brand-ochre-tint: rgba(201, 146, 43, 0.14);
-  --brand-coral: #d95338;
-  --brand-coral-tint: rgba(217, 83, 56, 0.12);
+  /* Single Accent Hue: Ultramarine / Cobalt (#1434A4) */
+  --brand-indigo: #1434A4;
+  --brand-indigo-deep: #0E2370;
+  --brand-cobalt: #2349C7;
+  --brand-indigo-soft: #EEF2FB;
+  --brand-signal: #1434A4;
+  --brand-ochre: #1434A4;
+  --brand-coral: #2349C7;
 
-  /* Photographic Scrims & Soft Elevation */
-  --scrim-hero: linear-gradient(96deg, rgba(14, 16, 38, 0.92) 0%, rgba(14, 16, 38, 0.78) 48%, rgba(14, 16, 38, 0.34) 100%);
-  --scrim-card: linear-gradient(180deg, rgba(14, 16, 38, 0) 35%, rgba(14, 16, 38, 0.86) 100%);
-  --shadow-float: 0 20px 50px -16px rgba(14, 16, 38, 0.22);
+  /* Barely-there 1px Structural Grid Lines */
+  --border-hairline: rgba(17, 19, 24, 0.10);
+  --border-strong: rgba(17, 19, 24, 0.22);
 
-  /* Structural Hairlines */
-  --border-hairline: #dfddd3;
-  --border-strong: #c5c2b4;
-  --border-obsidian: rgba(246, 245, 240, 0.18);
+  /* Tinted Shadows (Ultramarine-Obsidian Hue, Never Muddy Black) */
+  --shadow-subtle:
+    0 1px 2px rgba(20, 52, 164, 0.04),
+    0 8px 24px -12px rgba(12, 18, 38, 0.08);
+  --shadow-popover:
+    0 4px 12px rgba(20, 52, 164, 0.06),
+    0 20px 44px -16px rgba(12, 18, 38, 0.14);
 
-  /* Typography Stacks (local @fontsource hooks + crisp fallbacks) */
+  /* Multi-stop Eased Bottom-Edge Scrim for Architectural Photography */
+  --scrim-photo-bottom: linear-gradient(
+    180deg,
+    rgba(12, 18, 38, 0) 0%,
+    rgba(12, 18, 38, 0.04) 45%,
+    rgba(12, 18, 38, 0.28) 72%,
+    rgba(12, 18, 38, 0.72) 100%
+  );
+
+  /* Typography Scale (Minimum Readable Weight & Size) */
   --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Fluid Type Scale */
-  --text-hero: clamp(2.25rem, 4.4vw, 4.2rem);
-  --text-h2: clamp(1.65rem, 2.6vw, 2.6rem);
-  --text-h3: clamp(1.2rem, 1.45vw, 1.5rem);
   --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-mono: 0.78rem;
+  --text-sm: 0.9375rem;
+  --text-mono: 0.875rem;
 
-  /* Layout & Geometry */
-  --container-max: 1440px;
-  --gutter: clamp(1rem, 2.5vw, 2.25rem);
-  --radius-none: 0px;
-  --radius-frame: 4px;
-  --radius-pill: 9999px;
-  --tap-min: 48px;
-
-  /* Architectural Motion */
-  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
-  --dur-med: 380ms;
-  --dur-slow: 620ms;
-
-  /* Focus Ring */
-  --focus-ring: 2px solid var(--brand-signal);
-  --focus-offset: 2px;
+  /* Spacing & Layout */
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --header-height: 72px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
 }
 
 /* Native WCAG AAA High-Contrast Mode */
-[data-contrast='high'] {
+html[data-contrast='high'] {
   --surface-canvas: #000000;
-  --surface-card: #0a0a0a;
-  --surface-stone: #141414;
-  --surface-stone-hover: #222222;
+  --surface-card: #09090B;
+  --surface-stone: #121216;
   --surface-obsidian: #000000;
-  --surface-obsidian-elevated: #111111;
 
-  --ink-primary: #ffffff;
-  --ink-secondary: #f2f2f2;
-  --ink-muted: #e5e5e5;
-  --ink-inverse: #ffffff;
-  --ink-inverse-muted: #e5e5e5;
+  --ink-primary: #FFFFFF;
+  --ink-secondary: #E4E4E7;
+  --ink-muted: #D4D4D8;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #E4E4E7;
+  --border-obsidian: rgba(255, 255, 255, 0.45);
 
-  --brand-indigo: #ffe600;
-  --brand-indigo-deep: #ffd000;
-  --brand-indigo-tint: rgba(255, 230, 0, 0.14);
-  --brand-cobalt: #ffe600;
-  --brand-cobalt-tint: rgba(255, 230, 0, 0.16);
-  --brand-signal: #ffe600;
-  --brand-signal-hover: #ffffff;
-  --brand-ochre: #ffe600;
-  --brand-ochre-tint: rgba(255, 230, 0, 0.18);
-  --brand-coral: #ffe600;
-  --brand-coral-tint: rgba(255, 230, 0, 0.18);
-  --scrim-hero: linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.86) 100%);
-  --scrim-card: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.95) 100%);
-  --shadow-float: none;
+  --brand-indigo: #FFE600;
+  --brand-indigo-deep: #E5CF00;
+  --brand-cobalt: #FFE600;
+  --brand-indigo-soft: #1C1C22;
+  --brand-signal: #FFE600;
+  --brand-ochre: #FFE600;
+  --brand-coral: #FFE600;
 
-  --border-hairline: #ffffff;
-  --border-strong: #ffe600;
-  --border-obsidian: #ffffff;
-  --focus-ring: 3px solid #ffe600;
+  --border-hairline: rgba(255, 255, 255, 0.42);
+  --border-strong: rgba(255, 230, 0, 0.85);
+  --shadow-subtle: none;
+  --shadow-popover: 0 0 0 2px #FFE600;
 }
 
-/* Accessible Font Scale Modes */
 html[data-font-scale='125'] {
-  font-size: 112.5%;
-}
-
-html[data-font-scale='150'] {
   font-size: 125%;
 }
 
-/* Global Focus & Skip-Link Primitives */
-:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
+html[data-font-scale='150'] {
+  font-size: 150%;
 }
 
+/* Keep the Focus Ring — Crisp Accessible Keyboard Outline */
+:focus-visible {
+  outline: 2px solid var(--brand-indigo);
+  outline-offset: 3px;
+}
+
+html[data-contrast='high'] :focus-visible {
+  outline: 3px solid #FFE600;
+  outline-offset: 3px;
+}
+
+/* Accessible Skip Link */
 .skip-link {
   position: absolute;
-  left: -9999px;
-  top: 0.75rem;
-  z-index: 1000;
-  background: var(--brand-indigo);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-weight: 700;
+  top: -120px;
+  left: var(--gutter);
+  z-index: 100;
   padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-frame);
+  background: var(--brand-indigo);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
   text-decoration: none;
-}
-
-[data-contrast='high'] .skip-link {
-  color: #000000;
+  transition: top 160ms ease;
 }
 
 .skip-link:focus {
-  left: 1rem;
+  top: 12px;
 }
 
-/* Architectural Keyframe Primitives */
-@keyframes hairline-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+html[data-contrast='high'] .skip-link {
+  color: #000000;
 }
 
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Scroll-Reveal Utility Classes (IntersectionObserver) */
+/* Controlled 60fps Scroll Reveal (Transform + Opacity Only, Zero Layout Shift) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity var(--dur-slow) var(--ease-arch), transform var(--dur-slow) var(--ease-arch);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-[data-contrast='high'] .reveal {
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduce-motion='true'] .reveal {
   opacity: 1;
   transform: none;
 }
 
-/* Respect User Motion Preferences Globally */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
