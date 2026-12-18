@@ -95,6 +95,6 @@ const schemas = page.canonicalUk === '/about' ? [buildUniversitySchema(origin, l
     </div>
   </section>
 
-  {showCampusMap && <CampusMap client:load locale={locale} buildings={campusBuildings} />}
+  {showCampusMap && <CampusMap client:visible locale={locale} buildings={campusBuildings} />}
   {showErasmus && <ErasmusGrid locale={locale} projects={erasmusProjects} />}
 </BaseLayout>

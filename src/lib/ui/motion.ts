@@ -126,11 +126,10 @@ function setupPageEffects(): void {
 }
 
 export function initPageEffects(): void {
-  if (!initialized) {
-    initialized = true;
-    document.addEventListener('astro:page-load', setupPageEffects);
-    document.addEventListener('astro:before-swap', () => cleanupController?.abort());
-    window.addEventListener('lpnu-a11y-changed', setupPageEffects);
-  }
-  setupPageEffects();
+  if (initialized) return;
+  initialized = true;
+  const schedule = () => requestAnimationFrame(setupPageEffects);
+  document.addEventListener('astro:page-load', schedule);
+  document.addEventListener('astro:before-swap', () => cleanupController?.abort());
+  window.addEventListener('lpnu-a11y-changed', schedule);
 }

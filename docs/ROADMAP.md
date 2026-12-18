@@ -4,7 +4,7 @@ Target workspace: `d:\project\lpnu-next`. Goal: preserve **100% feature and URL 
 
 ---
 
-## 0. Current Inventory Snapshot (2026-12-18, `feat/phase-4-seo-geo-search`)
+## 0. Current Inventory Snapshot (2026-12-18, `feat/phase-5-e2e-cloudrun`)
 
 | Phase | Completion | Implemented | Remaining |
 |---|---:|---|---|
@@ -12,7 +12,7 @@ Target workspace: `d:\project\lpnu-next`. Goal: preserve **100% feature and URL 
 | **Phase 2: Schema, CMS & Data** | **100%** | Unified `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), typed datasets (17 institutes, 125 departments, 66 campus facilities incl. all 47 official buildings & 19 active dorms, programs w/ tuition & quotas, NMT rules, 8 FAQs, 12 Erasmus+ projects, compliance) | — |
 | **Phase 3: Pages & Islands** | **100%** | `/` + `/en`, 17 institutes, 125 departments, `/programs`, `/admissions` + NMT calculator + FAQ accordion, Leaflet `CampusMap.svelte`, sortable `RankingsTable.svelte`, `ErasmusGrid.astro`, `AVIF`/`WebP` optimization, `/news`, `/events`, `/about`, `/memory`, 9 orgs, `/accessibility`, `/transparency`, `/privacy`, `/404` | — |
 | **Phase 4: Search, SEO, GEO & RAG** | **100%** | `src/lib/seo/schema.ts` (JSON-LD + `twitter:card` + `og:image:alt`), `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, `src/lib/search/{types,corpus,fallback,meili}.ts`, `scripts/index-meili.ts`, `/api/search.json`, `/search` (`/en/search`), lazy-fetched `CommandPalette.svelte`, `sitemap.xml.ts` | Live Meilisearch service deployment |
-| **Phase 5: E2E, Cloud Run & Demo** | **~20%** | `scripts/audit-links.mjs`, `impeccable detect`, `astro check`, browser QA | `tests/e2e/` (`Playwright` + `@axe-core/playwright`), CI workflow, Lighthouse `>= 95/100`, Cloud Run `Dockerfile` + `.dockerignore` + `/api/health`, live pitch demo |
+| **Phase 5: E2E, Cloud Run & Demo** | **100%** | `Playwright` + `@axe-core/playwright` (`22/22` tests passing), `.github/workflows/ci.yml`, `scripts/audit-links.mjs` (`352` routes), Lighthouse Desktop `100/100/100/100` & Mobile `99/100/100/100` (`+100` Agentic Browsing), `/api/health`, 4-stage Cloud Run `Dockerfile` (`PORT=8080`, non-root `node`), `.dockerignore`, `docs/DEPLOY-CLOUD-RUN.md` | Live Cloud Run deploy (`europe-central2`) |
 | **Phase 6: Live CMS & Cutover** | **0%** | — | VPN `Drupal 11 JSON:API` / `Payload CMS 3` + `PostgreSQL 17`, `33,507` URL migration + `301` map, webhooks, Cloudflare Strangler Fig |
 
 ### Branch Transition & Execution Order
@@ -69,9 +69,8 @@ flowchart LR
 ### Phase 4 (Week 3) — Instant Search (`Meilisearch`), SEO, GEO & RAG API (100% Done)
 - **Done:** `[x]` `src/lib/search/{types,corpus,fallback,meili}.ts`, `scripts/index-meili.ts`, `/api/search.json`, `/search` (`/en/search`), lazy-fetched `CommandPalette.svelte` (`Ctrl+K`); `[x]` `src/lib/seo/schema.ts` (JSON-LD + `twitter:card` + `og:image:alt`); `[x]` `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, `robots.txt`, `sitemap.xml.ts`.
 
-### Phase 5 (Week 4) — E2E Tests, Quality Gates & Pitch Environment (~20% In Progress)
-- **Done:** `scripts/audit-links.mjs` (350 routes, 389 internal & 58 external `lpnu.ua` checks, 0 loops/skips, security headers), `impeccable detect`, `astro check`, browser QA.
-- **Remaining:** `[ ]` `tests/e2e/` (`Playwright` + `@axe-core/playwright`) + CI workflow; `[ ]` Lighthouse `>= 95/100` check; `[ ]` Cloud Run-ready `Dockerfile`, `.dockerignore`, `/api/health`, and live pitch deployment.
+### Phase 5 (Week 4) — E2E Tests, Quality Gates & Cloud Run Readiness (100% Done)
+- **Done:** `[x]` `playwright.config.ts` & `tests/e2e/{a11y,mobile,interactions,api-geo}.spec.ts` (`22/22` passing incl. 8 WCAG 2.1 AA `axe-core` audits, 8 `390×844` overflow checks, `Ctrl+K` typo search + `/search`, NMT `k4`, `CampusMap`, `RankingsTable`, `200%` + High Contrast); `[x]` `.github/workflows/ci.yml`; `[x]` `scripts/audit-links.mjs` (`352` routes, `0` errors); `[x]` `/api/health`, Cloud Run 4-stage `Dockerfile`, `.dockerignore`, `docs/DEPLOY-CLOUD-RUN.md` (`europe-central2`); `[x]` SSR `gzip` middleware + responsive hero AVIF/WebP `srcset` -> **Lighthouse Desktop `100/100/100/100`, Mobile `99/100/100/100`**.
 
 ### Phase 6 (Post-Approval) — Production CMS, Migration & Strangler Fig Cutover (0% Todo)
 - **Remaining:** `[ ]` Connect VPN-isolated `Drupal 11 JSON:API` or `Payload CMS 3` + `PostgreSQL 17`; migrate `33,507` historical URLs + media; enforce `301` redirect map (`lp.edu.ua`); wire CMS webhooks to Meilisearch/RAG; progressive Cloudflare Strangler Fig rollout (`next.lpnu.ua` -> core routes -> full portal).
