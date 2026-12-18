@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/ibm-plex-serif/500.css';
+import '@fontsource/ibm-plex-serif/600.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import '@/styles/global.css';
+
+import EcosystemBar from '@/components/layout/EcosystemBar.astro';
+import Header from '@/components/layout/Header.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Footer from '@/components/layout/Footer.astro';
+import type { BreadcrumbItem, Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePath: string;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  canonicalPath,
+  alternatePath,
+  ogImage = '/images/lpnu-main-building.jpg',
+  breadcrumbs,
+  noindex = false
+} = Astro.props;
+
+const ui = getUi(locale);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const canonicalUrl = `${origin}${canonicalPath}`;
+const ukUrl = `${origin}${locale === 'uk' ? canonicalPath : alternatePath}`;
+const enUrl = `${origin}${locale === 'en' ? canonicalPath : alternatePath}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${origin}${ogImage}`;
+---
+
+<!doctype html>
+<html lang={locale} dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="uk" href={ukUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ukUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      try {
+        const c = localStorage.getItem('lpnu-contrast');
+        const s = localStorage.getItem('lpnu-font-scale');
+        if (c === 'high') document.documentElement.setAttribute('data-contrast', 'high');
+        if (s === '125' || s === '150') document.documentElement.setAttribute('data-font-scale', s);
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
+    <EcosystemBar locale={locale} alternatePath={alternatePath} />
+    <Header locale={locale} />
+    {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs locale={locale} items={breadcrumbs} />}
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,69 @@
+---
+import type { Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+---
+
+<footer class="bg-[var(--surface-obsidian)] text-[var(--ink-inverse)] pt-14 pb-8 border-t border-[var(--border-obsidian)]">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr_1.1fr] gap-10 pb-10 border-b border-[var(--border-obsidian)]">
+      <div>
+        <h2 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-inverse-muted)] m-0 mb-4">{ui.siteName}</h2>
+        <p class="text-[var(--ink-inverse-muted)] text-sm m-0 mb-4 leading-relaxed">
+          {ui.address}<br />
+          {ui.dispatcher}
+        </p>
+        <p class="font-mono-tech text-xs text-[var(--ink-inverse-muted)] m-0">ISO 9001:2015 · ERASMUS+ · WCAG 2.1 AA</p>
+      </div>
+
+      <div>
+        <h2 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-inverse-muted)] m-0 mb-4">{ui.ngosTitle}</h2>
+        <ul class="list-none m-0 p-0 grid gap-1.5">
+          {ui.ngos.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="text-sm text-[var(--ink-inverse)] no-underline hover:underline inline-flex items-center gap-1 py-0.5"
+              >
+                <span>{item.label}</span>
+                {item.external && <span aria-hidden="true">↗</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-inverse-muted)] m-0 mb-4">{ui.contactsTitle}</h2>
+        <ul class="list-none m-0 p-0 grid gap-1.5">
+          {ui.contacts.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="text-sm text-[var(--ink-inverse)] no-underline hover:underline inline-flex items-center gap-1 py-0.5"
+              >
+                <span>{item.label}</span>
+                {item.external && <span aria-hidden="true">↗</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-inverse-muted)]">
+      <span>{ui.copyright}</span>
+      <a href="/images/CREDITS.md" class="font-mono-tech text-[var(--ink-inverse)] no-underline hover:underline">{ui.photoCredit}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+---
+import MegaMenu from '@/components/islands/MegaMenu.svelte';
+import { getPrimaryNav, type Locale } from '@/lib/i18n/navigation';
+import { getUi } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const groups = getPrimaryNav(locale);
+const homeHref = locale === 'uk' ? '/' : '/en';
+const searchHref = locale === 'uk' ? '/search' : '/en/search';
+---
+
+<header class="sticky top-0 z-40 bg-[var(--surface-card)] border-b border-[var(--border-hairline)]">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] min-h-[76px] flex items-center justify-between gap-4">
+    <a href={homeHref} class="inline-flex items-center gap-3.5 no-underline min-h-12 shrink-0">
+      <div class="w-11 h-11 rounded bg-[var(--brand-indigo)] grid place-items-center text-white shrink-0" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 20h16M6 20V9l6-4 6 4v11M9 20v-6a3 3 0 0 1 6 0v6" />
+        </svg>
+      </div>
+      <span class="flex flex-col leading-tight">
+        <strong class="font-display text-[0.92rem] font-bold tracking-tight text-[var(--ink-primary)]">{ui.shortBrand}</strong>
+        <span class="font-mono-tech text-[0.7rem] text-[var(--ink-muted)] tracking-wider">{ui.tagline}</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2 lg:gap-4">
+      <MegaMenu
+        client:load
+        groups={groups}
+        navLabel={ui.mainNavLabel}
+        sectionLabel={ui.sectionLabel}
+        hubAction={ui.hubAction}
+        menuOpenLabel={ui.menuOpen}
+        menuCloseLabel={ui.menuClose}
+      />
+
+      <a
+        href={searchHref}
+        aria-label={ui.searchLabel}
+        class="min-h-12 px-4 border border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-primary)] rounded-full text-sm font-semibold inline-flex items-center gap-2.5 no-underline hover:border-[var(--brand-indigo)] transition-colors"
+      >
+        <span>{ui.searchLabel}</span>
+        <kbd class="hidden sm:inline-block font-mono-tech text-[0.7rem] px-2 py-0.5 border border-[var(--border-strong)] rounded-full bg-[var(--surface-card)] text-[var(--ink-secondary)]">Ctrl+K</kbd>
+      </a>
+    </div>
+  </div>
+</header>
