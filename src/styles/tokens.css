@@ -1,0 +1,211 @@
+/* ==========================================================================
+   lpnu-next Design Tokens — Neo-Academic Architectural Precision (1816 x 2026)
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --surface-canvas: #f6f5f0;
+  --surface-card: #ffffff;
+  --surface-stone: #eceae2;
+  --surface-stone-hover: #e2dfd4;
+  --surface-obsidian: #0e1026;
+  --surface-obsidian-elevated: #161938;
+
+  /* Ink */
+  --ink-primary: #101324;
+  --ink-secondary: #484c63;
+  --ink-muted: #666a80;
+  --ink-inverse: #f6f5f0;
+  --ink-inverse-muted: #b8bbd0;
+
+  /* Brand Heritage & Dynamic Accents */
+  --brand-indigo: #2e3192;
+  --brand-indigo-deep: #1b1e66;
+  --brand-indigo-tint: rgba(46, 49, 146, 0.08);
+  --brand-cobalt: #2d5bff;
+  --brand-cobalt-tint: rgba(45, 91, 255, 0.1);
+  --brand-signal: #0076a8;
+  --brand-signal-hover: #005b82;
+  --brand-ochre: #c9922b;
+  --brand-ochre-tint: rgba(201, 146, 43, 0.14);
+  --brand-coral: #d95338;
+  --brand-coral-tint: rgba(217, 83, 56, 0.12);
+
+  /* Photographic Scrims & Soft Elevation */
+  --scrim-hero: linear-gradient(96deg, rgba(14, 16, 38, 0.92) 0%, rgba(14, 16, 38, 0.78) 48%, rgba(14, 16, 38, 0.34) 100%);
+  --scrim-card: linear-gradient(180deg, rgba(14, 16, 38, 0) 35%, rgba(14, 16, 38, 0.86) 100%);
+  --shadow-float: 0 20px 50px -16px rgba(14, 16, 38, 0.22);
+
+  /* Structural Hairlines */
+  --border-hairline: #dfddd3;
+  --border-strong: #c5c2b4;
+  --border-obsidian: rgba(246, 245, 240, 0.18);
+
+  /* Typography Stacks (local @fontsource hooks + crisp fallbacks) */
+  --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.25rem, 4.4vw, 4.2rem);
+  --text-h2: clamp(1.65rem, 2.6vw, 2.6rem);
+  --text-h3: clamp(1.2rem, 1.45vw, 1.5rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-mono: 0.78rem;
+
+  /* Layout & Geometry */
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 2.5vw, 2.25rem);
+  --radius-none: 0px;
+  --radius-frame: 4px;
+  --radius-pill: 9999px;
+  --tap-min: 48px;
+
+  /* Architectural Motion */
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 620ms;
+
+  /* Focus Ring */
+  --focus-ring: 2px solid var(--brand-signal);
+  --focus-offset: 2px;
+}
+
+/* Native WCAG AAA High-Contrast Mode */
+[data-contrast='high'] {
+  --surface-canvas: #000000;
+  --surface-card: #0a0a0a;
+  --surface-stone: #141414;
+  --surface-stone-hover: #222222;
+  --surface-obsidian: #000000;
+  --surface-obsidian-elevated: #111111;
+
+  --ink-primary: #ffffff;
+  --ink-secondary: #f2f2f2;
+  --ink-muted: #e5e5e5;
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: #e5e5e5;
+
+  --brand-indigo: #ffe600;
+  --brand-indigo-deep: #ffd000;
+  --brand-indigo-tint: rgba(255, 230, 0, 0.14);
+  --brand-cobalt: #ffe600;
+  --brand-cobalt-tint: rgba(255, 230, 0, 0.16);
+  --brand-signal: #ffe600;
+  --brand-signal-hover: #ffffff;
+  --brand-ochre: #ffe600;
+  --brand-ochre-tint: rgba(255, 230, 0, 0.18);
+  --brand-coral: #ffe600;
+  --brand-coral-tint: rgba(255, 230, 0, 0.18);
+  --scrim-hero: linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.86) 100%);
+  --scrim-card: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.95) 100%);
+  --shadow-float: none;
+
+  --border-hairline: #ffffff;
+  --border-strong: #ffe600;
+  --border-obsidian: #ffffff;
+  --focus-ring: 3px solid #ffe600;
+}
+
+/* Accessible Font Scale Modes */
+html[data-font-scale='125'] {
+  font-size: 112.5%;
+}
+
+html[data-font-scale='150'] {
+  font-size: 125%;
+}
+
+/* Global Focus & Skip-Link Primitives */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 1000;
+  background: var(--brand-indigo);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-frame);
+  text-decoration: none;
+}
+
+[data-contrast='high'] .skip-link {
+  color: #000000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Architectural Keyframe Primitives */
+@keyframes hairline-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scroll-Reveal Utility Classes (IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease-arch), transform var(--dur-slow) var(--ease-arch);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-contrast='high'] .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect User Motion Preferences Globally */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
