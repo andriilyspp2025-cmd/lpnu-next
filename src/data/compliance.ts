@@ -52,15 +52,15 @@ const COMPLIANCE_PAGES: Record<string, CompliancePageDef> = {
       { value: 'WCAG 2.1 AA', labelUk: 'Цільовий рівень відповідності', labelEn: 'Target conformance level' },
       { value: 'EN 301 549', labelUk: 'Державний і європейський стандарт', labelEn: 'National & EU standard' },
       { value: '100–200%', labelUk: 'Масштабування тексту без втрати верстки', labelEn: 'Reflow-safe text scaling' },
-      { value: '18.12.2026', labelUk: 'Дата останнього аудиту', labelEn: 'Last reviewed date' }
+      { value: '18.12.2026', labelUk: 'Дата останньої самооцінки', labelEn: 'Last self-assessment date' }
     ],
     sections: [
       {
         id: 'status',
         titleUk: 'Статус відповідності стандартам',
         titleEn: 'Conformance Status',
-        bodyUk: 'Усі основні публічні сторінки нового порталу відповідають вимогам ДСТУ EN 301 549:2022 та критеріям WCAG 2.1 AA (часткова або повна відповідність із прогресивним аудитом архівних піддоменів).',
-        bodyEn: 'All core templates of this portal align with WCAG 2.1 AA and EN 301 549:2022. External legacy subdomains (e.g., archived PDF bulletins, moodle/VNS plugins) are undergoing phased remediation.',
+        bodyUk: 'Статус: Часткова відповідність (із подальшим тестуванням скрінрідерами та аудитом архівних піддоменів). Усі основні публічні сторінки нового порталу відповідають вимогам ДСТУ EN 301 549:2022 та критеріям WCAG 2.1 AA. Оцінку проведено методом внутрішньої самооцінки (автоматизований аудит коду, перевірка контрастності та ручне тестування клавіатурної навігації).',
+        bodyEn: 'Status: Partially conformant (pending full screen-reader verification and audit of legacy subdomains). Core public templates align with WCAG 2.1 AA and EN 301 549:2022. Assessment was conducted via internal self-assessment (automated code audit, contrast verification, and manual keyboard navigation testing).',
         bulletsUk: [
           'Семантична розмітка HTML5, коректний атрибут lang ("uk" / "en") та послідовна ієрархія заголовків h1 → h2 → h3.',
           'Повна клавіатурна навігація (Tab, Shift+Tab, Enter, Escape), skip-link першим інтерактивним елементом і видимий :focus-visible контур.',
