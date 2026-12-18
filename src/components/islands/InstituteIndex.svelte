@@ -8,6 +8,9 @@
 
   let { locale }: Props = $props();
   let filter = $state<'all' | InstituteCategory>('all');
+  let tabEls = $state<Record<string, HTMLButtonElement | null>>({});
+  let barLeft = $state(0);
+  let barWidth = $state(0);
   let uk = $derived(locale === 'uk');
 
   let categories = $derived([
@@ -21,87 +24,108 @@
   let visibleInstitutes = $derived(
     filter === 'all' ? INSTITUTES : INSTITUTES.filter((item) => item.category === filter)
   );
+
+  function syncUnderline() {
+    const el = tabEls[filter];
+    if (!el) return;
+    barLeft = el.offsetLeft;
+    barWidth = el.offsetWidth;
+  }
+
+  $effect(() => {
+    filter;
+    uk;
+    requestAnimationFrame(syncUnderline);
+  });
+
+  $effect(() => {
+    window.addEventListener('resize', syncUnderline);
+    return () => window.removeEventListener('resize', syncUnderline);
+  });
 </script>
 
-<section id="institutes" class="bg-[var(--surface-stone)] py-14 sm:py-18 reveal">
+<section id="institutes" class="bg-[var(--surface-card)] py-16 sm:py-24 border-b border-[var(--border-hairline)] reveal">
   <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
-    <div class="mb-8 space-y-5">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
       <div>
-        <h2 class="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-bold tracking-tight text-[var(--ink-primary)] m-0">
+        <h2 class="font-display text-[clamp(1.75rem,3vw,2.65rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)] m-0">
           {uk ? 'Навчально-наукові інститути' : 'Academic and Research Institutes'}
         </h2>
         <p class="text-[1rem] text-[var(--ink-secondary)] mt-2 mb-0 max-w-2xl">
           {uk
-            ? '17 навчально-наукових підрозділів, що поєднують фундаментальну підготовку з практичною інженерією та дослідженнями.'
-            : 'Seventeen academic and research institutes uniting fundamental education with applied engineering and science.'}
+            ? '17 навчально-наукових підрозділів, де фундаментальна підготовка поєднується з інженерною практикою та дослідженнями.'
+            : 'Seventeen academic and research institutes uniting fundamental education with engineering practice and science.'}
         </p>
       </div>
-
-      <div
-        class="flex flex-nowrap overflow-x-auto gap-2 pb-1 [scrollbar-width:none]"
-        role="group"
-        aria-label={uk ? 'Фільтр інститутів за напрямом' : 'Filter institutes by field'}
-      >
-        {#each categories as cat}
-          <button
-            type="button"
-            onclick={() => (filter = cat.id)}
-            aria-pressed={filter === cat.id}
-            class="min-h-11 px-4 py-2 rounded-full whitespace-nowrap shrink-0 border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[0.875rem] font-medium text-[var(--ink-primary)] hover:border-[var(--brand-indigo)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
-          >
-            {cat.label}
-          </button>
-        {/each}
+      <div class="text-[0.9375rem] font-semibold text-[var(--ink-muted)] tabular-nums">
+        {visibleInstitutes.length} / {INSTITUTES.length}
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+    <div class="relative flex flex-nowrap overflow-x-auto gap-6 sm:gap-8 border-b border-[var(--border-hairline)] [scrollbar-width:none]" role="tablist" aria-label={uk ? 'Фільтр інститутів за напрямом' : 'Filter institutes by field'}>
+      {#each categories as cat}
+        <button
+          bind:this={tabEls[cat.id]}
+          type="button"
+          role="tab"
+          aria-selected={filter === cat.id}
+          onclick={() => (filter = cat.id)}
+          class="min-h-[44px] py-3 whitespace-nowrap shrink-0 text-[0.9375rem] sm:text-[1rem] cursor-pointer transition-colors {filter === cat.id ? 'font-bold text-[var(--brand-indigo)]' : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'}"
+        >
+          {cat.label}
+        </button>
+      {/each}
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-0 h-[2.5px] bg-[var(--brand-cyan)] transition-all duration-300 ease-editorial"
+        style={`width: ${barWidth}px; transform: translateX(${barLeft}px);`}
+      ></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 border-x border-[var(--border-hairline)]">
       {#each visibleInstitutes as inst}
         <a
           href={uk ? inst.slug : `/en${inst.slug}`}
-          class="bg-[var(--surface-card)] rounded-xl p-6 flex flex-col justify-between gap-4 no-underline border border-[var(--border-hairline)] card-elevated hover:-translate-y-1 hover:border-[var(--brand-indigo)] group"
+          class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] lg:odd:border-r hover:bg-[var(--surface-canvas)] transition-colors group"
         >
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <span class="px-3 py-1 rounded-full bg-[var(--brand-indigo-soft)] text-[0.8125rem] font-bold text-[var(--brand-indigo)]">
-                {uk ? inst.acronymUk : inst.acronymEn}
-              </span>
-              <span aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-indigo)] transition-transform duration-300 ease-editorial group-hover:translate-x-1">
-                →
-              </span>
+          <div class="grid sm:grid-cols-[88px_1fr] items-baseline gap-1 sm:gap-4 min-w-0">
+            <span class="font-display text-[0.875rem] font-bold tracking-wide text-[var(--brand-cyan-text)] shrink-0">
+              {uk ? inst.acronymUk : inst.acronymEn}
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-[1.0625rem] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] m-0 transition-colors">
+                {uk ? inst.nameUk : inst.nameEn}
+              </h3>
+              <p class="text-[0.875rem] text-[var(--ink-secondary)] mt-1 mb-0">
+                {uk ? inst.focusUk : inst.focusEn}
+              </p>
             </div>
-            <h3 class="text-[1.0625rem] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] m-0">
-              {uk ? inst.nameUk : inst.nameEn}
-            </h3>
           </div>
-          <p class="text-[0.875rem] text-[var(--ink-secondary)] m-0 leading-relaxed">
-            {uk ? inst.focusUk : inst.focusEn}
-          </p>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--brand-cyan-text)] group-hover:translate-x-1 transition-all ease-editorial">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
         </a>
       {/each}
 
       {#if filter === 'all'}
         <a
           href={uk ? '/vstupnyku' : '/en/vstupnyku'}
-          class="rounded-xl p-6 flex flex-col justify-between gap-4 no-underline bg-gradient-to-br from-[var(--brand-indigo)] to-[var(--surface-royal)] text-white btn-primary card-elevated hover:-translate-y-1 group"
+          class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] bg-[var(--surface-royal)] hover:bg-[var(--brand-indigo)] text-white btn-primary transition-colors group"
         >
           <div>
-            <span class="inline-flex px-3 py-1 rounded-full bg-white/15 text-[0.8125rem] font-semibold mb-3.5">
+            <div class="text-[0.8125rem] font-semibold text-[var(--brand-cyan-bright)] mb-1">
               {uk ? 'Вступнику' : 'Admissions'}
-            </span>
-            <h3 class="font-display text-[1.125rem] font-semibold leading-snug m-0">
-              {uk ? 'Не знаєте, що обрати?' : 'Not sure which track fits?'}
+            </div>
+            <h3 class="text-[1.0625rem] font-bold leading-snug m-0">
+              {uk ? 'Не знаєте, що обрати? Підбір спеціальності' : 'Not sure which track fits? Program Finder'}
             </h3>
-            <p class="text-[0.9375rem] opacity-85 mt-2 mb-0 leading-relaxed">
-              {uk
-                ? 'Порівняйте освітні програми за предметами НМТ та знайдіть свою спеціальність.'
-                : 'Explore degree tracks by entrance exams and discover your engineering career.'}
+            <p class="text-[0.875rem] opacity-80 mt-1 mb-0">
+              {uk ? 'Порівняйте програми за предметами НМТ та балами.' : 'Compare degree tracks by exam requirements.'}
             </p>
           </div>
-          <span class="inline-flex items-center gap-2 font-semibold text-[0.9375rem]">
-            <span>{uk ? 'Підбір спеціальності' : 'Program Finder'}</span>
-            <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </span>
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
         </a>
       {/if}
     </div>

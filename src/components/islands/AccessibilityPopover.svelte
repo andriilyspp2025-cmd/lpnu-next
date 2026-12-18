@@ -80,19 +80,23 @@
     aria-controls="lpnu-a11y-popover"
     aria-label={buttonLabel}
     title={buttonLabel}
-    class="w-11 h-11 inline-flex items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-indigo)] hover:text-[var(--brand-indigo)] transition-colors cursor-pointer"
+    class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-cyan)] hover:text-[var(--brand-indigo)] transition-colors cursor-pointer"
   >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
       <circle cx="12" cy="5.5" r="2" />
       <path d="M5 9.5h14M12 9.5v5.5m0 0-3.5 5m3.5-5 3.5 5" />
     </svg>
   </button>
 
   {#if open}
-    <div id="lpnu-a11y-popover" class="absolute right-0 top-[calc(100%+10px)] w-[296px] z-50 rounded-xl bg-[var(--surface-card)] border border-[var(--border-hairline)] p-4 shadow-popover">
+    <div id="lpnu-a11y-popover" class="fixed sm:absolute right-4 sm:right-0 top-[72px] sm:top-[calc(100%+10px)] w-[min(22rem,calc(100vw-2rem))] z-50 bg-[var(--surface-card)] border border-[var(--border-strong)] p-4 shadow-popover">
       <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-hairline)]">
         <span class="text-[0.875rem] font-semibold text-[var(--ink-primary)]">{menuTitle}</span>
-        <button type="button" onclick={() => (open = false)} aria-label={closeLabel} class="w-8 h-8 rounded-md inline-flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--surface-stone)] hover:text-[var(--ink-primary)] cursor-pointer">✕</button>
+        <button type="button" onclick={() => (open = false)} aria-label={closeLabel} class="w-9 h-9 inline-flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--surface-canvas)] hover:text-[var(--ink-primary)] cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 3l10 10M13 3 3 13" />
+          </svg>
+        </button>
       </div>
 
       <div class="space-y-2.5">
@@ -100,20 +104,20 @@
           type="button"
           onclick={toggleContrast}
           aria-pressed={highContrast}
-          class="w-full min-h-11 px-3.5 rounded-lg flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
+          class="w-full min-h-[44px] px-3.5 flex items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
         >
           <span>{contrastLabel}</span>
-          <span class="w-3 h-3 rounded-full border border-current {highContrast ? 'bg-current' : 'bg-transparent'}" aria-hidden="true"></span>
+          <span class="w-3 h-3 border border-current shrink-0 {highContrast ? 'bg-current' : 'bg-transparent'}" aria-hidden="true"></span>
         </button>
 
         <button
           type="button"
           onclick={toggleReduceMotion}
           aria-pressed={reduceMotion}
-          class="w-full min-h-11 px-3.5 rounded-lg flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
+          class="w-full min-h-[44px] px-3.5 flex items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
         >
           <span>{reduceMotionLabel}</span>
-          <span class="w-3 h-3 rounded-full border border-current {reduceMotion ? 'bg-current' : 'bg-transparent'}" aria-hidden="true"></span>
+          <span class="w-3 h-3 border border-current shrink-0 {reduceMotion ? 'bg-current' : 'bg-transparent'}" aria-hidden="true"></span>
         </button>
 
         <div class="pt-1.5">
@@ -124,7 +128,7 @@
                 type="button"
                 onclick={() => setScale(val as '100' | '125' | '150')}
                 aria-pressed={fontScale === val}
-                class="min-h-11 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-semibold text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
+                class="min-h-[44px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-semibold text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-indigo)] aria-pressed:text-white aria-pressed:border-[var(--brand-indigo)] cursor-pointer transition-colors"
               >
                 {label}
               </button>

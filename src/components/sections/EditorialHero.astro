@@ -10,11 +10,10 @@ const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 
 const copy = {
-  badge: uk ? 'Національний дослідницький університет' : 'National Research University',
   title: uk ? 'Національний університет «Львівська політехніка»' : 'Lviv Polytechnic National University',
   lead: uk
-    ? 'Провідний технічний і дослідницький університет України у Львові: інженерія, комп’ютерні науки, архітектура, високі технології та міжнародна наука.'
-    : 'Ukraine’s flagship engineering and research university in Lviv: computer science, architecture, sustainable power, and global research.',
+    ? '17 інститутів, понад 32 тисячі студентів та інженерна школа, що формує технології з 1816 року.'
+    : '17 institutes, over 32,000 students, and an engineering school shaping technology since 1816.',
   primaryCta: uk ? 'Обрати спеціальність' : 'Explore Programs',
   primaryHref: `${pre}/vstupnyku`,
   secondaryCta: uk ? 'Каталог програм' : 'Program Directory',
@@ -31,67 +30,68 @@ const copy = {
 };
 ---
 
-<section class="bg-[var(--surface-canvas)] py-10 sm:py-14 lg:py-16">
-  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] grid lg:grid-cols-12 items-center gap-8 lg:gap-12">
-    <div class="lg:col-span-6 space-y-6">
-      <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[var(--brand-indigo-soft)] text-[0.875rem] font-semibold text-[var(--brand-indigo)]">
-        {copy.badge}
-      </div>
-
-      <h1 class="font-display hanging-punct text-[clamp(2rem,3.9vw,3.45rem)] font-bold tracking-[-0.025em] leading-[1.08] text-[var(--ink-primary)] m-0">
+<section class="bg-[var(--surface-canvas)] border-b border-[var(--border-hairline)]">
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 items-stretch">
+    <div class="lg:col-span-6 px-[var(--gutter)] py-10 sm:py-16 lg:py-20 flex flex-col justify-center">
+      <h1 class="font-display hanging-punct text-[clamp(2.2rem,4.1vw,3.9rem)] font-bold tracking-[-0.035em] leading-[1.04] text-[var(--ink-primary)] m-0">
         {copy.title}
       </h1>
 
-      <p class="font-serif-editorial text-[1.125rem] sm:text-[1.2rem] text-[var(--ink-secondary)] leading-[1.6] max-w-[46ch] m-0">
+      <p class="text-[1.125rem] sm:text-[1.25rem] text-[var(--ink-secondary)] leading-[1.55] max-w-[44ch] mt-6 mb-0">
         {copy.lead}
       </p>
 
-      <div class="pt-1 flex flex-wrap items-center gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-6">
         <a
           href={copy.primaryHref}
-          class="min-h-12 px-6 py-3 rounded-xl bg-[var(--brand-indigo)] hover:bg-[var(--brand-indigo-deep)] text-white btn-primary font-semibold text-[1rem] inline-flex items-center gap-2.5 no-underline shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all ease-editorial hover:-translate-y-0.5"
+          class="min-h-[48px] px-7 py-3.5 bg-[var(--brand-indigo)] hover:bg-[var(--brand-indigo-deep)] text-white btn-primary font-semibold text-[1rem] inline-flex items-center gap-3 no-underline transition-colors ease-editorial group"
         >
           <span>{copy.primaryCta}</span>
-          <span aria-hidden="true">→</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-300 ease-editorial group-hover:translate-x-1">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
         </a>
         <a
           href={copy.secondaryHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="min-h-12 px-5 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-indigo)] text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] font-semibold text-[0.9375rem] inline-flex items-center gap-2 no-underline transition-all ease-editorial"
+          class="min-h-[44px] py-1 border-b-2 border-[var(--ink-primary)] hover:border-[var(--brand-cyan)] text-[var(--ink-primary)] hover:text-[var(--brand-cyan-text)] font-semibold text-[1rem] inline-flex items-center gap-2 no-underline transition-colors ease-editorial"
         >
           <span>{copy.secondaryCta}</span>
-          <span aria-hidden="true">↗</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M5 11 11 5M6 5h5v5" />
+          </svg>
         </a>
       </div>
 
-      <nav aria-label={copy.rolesLabel} class="pt-2">
-        <div class="inline-flex max-w-full items-center rounded-xl divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] overflow-hidden">
-          {copy.roles.map((role) => (
-            <a
-              href={role.href}
-              class="min-h-11 px-3.5 sm:px-4 inline-flex items-center text-[0.875rem] sm:text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:bg-[var(--brand-indigo-soft)] hover:text-[var(--brand-indigo)] no-underline whitespace-nowrap transition-colors"
-            >
-              {role.label}
-            </a>
+      <nav aria-label={copy.rolesLabel} class="mt-10 pt-6 border-t border-[var(--border-hairline)]">
+        <div class="flex flex-wrap items-center gap-y-2">
+          {copy.roles.map((role, idx) => (
+            <Fragment>
+              {idx > 0 && <span aria-hidden="true" class="w-px h-4 bg-[var(--border-strong)] mx-3 sm:mx-4"></span>}
+              <a
+                href={role.href}
+                class="link-underline min-h-[44px] inline-flex items-center text-[0.9375rem] sm:text-[1rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] no-underline whitespace-nowrap transition-colors"
+              >
+                {role.label}
+              </a>
+            </Fragment>
           ))}
         </div>
       </nav>
     </div>
 
-    <div class="lg:col-span-6">
-      <div class="rounded-2xl overflow-hidden shadow-[var(--shadow-hero-photo)] aspect-[4/3] lg:aspect-[6/5] bg-[var(--surface-stone)]">
-        <img
-          data-hero-parallax
-          src="/images/lpnu-main-building.jpg"
-          alt={copy.imgAlt}
-          width="1600"
-          height="1067"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full h-full object-cover object-center will-change-transform transition-transform duration-300 ease-editorial"
-        />
-      </div>
+    <div class="lg:col-span-6 lg:border-l border-t lg:border-t-0 border-[var(--border-hairline)] overflow-hidden bg-[var(--surface-stone)] min-h-[300px] sm:min-h-[420px] lg:min-h-[560px]">
+      <img
+        data-hero-parallax
+        src="/images/lpnu-main-building.jpg"
+        alt={copy.imgAlt}
+        width="1600"
+        height="1067"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-full object-cover object-center will-change-transform"
+      />
     </div>
   </div>
 </section>

@@ -1,55 +1,46 @@
 :root {
-  /* Palette — Official Lviv Polytechnic Heritage Indigo & Warm Architectural Surfaces */
-  --surface-canvas: #F7F5F0;
+  /* Surfaces — Architectural Paper, Crisp White, Deep University Indigo */
+  --surface-canvas: #F6F4EF;
   --surface-card: #FFFFFF;
-  --surface-stone: #EFECE4;
-  --surface-royal: #1E1B5E;
-  --surface-obsidian: #14123D;
+  --surface-stone: #EBE8E0;
+  --surface-royal: #1C1654;
+  --surface-obsidian: #120E38;
 
-  --ink-primary: #151621;
-  --ink-secondary: #45485C;
-  --ink-muted: #656980;
-  --ink-inverse: #FAF9F6;
-  --ink-inverse-muted: rgba(250, 249, 246, 0.78);
+  /* Ink */
+  --ink-primary: #14151F;
+  --ink-secondary: #434659;
+  --ink-muted: #5F647A;
+  --ink-inverse: #F6F4EF;
+  --ink-inverse-muted: rgba(246, 244, 239, 0.78);
 
-  /* Brand Identity — LPNU Emblem Royal Indigo (#312783 / #1E1B5E) */
+  /* Brand Identity — Polytechnic Royal Indigo + Electric Cyan Pulse */
   --brand-indigo: #312783;
-  --brand-indigo-deep: #1E1B5E;
-  --brand-cobalt: #463BA8;
-  --brand-indigo-soft: #EFEEF8;
-  --brand-gold: #D4A952;
+  --brand-indigo-deep: #241C6A;
+  --brand-indigo-soft: #ECEBF6;
+  --brand-cyan: #0095D9;
+  --brand-cyan-text: #006E9F;
+  --brand-cyan-bright: #4CC3FF;
 
-  /* Structural Hairlines */
-  --border-hairline: rgba(21, 22, 33, 0.09);
-  --border-strong: rgba(21, 22, 33, 0.20);
-  --border-obsidian: rgba(250, 249, 246, 0.16);
+  /* Structural 1px Hairlines */
+  --border-hairline: rgba(20, 21, 31, 0.13);
+  --border-strong: rgba(20, 21, 31, 0.28);
+  --border-obsidian: rgba(246, 244, 239, 0.16);
 
-  /* Multi-layered Tinted Depth Shadows (Never Flat, Never Muddy Black) */
-  --shadow-card:
-    0 1px 2px rgba(30, 27, 94, 0.04),
-    0 8px 24px -8px rgba(30, 27, 94, 0.09);
-  --shadow-card-hover:
-    0 4px 12px rgba(30, 27, 94, 0.07),
-    0 20px 40px -12px rgba(30, 27, 94, 0.17);
-  --shadow-hero-photo:
-    0 24px 60px -20px rgba(30, 27, 94, 0.28),
-    0 8px 20px -8px rgba(20, 18, 61, 0.12);
+  /* Restrained Tinted Popover Depth */
   --shadow-popover:
-    0 8px 24px -4px rgba(20, 18, 61, 0.12),
-    0 24px 48px -12px rgba(20, 18, 61, 0.20);
+    0 12px 32px -8px rgba(18, 14, 56, 0.22),
+    0 0 0 1px rgba(20, 21, 31, 0.12);
 
-  /* Typography */
-  --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
+  /* Unified Typography */
+  --font-display: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   --text-body: 1rem;
   --text-sm: 0.9375rem;
 
-  /* Spacing & Rhythm */
-  --gutter: clamp(1.25rem, 3.5vw, 3rem);
-  --header-height: 76px;
+  /* Fixed Pixel Gutter (Immune to root A++ rem inflation) */
+  --gutter: clamp(16px, 3vw, 48px);
 }
 
 /* Native WCAG AAA High-Contrast Mode */
@@ -68,16 +59,14 @@ html[data-contrast='high'] {
 
   --brand-indigo: #FFE600;
   --brand-indigo-deep: #E5CF00;
-  --brand-cobalt: #FFE600;
   --brand-indigo-soft: #1C1C22;
-  --brand-gold: #FFE600;
+  --brand-cyan: #FFE600;
+  --brand-cyan-text: #FFE600;
+  --brand-cyan-bright: #FFE600;
 
-  --border-hairline: rgba(255, 255, 255, 0.42);
-  --border-strong: rgba(255, 230, 0, 0.85);
+  --border-hairline: rgba(255, 255, 255, 0.45);
+  --border-strong: rgba(255, 230, 0, 0.90);
   --border-obsidian: rgba(255, 255, 255, 0.45);
-  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.45);
-  --shadow-card-hover: 0 0 0 2px #FFE600;
-  --shadow-hero-photo: 0 0 0 2px #FFE600;
   --shadow-popover: 0 0 0 2px #FFE600;
 }
 
@@ -93,9 +82,9 @@ html[data-font-scale='150'] {
   font-size: 150%;
 }
 
-/* Keep the Focus Ring — Crisp Accessible Keyboard Outline */
+/* Crisp Focus Rings */
 :focus-visible {
-  outline: 2px solid var(--brand-indigo);
+  outline: 2px solid var(--brand-cyan);
   outline-offset: 3px;
 }
 
@@ -106,12 +95,11 @@ html[data-contrast='high'] :focus-visible {
 
 /* Accessible Skip Link */
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -120px;
   left: var(--gutter);
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
   background: var(--brand-indigo);
   color: #FFFFFF;
   font-family: var(--font-sans);
@@ -129,14 +117,13 @@ html[data-contrast='high'] .skip-link {
   color: #000000;
 }
 
-/* Tactile Smooth Motion (60fps GPU-Only) */
+/* Scroll Reveal (60fps GPU-only, instant under reduced motion) */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
   transition:
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
