@@ -499,5 +499,23 @@ export const CAMPUS_BUILDINGS: CampusBuilding[] = [
     accessibleEntrance: true,
     summaryUk: 'Гуртожиток горішньої зони для студентів старших курсів і магістрів.',
     summaryEn: 'Upper-campus residence for senior undergraduate and graduate students.'
+  },
+  {
+    id: 'dorm-19',
+    type: 'dormitory',
+    codeUk: 'Гуртожиток № 19',
+    codeEn: 'Dormitory 19',
+    nameUk: 'Студентський гуртожиток № 19 (Брюховичі)',
+    nameEn: 'Student Dormitory No. 19 (Briukhovychi)',
+    addressUk: 'смт Брюховичі, вул. Василя Сухомлинського, 18',
+    addressEn: '18 Vasylia Sukhomlynskoho St., Briukhovychi',
+    lat: 49.900418,
+    lng: 23.94699,
+    hasShelter: true,
+    shelterNoteUk: 'Укриття у цокольному приміщенні гуртожитку та суміжного корпусу № 37',
+    shelterNoteEn: 'Lower-level shelter on site and in adjacent Building 37',
+    accessibleEntrance: false,
+    summaryUk: 'Дев’ятиповерховий студентський гуртожиток у смт Брюховичі поруч із 37-м навчальним корпусом.',
+    summaryEn: 'Nine-story student dormitory in Briukhovychi next to Academic Building 37.'
   }
 ];
