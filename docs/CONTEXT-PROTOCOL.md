@@ -1,71 +1,55 @@
-# Протокол економії контексту (`Context & Diff Protocol`)
+# Context & Diff Protocol (`lpnu-next`)
 
-Цей протокол знижує витрати токенів у великому репозиторії `lpnu-next` на **60–80%**, зберігаючи максимальну точність роботи агентів і розробників.
+Mandatory token-efficiency rules for every session. Target: **60–80% fewer tokens** with zero loss of precision.
 
 ---
 
-## 1. Бюджет читання (`Targeted Read Budget`)
+## 1. Targeted Read Budget
 
-1. **Спочатку пошук, потім точкове читання:** перед відкриттям файлу знайди потрібний рядок через пошук по імені або `rg` / `Select-String`, а потім зчитай лише цільовий фрагмент (`40–100` рядків навколо функції чи блоку). Не читай цілий файл, якщо він більший за `150–200` рядків.
-2. **Чорний список для контексту (ніколи не читати без крайньої потреби):**
+1. **Locate first:** Search by filename, `rg`, or `Select-String`, then read only `40–100` lines around the target symbol. Never read files `> 150–200` lines in full.
+2. **Read Blacklist (never load into context):**
    - `package-lock.json`, `pnpm-lock.yaml`
    - `node_modules/`, `dist/`, `.astro/`, `.output/`
    - `data.ms/`, `.meilisearch/`, `playwright-report/`, `test-results/`
-   - мініфіковані бандли (`*.min.js`, `*.min.css`)
-   - великі файли наповнення в `src/data/*.json` (читати лише схеми або перші 30 рядків прикладу).
-3. **Читай контракти, а не реалізації:** щоб зрозуміти структуру даних або інтеграцію з CMS/пошуком, достатньо відкрити `src/lib/cms/types.ts` та `src/lib/cms/adapter.ts`, не підтягуючи в контекст `local.ts`, `drupal11.ts` чи `src/data/`.
+   - `*.min.js`, `*.min.css`
+   - Bulk `src/data/*.json` (inspect schemas or first `30` lines only).
+3. **Contracts over implementations:** Read `src/lib/cms/types.ts` and `src/lib/cms/adapter.ts`—avoid loading `local.ts`, `drupal11.ts`, or `src/data/` unless editing them.
 
 ---
 
-## 2. Протокол мінімальних дифі́в (`Surgical Diff Protocol`)
+## 2. Surgical Diff Protocol
 
-1. **Лише точкові патчі:** змінюй існуючі файли через точкові заміни з мінімальним унікальним контекстом (`2–5` рядків до/після), а не повним перезаписом файлу.
-2. **Батчинг операцій:**
-   - Кілька правок у межах одного файлу об'єднуй в один виклик (`Edits[]`).
-   - Незалежні читання й пошуки виконуй паралельно за один хід — менше раундів діалогу означає менше повторно сплачених вхідних токенів.
-3. **Atomic Scope:** не переформатовуй сусідні рядки, не переставляй непов'язані імпорти й не змінюй лапки/пробіли поза зоною задачі. `git diff` має містити лише суть зміни.
+- Patch existing files via `edit_file` (`2–5` unique context lines), never full-file rewrites.
+- Batch multiple edits per file (`Edits[]`) and run independent reads/searches in parallel.
+- **Atomic scope:** Never reformat adjacent lines, reorder unrelated imports, or touch whitespace outside the task.
 
 ---
 
-## 3. Модульна архітектура проти роздування контексту
+## 3. Modular File & Data Splitting
 
-1. **Ліміт розміру файлів:** тримай `.astro` та `.svelte` компоненти в межах **≤ 150–200 рядків**. Великі сторінки розбивай на секційні компоненти (`Hero.astro`, `StatsStrip.astro`, `NewsGrid.astro`).
-2. **Сегментація даних (`src/data/`):** розбивай дані за сутностями й мовами (`institutes.uk.json`, `programs.uk.json`, `navigation.uk.json`, `rankings.uk.json`), щоб редагування одного довідника не завантажувало в контекст увесь сайт.
+- Keep `.astro` and `.svelte` components `<= 150–200` lines; extract sections (`Hero.astro`, `StatsStrip.astro`, `NewsGrid.astro`).
+- Split `src/data/` by entity and locale (`institutes.uk.json`, `programs.uk.json`, `navigation.uk.json`, `rankings.uk.json`).
 
 ---
 
-## 4. Тихий вивід терміналу (`Silent-Success & Tail-Only Logs`)
-
-У Windows PowerShell 5.1 не виводь у контекст довгі логи успішних команд:
+## 4. Quiet PowerShell 5.1 Output
 
 ```powershell
-# 1. Тихі прапори для встановлення пакетів
+# Quiet dependency install
 npm install --no-audit --no-fund --loglevel=error
 
-# 2. Обрізання довгого виводу перевірок і логів
+# Tail-only build/test logs (30-40 lines max)
 npm run build 2>&1 | Select-Object -Last 40
 
-# 3. Компактний огляд змін замість повного патча
+# Compact diff review
 git diff --stat
 git diff -- src/components/layout/Header.astro
 ```
 
-- При успішній перевірці достатньо короткого статусу `exit code 0`; при помилці — аналізуються лише останні/перші `30–40` рядків із повідомленням про помилку.
-
 ---
 
-## 5. Гігієна відповідей і передача стану між сесіями (`Session Handoff`)
+## 5. Session Handoff & Model Tiering
 
-1. **Без дублювання коду в чат:** у фінальній відповіді не вставляй повний код створених чи відредагованих файлів — вкажи лише посилання на змінені файли, результат перевірок (`check`/`build`/`test`) і наступний крок.
-2. **Правило відновлення контексту в новій сесії:** одна фіча або один етап = одна сфокусована сесія. На старті нової сесії достатньо прочитати **3 точки**:
-   - `AGENTS.md` (правила та стандарти),
-   - `docs/ROADMAP.md` (поточний етап),
-   - `git log -n 5 --stat` (останні зміни).
-3. **Стиснення довгих діалогів:** після завершення великого етапу використовуй команду `/compact`, щоб звільнити контекстне вікно перед наступним етапом.
-
----
-
-## 6. Розподіл моделей (`Model Tiering`)
-
-- **Модель планування (High / Thinking):** проєктування архітектури, контракти (`types.ts`, `adapter.ts`, `schema.ts`), складний дебаг і код-рев'ю.
-- **Модель виконання (Fast / Standard):** верстка секцій за готовим планом, наповнення сегментованих даних `src/data/`, типові фікси та написання E2E-тестів.
+- **Chat discipline:** Never paste created/edited file code into chat; report file links, check/build results, and next action.
+- **3-point session resume:** `AGENTS.md` + `docs/ROADMAP.md` + `git log -n 5 --stat`. Run `/compact` after completing a major phase.
+- **Model tiering:** Use planning/high model for architecture, contracts (`types.ts`, `adapter.ts`, `schema.ts`), and debugging; use fast execution model for routine UI sections, `src/data/`, and E2E tests.

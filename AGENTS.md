@@ -1,102 +1,74 @@
-# AGENTS.md — Інженерні стандарти та правила розробки `lpnu-next`
+# AGENTS.md — `lpnu-next` Engineering Standards
 
-Цей документ визначає обов'язкові архітектурні правила, стандарти коду, вимоги до доступності, SEO/GEO та безпеки для всіх ШІ-агентів і розробників, які працюють у репозиторії **`lpnu-next`** (`d:\project\lpnu-next`).
-
----
-
-## 1. Про проєкт та Джерела істини (`Project Context`)
-
-- **`lpnu-next`** — сучасний decoupled-вебпортал для Національного університету «Львівська політехніка» (НУЛП).
-- Перед початком будь-якої задачі **обов'язково** звіряйся з:
-  - `README.md` — загальна архітектура, стек та цільові метрики;
-  - `docs/ROADMAP.md` — детальний 6-етапний план розвитку та **Матриця 100% збереження функціоналу (Feature Parity Matrix)**.
-- **Головне правило продукту:** ми не «вирізаємо» функціонал університетського порталу — кожен розділ, підрозділ і сервіс має бути збережений, переосмислений у сучасному Task-First UX і прискорений.
+Mandatory rules for all AI agents and engineers working in `d:\project\lpnu-next`.
 
 ---
 
-## 2. Стек та жорсткі інженерні правила (`Tech Stack & Coding Standards`)
+## 0. Language Policy (Top-Level Mandatory Rule)
 
-- **Astro 5** (`output: 'server'`, `@astrojs/node`, TypeScript `strict: true`):
-  - Усі статичні та контентні сторінки й лейаути писати виключно на `.astro` (**Zero-JS за замовчуванням**).
-  - Не використовувати важкі клієнтські роутери чи глобальні SPA-обгортки.
-- **Svelte 5** (`@astrojs/svelte`):
-  - Використовувати **тільки** для ізольованих інтерактивних острівців (`InstantSearch`, `ProgramFinder`, `NmtCalculator`, `MegaMenu`, `AccessibilityBar`, `CampusMap`).
-  - Писати **виключно на Svelte 5 Runes** (`$state`, `$derived`, `$effect`, `$props`). Заборонено legacy-синтаксис Svelte 3/4 (`export let`, `$:`).
-- **Tailwind CSS v4 + Design Tokens:**
-  - Усі кольори, відступи й режими контрастності описувати через змінні в `src/styles/tokens.css` (фірмовий індиго `#2e3192`, акцент `#0076A8`, стани `[data-contrast="high"]` та `[data-font-scale="125|150"]`).
-  - Шрифти підключати **лише локально** (`@fontsource/inter`, `@fontsource/roboto`) — жодних зовнішніх блокуючих запитів до Google Fonts.
-- **CMS Adapter Pattern (`src/lib/cms/`):**
-  - **Суворо заборонено хардкодити контент** (списки інститутів, новини, програми, рейтинги, контакти) у `.astro` або `.svelte` компонентах.
-  - Усі дані проходять через типізований інтерфейс `CmsProvider` (`src/lib/cms/adapter.ts`) з реалізаціями `local.ts`, `drupal11.ts`, `payload.ts` та перемиканням через `CMS_PROVIDER`.
-- **Пошук (`Meilisearch`):**
-  - Усі пошукові сценарії й фільтри працюють через `src/lib/search/meili.ts` (цільова затримка `< 20 мс`, фасети за інститутами/ступенем/роком, толерантність до одруківок українською й англійською).
+1. **Chat Communication (Ukrainian ONLY):** Always communicate with the user in Ukrainian (status updates, questions, summaries, explanations).
+2. **Repository & Engineering Artifacts (English ONLY):** Write all docs, code comments, JSDoc, Git commit messages, technical plans, and internal notes strictly in concise English.
+3. **Website Content & Proper Nouns (Verbatim Original):** Never translate official Ukrainian UI labels or university entities. Keep verbatim in quotes:
+   - `Національний університет «Львівська політехніка»`
+   - Top nav & roles: `"Політехніка"`, `"Інститути"`, `"Освіта"`, `"Наука"`, `"Проєкти"`, `"Вступнику"`, `"Студенту"`, `"Працівнику"`, `"Випускнику"`
+   - Institutional blocks: `"Зимовий вступ"`, `"З ректорського столу"`, `"Політехніки – для перемоги"`, `"Книга пам'яті"`, `"Ветеранський центр"`, `"Інклюзивний освітній центр"`, `"Психологічна служба"`, `"Tech Startup School"`, `"Tech Business School"`, `"SID City"`
 
 ---
 
-## 3. Збереження функціоналу та маршрутизація (`Feature Parity & Routing Rules`)
+## 1. Project Context
 
-- **17 канонічних коротких URL інститутів (обов'язково зберегти без змін):**
-  `/ikni`, `/ikta`, `/ikte`, `/iard`, `/ibib`, `/ivbi`, `/igdg`, `/igsn`, `/inem`, `/iesk`, `/imit`, `/ipmt`, `/ipro`, `/ippo`, `/imfn`, `/ikhkht`, `/miok`.
-- **Обов'язкове збереження всіх інституційних і соціальних блоків:**
-  - Рольові хаби (`/vstupnyku`, `/studentu`, `/pratsivnyku`, `/vypusknyku`) та тематичні хаби (`Політехніка`, `Інститути`, `Освіта`, `Наука`, `Проєкти`).
-  - Соціально-інституційні модулі: *Зимовий вступ*, *З ректорського столу*, *Політехніки – для перемоги*, *Книга пам'яті*, *Ветеранський центр*, *Інклюзивний освітній центр*, *Психологічна служба*, *Tech Startup School*, *Tech Business School*, *SID City*, сертифікат *ISO 9001:2015*, *8 громадських організацій* і *12 проєктів Erasmus+*.
-  - Наскрізний `EcosystemBar` для безшовної навігації між піддоменами (`directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`, `ena.lpnu.ua`).
-- **100% двомовний паритет (`UK` та `EN`):**
-  - Заборонені нелокалізовані рядки інтерфейсу (на кшталт англійського `Search` або підписів деканатів в українській версії).
-  - Заборонено приховані «фантомні» мови у DOM/CSS (`de`, `es`, `fr`, `it`, `pl`, `zh-hans`) без реального перекладеного контенту.
-  - Футер, навігація, новини та події мають однакову повноту в `/` та `/en`.
+- **`lpnu-next`** (`d:\project\lpnu-next`): Decoupled, accessible, AI-ready portal for `Національний університет «Львівська політехніка»`.
+- Consult `README.md`, `docs/ROADMAP.md`, and `docs/CONTEXT-PROTOCOL.md` before coding.
+- **Core rule:** 100% feature and URL parity—re-architect and accelerate every existing service without dropping functionality.
 
 ---
 
-## 4. Безбар'єрність (`WCAG 2.1 AA / ДСТУ EN 301 549` — обов'язкові гейти)
+## 2. Context & Diff Protocol (Enforced Every Session)
 
-1. **Заголовки:** рівно один `<h1>` на сторінці всередині `<main>` (ніколи на логотипі в шапці!). Жодного порожнього тегу `<h2>`, `<h3>`, `<h4>`; жодного пропуску рівнів ієрархії.
-2. **Лендмарки та клавіатура:** обов'язкові `<header>`, `<nav aria-label="...">`, `<main id="main-content">`, `<footer>`, а також видиме при фокусі посилання `skip-to-content`.
-3. **Мобільний в'юпорт (`390×844`):** `0px` горизонтального переповнення; усі інтерактивні елементи та пункти меню мають зону натискання `≥ 44×44px` (рекомендовано `48px`). **Суворо заборонено** вказувати `maximum-scale=1` або `user-scalable=no` у `<meta name="viewport">`.
-4. **Медіа (`<img>`):** змістовний контекстний `alt` (заборонені шаблонні заглушки «заставка до матеріалу» чи «фото»), явні `width` і `height`, конвертація у `AVIF`/`WebP`, `loading="lazy"` нижче першого екрана (`fetchpriority="high"` для головного Hero-зображення).
-5. **Зовнішні посилання:** кожне `<a target="_blank">` зобов'язане містити `rel="noopener noreferrer"`.
-
----
-
-## 5. SEO, GEO та ШІ-інтеграція (`SEO / GEO / RAG Contract`)
-
-- **Метадані кожної сторінки (`BaseLayout.astro`):**
-  - Унікальний інформативний `<title>` (без провідного `|`; для інститутів — повна назва + абревіатура);
-  - Унікальний `<meta name="description">`;
-  - `<link rel="canonical">`, `<link rel="alternate" hreflang="uk|en|x-default">`;
-  - Повний набір Open Graph (`og:type`, `og:title`, `og:description`, `og:image`, `og:url`, `og:locale`) і `twitter:card`.
-- **Структуровані дані (`src/lib/seo/schema.ts`):** автоматичний JSON-LD (`CollegeOrUniversity` із масивом `sameAs`, `WebSite` із `SearchAction`, `BreadcrumbList`, `Course`, `Event`, `NewsArticle`, `FAQPage`) з актуальним `dateModified`.
-- **Анти-PDF правило:** ключові умови вступу, вартість навчання, прохідні бали, графіки та рейтинги завжди подаються у семантичних HTML-таблицях; PDF прикріплюється лише як додаткове офіційне завантаження.
-- **Машиночитані ШІ-ендпоінти:** підтримувати актуальність `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, а також `sitemap.xml` і `robots.txt` із директивою `Sitemap:`.
+Full command reference: `docs/CONTEXT-PROTOCOL.md`.
+- **Targeted Reads:** Search first (`rg`/filename), then read `40–100` line slices only. **Never read:** `package-lock.json`, `node_modules/`, `dist/`, `.astro/`, `.output/`, `data.ms/`, `playwright-report/`, `*.min.*`, or bulk `src/data/*.json`. Read `src/lib/cms/types.ts` and `adapter.ts` for contracts.
+- **Surgical Diffs:** Patch via `edit_file` (`2–5` context lines); batch `Edits[]` and parallel reads. Strict atomic scope—zero unrelated reformatting.
+- **Modularity:** Keep `.astro`/`.svelte` `<= 150–200` lines; split `src/data/` by entity and locale (`institutes.uk.json`, etc.).
+- **Quiet Terminal & Handoff:** Use `--no-audit --no-fund --loglevel=error`, `| Select-Object -Last 40`, and `git diff --stat`. Never dump file code into chat. Run `/compact` after phases. Resume new sessions from `AGENTS.md` + `docs/ROADMAP.md` + `git log -n 5 --stat`.
 
 ---
 
-## 6. Безпека та Гігієна репозиторію (`Security by Design`)
+## 3. Tech Stack & Coding Standards
 
-- Усі посилання на піддомени та зовнішні ресурси формувати виключно через **`https://`**.
-- **Ніколи** не комітити `.env`, ключі API, токени доступу чи приватні дані; у публічному репозиторії заборонено згадувати незакриті вразливості сторонніх або діючих систем.
-- Будь-який динамічний HTML перед рендерингом (`set:html` / `{@html}`) повинен проходити санітизацію; формування запитів — строго параметризоване.
-- Конфігурація `Caddyfile` / зворотного проксі має забезпечувати `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` та публічний `/.well-known/security.txt` (RFC 9116).
-
----
-
-## 7. Робочий процес, Перевірки та Git (`Workflow & Verification`)
-
-- **Середовище:** Windows PowerShell 5.1 (для послідовних команд використовувати `;`, а не `&&` чи `||`).
-- **Git-формат:** репозиторій ініціалізовано в `SHA-256` (`origin/main`). Не змішувати з іншими директоріями поза `d:\project\lpnu-next`.
-- **Обов'язкові перевірки перед комітом:**
-  - починаючи з **Етапу 1**: `npm run check` та `npm run build` без помилок і попереджень;
-  - починаючи з **Етапу 5**: `npm run test:e2e` (`Playwright` + `@axe-core/playwright` для перевірки маршрутів, мобільного в'юпорту, `WCAG 2.1 AA` та пошуку).
-- **Формат комітів:** Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
-- Після завершення кожного етапу обов'язково оновлювати чекбокси статусу в `README.md` та `docs/ROADMAP.md`.
+- **Astro 5** (`output: 'server'`, `@astrojs/node`, TS `strict: true`): All static/content layouts and pages in `.astro` (Zero-JS default).
+- **Svelte 5** (`@astrojs/svelte`): Interactive islands ONLY (`InstantSearch`, `ProgramFinder`, `NmtCalculator`, `MegaMenu`, `AccessibilityBar`, `CampusMap`). Use **Svelte 5 Runes ONLY** (`$state`, `$derived`, `$effect`, `$props`); forbid `export let` and `$:`.
+- **Tailwind CSS v4 + Design Tokens:** Define palette (`#2e3192`, `#0076A8`) and a11y states (`[data-contrast="high"]`, `[data-font-scale="125|150"]`) in `src/styles/tokens.css`. Bundle local fonts ONLY (`@fontsource/inter`, `@fontsource/roboto`); forbid external Google Fonts.
+- **CMS Adapter (`src/lib/cms/`):** Forbid hardcoded content arrays in components. Fetch all data via typed `CmsProvider` (`adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), switched via `CMS_PROVIDER`.
+- **Search (`Meilisearch`):** Route all search/filtering via `src/lib/search/meili.ts` (`< 20 ms`, UK/EN typo-tolerant, faceted).
 
 ---
 
-## 8. Протокол економії контексту (`Context & Diff Protocol`)
+## 4. Feature Parity & Routing
 
-Детальні правила й приклади команд PowerShell див. у `docs/CONTEXT-PROTOCOL.md`. Обов'язковий мінімум:
+- **Preserve all 17 canonical short institute URLs:** `/ikni`, `/ikta`, `/ikte`, `/iard`, `/ibib`, `/ivbi`, `/igdg`, `/igsn`, `/inem`, `/iesk`, `/imit`, `/ipmt`, `/ipro`, `/ippo`, `/imfn`, `/ikhkht`, `/miok`.
+- **Preserve all portals, orgs & badges:** Role/topic hubs, `EcosystemBar` (`directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`, `ena.lpnu.ua`), `ISO 9001:2015`, 8 NGOs (`"Просвіта"`, `"Колегія студентів"`, `"НТСА"`, `"Асоціація випускників"`, `"НТШ"`, `"BEST-Lviv"`, unions), and 12 `Erasmus+` projects.
+- **100% `UK`/`EN` Parity:** Zero untranslated UI strings in `uk` (no `"Search"`, no English dean's office labels), zero phantom CSS-hidden locales (`de, es, fr, it, pl, zh-hans`), synced footer/news/events.
 
-- **Точкове читання:** спочатку пошук символу, далі читання лише потрібного діапазону (`40–100` рядків); ніколи не читати `package-lock.json`, `node_modules/`, `dist/`, `.astro/`, `data.ms/`. Для розуміння контрактів читати `types.ts`/`adapter.ts`, а не `src/data/*.json`.
-- **Мінімальні дифи:** змінювати файли точковими патчами без повного перезапису та форматування сусідніх рядків; об'єднувати множинні правки в одному файлі та незалежні читання.
-- **Модульність:** тримати `.astro`/`.svelte` в межах `≤ 150–200` рядків, розбивати `src/data/` за сутностями й мовами.
-- **Компактні логи та відповіді:** обрізати довгий вивід (`Select-Object -First/Last 40`), перевіряти дифи через `git diff --stat`, не дублювати повний код змінених файлів у чат; після завершення етапу використовувати `/compact`.
+---
+
+## 5. Accessibility (`WCAG 2.1 AA` / `ДСТУ EN 301 549`)
+
+- **Headings & Landmarks:** Exactly 1 `<h1>` inside `<main>` (never on header logo); 0 empty headings; no skipped levels; `<header>`, `<nav aria-label>`, `<main id="main-content">`, `<footer>`, focus-visible skip link.
+- **Mobile (`390×844`):** `0px` horizontal overflow; tap targets `>= 44×44px` (target `48px`); **forbid** `maximum-scale=1` or `user-scalable=no` in viewport meta.
+- **Media & Links:** Contextual `alt` (forbid boilerplate), explicit `width`/`height`, `AVIF`/`WebP`, `loading="lazy"` below fold (`fetchpriority="high"` on LCP hero). Add `rel="noopener noreferrer"` to all `target="_blank"` links.
+
+---
+
+## 6. SEO, GEO & RAG Contract
+
+- **Meta:** Per-page unique `<title>` (no leading `|`; full institute name + acronym), `<meta name="description">`, `canonical`, `hreflang` (`uk`, `en`, `x-default`), full `og:*` and `twitter:card`.
+- **Schema.org JSON-LD (`src/lib/seo/schema.ts`):** Emit `CollegeOrUniversity` (`sameAs`), `WebSite` (`SearchAction`), `BreadcrumbList`, `Course`, `Event`, `NewsArticle`, `FAQPage` with `dateModified`.
+- **HTML-First Data:** Render admissions rules, tuition, schedules, and rankings as semantic HTML tables (PDF supplementary only). Maintain live `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, `sitemap.xml`, and `robots.txt` (`Sitemap:`).
+
+---
+
+## 7. Security by Design & Workflow
+
+- **Security:** `https://` links only; zero secrets/`.env` in Git; never disclose unpatched third-party flaws in repo; sanitize dynamic HTML (`set:html`/`{@html}`); enforce `Caddyfile` headers (`HSTS`, `CSP`, `X-Frame-Options: SAMEORIGIN`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `/.well-known/security.txt` per `RFC 9116`).
+- **Environment & Git:** Windows PowerShell 5.1 (`;` not `&&`); `SHA-256` Git (`origin/main`) isolated to `d:\project\lpnu-next`; Conventional Commits.
+- **Pre-commit Gates:** Phase 1+ `npm run check` & `npm run build`; Phase 5+ `npm run test:e2e` (`Playwright` + `@axe-core/playwright`). Update `README.md` and `docs/ROADMAP.md` checkboxes upon phase completion.

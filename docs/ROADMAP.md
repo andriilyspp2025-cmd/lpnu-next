@@ -1,117 +1,60 @@
-# Детальний 6-етапний план розвитку порталу `lpnu-next`
+# `lpnu-next` — 6-Phase Development Roadmap
 
-**Мета документа:** зафіксувати повну дорожню карту створення нового вебпорталу НУ «Львівська політехніка» у `d:\project\lpnu-next` так, щоб **зберегти 100% існуючого функціоналу й URL-структури**, одночасно радикально покращивши інтерфейс (UI), користувацькі сценарії (UX), швидкість, пошук, безбар'єрність, SEO/GEO та архітектурну безпеку.
+Target workspace: `d:\project\lpnu-next`. Goal: preserve **100% feature and URL parity** while upgrading UI, Task-First UX, search (`5–20 ms`), `WCAG 2.1 AA`, SEO/GEO, and Security by Design.
 
 ---
 
-## 1. Головний принцип: 100% збереження функціоналу (Feature Parity Matrix)
+## 1. Feature Parity Matrix (100% Retention + Upgrades)
 
-| № | Функціональний блок | Що є на поточному порталі | Як зберігається та покращується в `lpnu-next` |
+| # | Domain | Retained Capabilities & Verbatim Entities | `lpnu-next` Upgrades |
 |---:|---|---|---|
-| **1** | **Головна сторінка (`/` + `/en`)** | Герб і бренд НУЛП, перемикач `UK \| EN`, пошук, новинний банер, 4 інституційні блоки (*Зимовий вступ, З ректорського столу, Політехніки – для перемоги, Книга пам'яті*), інноваційні підрозділи (*Tech Startup School, Tech Business School, SID City*), 4 виділені теми (*Звіт ректора, Досягнення інститутів, Політехніка екскурсійна, Рейтинги*), анонси подій та стрічка новин. | **Task-First UX:** на першому екрані — інституційне позиціонування, ключові цифри (`1816`, `17 інститутів`, `32 651 студент`, `№3 в Україні THE WUR`), центральний миттєвий пошук `Ctrl+K` та швидкі переходи за ролями. Охайна сітка подій і новин без «синіх маркерів» поверх облич; **100% паритет `/en`-версії**. |
-| **2** | **Навігація та IA (9 розділів / 67 підпунктів)** | 5 тематичних розділів (`Політехніка`, `Інститути`, `Освіта`, `Наука`, `Проєкти`) + 4 рольові (`Вступнику`, `Студенту`, `Працівнику`, `Випускнику`). | Чітке розмежування тематичного `MegaMenu.svelte` (з колонками й клікабельними хабами) та окремої рольової панелі; наскрізний `Ecosystem Bar` для безшовного переходу між `directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`, `ena.lpnu.ua`; хлібні крихти на всіх сторінках; виправлення одруківок, англомовних швів у меню та уніфікація всіх зовнішніх/внутрішніх посилань на `https://`. |
-| **3** | **Вступ та Приймальна комісія (`/vstupnyku`, `/pryimalna-komisiia/*`)** | Посилання на ЄДЕБО (`vstup.edbo.gov.ua`), `vstup.lpnu.ua`, правила прийому та додатки у PDF, підготовчі курси, контакти приймальної комісії. | **Без PDF-пастки:** інтерактивний `ProgramFinder.svelte` (фільтр програм за інститутом, ступенем, предметами НМТ, формою навчання та вартістю контракту), `NmtCalculator.svelte`, покроковий таймлайн вступної кампанії, порівняльні HTML-таблиці та `FAQPage` JSON-LD. Офіційні PDF залишаються як додаткове завантаження. |
-| **4** | **Усі 17 Навчально-наукових інститутів** | Короткі URL: `/ikni`, `/ikta`, `/ikte`, `/iard`, `/ibib`, `/ivbi`, `/igdg`, `/igsn`, `/inem`, `/iesk`, `/imit`, `/ipmt`, `/ipro`, `/ippo`, `/imfn`, `/ikhkht`, `/miok`, кафедри, керівництво, напрями підготовки. | **Збереження всіх 17 канонічних коротких URL** для 100% збереження SEO-ваги; єдиний сучасний шаблон `src/pages/[institute].astro` із повними SEO `<title>` (повна назва + абревіатура), локалізованими контактами деканатів, сіткою кафедр, програмами, новинами інституту та дозволеним мобільним масштабуванням (`WCAG 1.4.4`). |
-| **5** | **Рольові хаби та Освіта / Наука / Проєкти** | Хаби `Студенту`, `Працівнику`, `Випускнику`; графіки навчального процесу, розклад, ВНС, гуртожитки, стипендії, спецради, каталоги розробок і дисертацій, НТБ, ENA, гранти. | Збереження всіх сервісів у зручній картковій структурі + новий інтерактивний віджет **`CampusMap.svelte`** (навчальні корпуси, гуртожитки, деканати, бібліотека та укриття). |
-| **6** | **Про університет та Рейтинги (`/lvivska-politekhnika`, `/rankings`)** | Загальні відомості, історія, стратегія 2030, сталий розвиток, статистика контингенту, рейтинги QS / THE WUR / національні таблиці. | Перенесення цифр із растрових слайдерів та суцільного тексту у структуровані HTML-картки й сортовані таблиці; автоматичний вивід `dateModified` для коректної свіжості даних. |
-| **7** | **Футер та соціальна інфраструктура** | 8 громадських організацій (Просвіта, Профспілки, Колегія студентів, НТСА, Асоціація випускників, НТШ, BEST-Lviv), 16 контактів (Канцелярія, Пресцентр, Приймальна комісія, Ветеранський центр, Інклюзивний освітній центр, Психологічна служба, Екскурсії, соцмережі), сертифікат `ISO 9001:2015` і 12 проєктів Erasmus+. | Повне збереження всіх організацій, контактів, сертифіката та партнерських проєктів у чистому структурованому футері з однаковим інформаційним наповненням у `UK` та `EN`, без битих логотипів і візуального шуму. |
-| **8** | **Пошук та ШІ-інтеграція** | Внутрішній пошук по сайту та окремі проєкти університетських ШІ-асистентів. | **Meilisearch (`5–20 мс`)** замість повільного пошуку: миттєвий `Ctrl+K`, фасети за типом контенту й інститутом, виправлення одруківок, без тестових чернеток. Плюс `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json` та Webhooks для миттєвого оновлення RAG-індексу. |
-| **9** | **Безбар'єрність, SEO, Медіа та Security by Design** | Наявні базові стилі та метадані. | Нативна панель доступності `AccessibilityBar.svelte` (`WCAG 2.1 AA / ДСТУ EN 301 549`), мобільні зони натискання `≥ 48px`, автоматичні `AVIF`/`WebP` + `loading="lazy"` + `width`/`height`, повний `Schema.org JSON-LD`, `hreflang`, корисна сторінка `404`, ізольована CMS у VPN і суворі HTTP-заголовки (`HSTS`, `CSP`, `/.well-known/security.txt`). |
+| **1** | **Home (`/` + `/en`)** | Crest/brand, `UK \| EN`, search, news, events, `"Зимовий вступ"`, `"З ректорського столу"`, `"Політехніки – для перемоги"`, `"Книга пам'яті"`, `"Tech Startup School"`, `"Tech Business School"`, `"SID City"`, 4 featured topics (*Rector's report, Institute achievements, Excursion, Rankings*). | Task-First hero: institutional positioning, key stats (`1816`, `17` institutes, `32,651` students, `#3` Ukraine `THE WUR`), central `Ctrl+K` search, role shortcuts, clean image cards, 100% `/en` parity. |
+| **2** | **Navigation & IA** | 5 topic sections (`"Політехніка"`, `"Інститути"`, `"Освіта"`, `"Наука"`, `"Проєкти"`) + 4 roles (`"Вступнику"`, `"Студенту"`, `"Працівнику"`, `"Випускнику"`). | Columnar `MegaMenu.svelte` with clickable hubs, separate role bar, cross-subdomain `EcosystemBar` (`directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`, `ena.lpnu.ua`), universal breadcrumbs, fixed typos/labels, `https://` everywhere. |
+| **3** | **Admissions (`/vstupnyku`)** | `vstup.edbo.gov.ua`, `vstup.lpnu.ua`, prep courses, admissions contacts, official PDFs. | `ProgramFinder.svelte` (filters by institute, degree, NMT subjects, tuition), `NmtCalculator.svelte`, timeline, semantic HTML tables, `FAQPage` JSON-LD (PDFs as secondary downloads). |
+| **4** | **17 Institutes** | All 17 canonical short URLs (`/ikni`, `/ikta`, `/ikte`, `/iard`, `/ibib`, `/ivbi`, `/igdg`, `/igsn`, `/inem`, `/iesk`, `/imit`, `/ipmt`, `/ipro`, `/ippo`, `/imfn`, `/ikhkht`, `/miok`), departments, leadership, programs. | Unified `src/pages/[institute].astro` template, full `<title>` (full name + acronym), localized contacts, department grid, mobile pinch-to-zoom enabled (`WCAG 1.4.4`). |
+| **5** | **Role & Academic Hubs** | `"Студенту"`, `"Працівнику"`, `"Випускнику"`, `"Освіта"`, `"Наука"`, `"Проєкти"`, schedules, VNS, dorms, scholarships, thesis councils, NTB, ENA, grants. | Clean card layouts + interactive `CampusMap.svelte` (academic buildings, dorms, dean's offices, library, shelters). |
+| **6** | **About & Rankings** | `/lvivska-politekhnika`, Strategy 2030, sustainability, student stats, QS / `THE WUR` / national rankings. | Replace raster stat sliders/prose with structured HTML cards, sortable tables, and accurate `dateModified`. |
+| **7** | **Footer & Social Infra** | 8 NGOs (`"Просвіта"`, `"Колегія студентів"`, `"НТСА"`, `"Асоціація випускників"`, `"НТШ"`, `"BEST-Lviv"`, staff/student unions), 16 contacts (`"Ветеранський центр"`, `"Інклюзивний освітній центр"`, `"Психологічна служба"`, socials, etc.), `ISO 9001:2015`, 12 `Erasmus+` projects. | Unified `UK`/`EN` footer parity, clean project logo grid, zero broken links/images. |
+| **8** | **Search & AI Readiness** | Site search + university AI assistant integration. | `Meilisearch` (`5–20 ms`, `Ctrl+K`, UK/EN typo tolerance, facets), `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, publish webhooks. |
+| **9** | **A11y, SEO, Perf & Security** | Base styles, metadata, TLS. | `AccessibilityBar.svelte` (`WCAG 2.1 AA` / `ДСТУ EN 301 549`), `>= 48px` mobile tap targets, `AVIF`/`WebP` + `lazy` + `width`/`height`, full JSON-LD, `hreflang`, helpful `/404`, VPN-isolated CMS, `HSTS`/`CSP`/`security.txt`. |
 
 ---
 
-## 2. Візуальна карта етапів розвитку
+## 2. Phase Flow
 
 ```mermaid
 flowchart LR
-    P1["Етап 1: Фундамент, Design System та Layout"] --> P2["Етап 2: Типізована Модель і CMS Adapter"]
-    P2 --> P3["Етап 3: Флагманські Сторінки та Svelte-острівці"]
-    P3 --> P4["Етап 4: Meilisearch, SEO, GEO та RAG API"]
-    P4 --> P5["Етап 5: Playwright, WCAG/Lighthouse та Пітч-стенд"]
-    P5 --> P6["Етап 6: Бойова CMS, Міграція та Strangler Fig Реліз"]
+    P1["Phase 1: Foundation, Tokens & Layout"] --> P2["Phase 2: Typed Schema & CMS Adapter"]
+    P2 --> P3["Phase 3: Flagship Pages & Svelte Islands"]
+    P3 --> P4["Phase 4: Meilisearch, SEO, GEO & RAG API"]
+    P4 --> P5["Phase 5: Playwright, Axe, Lighthouse & Demo"]
+    P5 --> P6["Phase 6: Live CMS, 33k Migration & Strangler Fig"]
 ```
 
 ---
 
-## 3. Детальний план по етапах
+## 3. Execution Phases & Definitions of Done
 
-### Етап 1 (Тиждень 1) — Фундамент, Дизайн-система та Безбар'єрний Layout
-**Мета:** розгорнути надійний каркас проєкту, локальну дизайн-систему НУЛП та базову навігаційну оболонку для десктопу й мобільних пристроїв.
+### Phase 1 (Week 1) — Foundation, Design System & Accessible Layout
+- **Stack:** `astro@5`, `@astrojs/svelte`, `@astrojs/node`, `svelte@5`, `tailwindcss@4`, `@fontsource/inter`, `@fontsource/roboto`, TS `strict`.
+- **Files:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `docker-compose.yml`, `Caddyfile` (`HSTS`, `CSP`, `Referrer-Policy`, `Permissions-Policy`, `/.well-known/security.txt`), `src/styles/tokens.css`, `src/layouts/BaseLayout.astro`, `src/components/layout/{EcosystemBar,Header,Breadcrumbs,Footer}.astro`, `src/components/islands/{MegaMenu,AccessibilityBar}.svelte`.
+- **DoD:** Clean `npm run check` & `build`; `0px` mobile overflow (`390×844`); tap targets `>= 48px`; working contrast/font-scale controls.
 
-- **Технічний стек етапу:** `astro@5`, `@astrojs/svelte`, `@astrojs/node`, `svelte@5`, `tailwindcss@4`, `@fontsource/inter`, `@fontsource/roboto`, `TypeScript (strict)`.
-- **Файли та модулі, які створюємо:**
-  - `package.json`, `astro.config.mjs`, `tsconfig.json`, `docker-compose.yml`, `Caddyfile` (авто-HTTPS, `HSTS`, `CSP`, `Referrer-Policy`, `Permissions-Policy`, маршрут `/.well-known/security.txt`).
-  - `src/styles/tokens.css` — фірмова палітра індиго Політехніки (`#2e3192`), семантичні змінні для світлої та висококонтрастної тем, типографічна шкала.
-  - `src/layouts/BaseLayout.astro` — єдина точка `<head>` (коректні `<title>`, `description`, `canonical`, `hreflang`, Open Graph / Twitter, skip-to-content посилання, `<main>`).
-  - `src/components/layout/EcosystemBar.astro`, `Header.astro`, `Breadcrumbs.astro`, `Footer.astro`.
-  - `src/components/islands/MegaMenu.svelte` (колонкове меню на десктопі + зручний мобільний екран навігації з кнопкою закриття) та `AccessibilityBar.svelte` (контрастність, кегль, інтерліньяж).
-- **Критерій готовності (Definition of Done):**
-  - `npm run build` проходить без попереджень TypeScript.
-  - На мобільному в'юпорті `390×844` зафіксовано `0px` горизонтального скролу, усі інтерактивні елементи мають висоту `≥ 48px`, масштабування (pinch-to-zoom) не заблоковане.
+### Phase 2 (Weeks 1–2) — Typed Content Model, CMS Adapter & Seed Data
+- **Files:** `src/lib/cms/types.ts` (`UniversityOverview`, `Institute`, `EducationalProgram`, `NewsItem`, `EventItem`, `RankingTable`, `FaqItem`, `CampusBuilding`, `FooterDirectory`, `NavigationTree`), `src/lib/cms/adapter.ts` (`CmsProvider`), `src/lib/cms/local.ts` + segmented `src/data/*.json` (`uk`/`en` for 17 institutes, sample programs, rankings, news, events, FAQ), plus stubs `src/lib/cms/drupal11.ts` (`JSON:API`) and `src/lib/cms/payload.ts`.
+- **DoD:** Zero hardcoded content arrays in templates; 100% strict TS parity across `uk`/`en`.
 
----
+### Phase 3 (Weeks 2–3) — Flagship Pages & Interactive Islands (`Svelte 5`)
+- **Files:** `src/pages/index.astro`, `src/pages/en/index.astro`, `src/pages/vstupnyku.astro` (`ProgramFinder.svelte`, `NmtCalculator.svelte`), `src/pages/[institute].astro` (all 17 short slugs), `src/pages/lvivska-politekhnika.astro`, `src/pages/rankings.astro`, `src/pages/studentu.astro` (`CampusMap.svelte`), `src/pages/nauka.astro`, `src/pages/404.astro`.
+- **DoD:** All 17 institute routes live; admissions flows HTML-first; zero untranslated UI strings.
 
-### Етап 2 (Тиждень 1–2) — Типізована Контент-модель, CMS Adapter та Реальні дані НУЛП
-**Мета:** повністю відокремити UI-шар від джерела даних, щоб демонстраційний сайт легко перемикався з локальної бази на бойовий `Drupal 11 JSON:API` або `Payload CMS 3`.
+### Phase 4 (Week 3) — Instant Search (`Meilisearch`), SEO, GEO & RAG API
+- **Files:** `src/lib/search/meili.ts`, `scripts/index-meili.ts`, `src/components/islands/InstantSearch.svelte` (`Ctrl+K`), `src/pages/search.astro`, `src/lib/seo/schema.ts`, `src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts`, `src/pages/api/v1/rag-feed.json.ts`, `sitemap.xml`, `robots.txt`.
+- **DoD:** Search responds `< 20 ms`; valid JSON-LD and `hreflang` (`uk`, `en`, `x-default`) on all routes; `/llms.txt` and RAG API return `HTTP 200`.
 
-- **Файли та модулі, які створюємо:**
-  - `src/lib/cms/types.ts` — суворі контракти для сутностей `UniversityOverview`, `Institute`, `EducationalProgram`, `NewsItem`, `EventItem`, `RankingTable`, `FaqItem`, `CampusBuilding`, `FooterDirectory`, `NavigationTree`.
-  - `src/lib/cms/adapter.ts` — єдиний інтерфейс `CmsProvider` із підтримкою локалей `uk` та `en`.
-  - `src/lib/cms/local.ts` + `src/data/` — наповнення реальними структурованими даними Політехніки (`17` інститутів, зразкові освітні програми з вартістю навчання та коефіцієнтами НМТ, актуальні рейтинги, новини, події, FAQ, повний футер).
-  - `src/lib/cms/drupal11.ts` (адаптер-конектор під `Drupal 11 JSON:API`) та `src/lib/cms/payload.ts` (адаптер під `Payload CMS 3`).
-- **Критерій готовності (Definition of Done):**
-  - Жоден `.astro` чи `.svelte` компонент не містить захардкоджених масивів контенту — усі дані надходять виключно через `CmsProvider` у двох локалях (`uk`/`en`).
+### Phase 5 (Week 4) — E2E Tests, Quality Gates & Pitch Environment
+- **Files:** `tests/e2e/` (`Playwright` + `@axe-core/playwright` covering 17 institute URLs, `390×844` layout, `WCAG 2.1 AA`, `hreflang`, search latency).
+- **DoD:** 100% E2E pass; Lighthouse `>= 95/100` across all 4 categories; live demo deployed for presentation.
 
----
-
-### Етап 3 (Тиждень 2–3) — Флагманські сторінки та Інтерактивні острівці (`Svelte 5`)
-**Мета:** реалізувати ключові користувацькі сценарії (вступник, студент, інститут, науковець, міжнародний партнер) із покращеним UX і 100% збереженням канонічних URL.
-
-- **Файли та модулі, які створюємо:**
-  - `src/pages/index.astro` та `src/pages/en/index.astro` — оновлена головна сторінка (позиціонування, ключові цифри, швидкий пошук, рольові картки, інноваційні підрозділи, події та новини без перекриття фотографій).
-  - `src/pages/vstupnyku.astro` + `src/components/islands/ProgramFinder.svelte` + `NmtCalculator.svelte` — інтерактивний підбір спеціальностей, порівняння умов/вартості контракту, FAQ.
-  - `src/pages/[institute].astro` — динамічний роутинг усіх **17 коротких URL** (`/ikni`, `/ikta`, `/ikte`, `/iard`, `/ibib`, `/ivbi`, `/igdg`, `/igsn`, `/inem`, `/iesk`, `/imit`, `/ipmt`, `/ipro`, `/ippo`, `/imfn`, `/ikhkht`, `/miok`) із хлібними крихтами, кафедрами, програмами, локалізованими контактами деканатів.
-  - `src/pages/lvivska-politekhnika.astro`, `src/pages/rankings.astro` (сортовані HTML-таблиці рейтингів із `dateModified`), `src/pages/studentu.astro` + `src/components/islands/CampusMap.svelte` (карта корпусів, гуртожитків, укриттів), `src/pages/nauka.astro`, `src/pages/404.astro` (корисна 404 із пошуком і швидкими посиланнями).
-- **Критерій готовності (Definition of Done):**
-  - Працюють усі 17 маршрутів інститутів, хаб вступника без PDF-бар'єрів, обидві мовні версії (`/` та `/en`) синхронізовані за структурою.
-
----
-
-### Етап 4 (Тиждень 3) — Миттєвий пошук Meilisearch, SEO, GEO та API для ШІ-бота
-**Мета:** прискорити пошук із секунд до мілісекунд, автоматизувати семантику для пошуковиків і дати університетському ШІ-асистенту прямий структурований канал даних.
-
-- **Файли та модулі, які створюємо:**
-  - `src/lib/search/meili.ts` та `scripts/index-meili.ts` — індексація сторінок, програм, інститутів, новин і FAQ у Meilisearch.
-  - `src/components/islands/InstantSearch.svelte` (глобальна модалка `Ctrl+K` у шапці) + `src/pages/search.astro` (повноцінна сторінка пошуку з фасетами за інститутом, роком, типом матеріалу та підсвічуванням збігів).
-  - `src/lib/seo/schema.ts` — генератор `Schema.org JSON-LD` (`CollegeOrUniversity` із `sameAs`, `WebSite` із `SearchAction`, `Course`, `Event`, `NewsArticle`, `FAQPage`, `BreadcrumbList`).
-  - `src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts`, `src/pages/api/v1/rag-feed.json.ts` — чисті машиночитані ендпоінти (Markdown/JSON) із датами оновлення для інкрементальної синхронізації університетського ШІ-бота та AI-пошуковиків, плюс `sitemap.xml` і `robots.txt`.
-- **Критерій готовності (Definition of Done):**
-  - Пошуковий запит у Meilisearch повертає релевантні результати за `< 20 мс`.
-  - Усі шаблони містять валідний JSON-LD, коректні `hreflang` (`uk`, `en`, `x-default`), а `/llms.txt` і `/api/v1/rag-feed.json` віддають `HTTP 200`.
-
----
-
-### Етап 5 (Тиждень 4) — Автотести, Аудит якості та Пітч-стенд для ЦІЗ
-**Мета:** математично довести перевагу нової архітектури перед запуском у продакшен і підготувати живий демо-стенд для презентації керівництву університету.
-
-- **Файли та модулі, які створюємо:**
-  - `tests/e2e/` (`Playwright` + `@axe-core/playwright`) — автоматизована перевірка:
-    - доступності всіх `17` маршрутів інститутів, `/`, `/en`, `/vstupnyku`, `/rankings`, `/404`;
-    - відсутності горизонтального переповнення на `390×844` та мінімальних розмірів tap-targets;
-    - відсутності критичних порушень `WCAG 2.1 AA` (axe-core);
-    - коректності `hreflang`, `<title>`, `meta description` і JSON-LD;
-    - швидкості та релевантності пошуку `Meilisearch`.
-  - Замір **Lighthouse (Mobile & Desktop)** та підготовка таблиці порівняння «Було → Стало» для презентації ЦІЗ та ректорату.
-- **Критерій готовності (Definition of Done):**
-  - 100% E2E-тестів проходять успішно; Lighthouse Performance / Accessibility / Best Practices / SEO `≥ 95/100`.
-
----
-
-### Етап 6 (Після погодження з ЦІЗ) — Бойова CMS, Міграція 33 507 URL та Strangler Fig реліз
-**Мета:** безболісно перенести історичний контент і запустити портал без жодної втрати SEO-трафіку чи простоїв.
-
-- **Ключові роботи:**
-  - Підключення бойового `Drupal 11 JSON:API` (в ізольованій мережі / VPN) або `Payload CMS 3` + PostgreSQL 17.
-  - Міграція 33 507 сторінок і медіафайлів; побудова повної карти **301-редиректів** (включно з історичним доменом `lp.edu.ua`) на нові маршрути.
-  - Налаштування Webhooks у CMS для автоматичної переіндексації Meilisearch, скидання кешу Cloudflare Edge та миттєвого оновлення бази університетського ШІ-асистента.
-  - **Поетапний деплой (Strangler Fig через Cloudflare):** запуск на тестовому піддомені (`next.lpnu.ua`) → поступове переключення високотрафікових маршрутів (`/`, `/vstupnyku`, `/[institute]`, `/search`, `/llms.txt`) → повний перехід основного домену `lpnu.ua`.
+### Phase 6 (Post-Approval) — Production CMS, Migration & Strangler Fig Cutover
+- **Scope:** Connect VPN-isolated `Drupal 11 JSON:API` or `Payload CMS 3` + `PostgreSQL 17`; migrate `33,507` historical URLs + media; enforce full `301` redirect map (including `lp.edu.ua`); wire CMS webhooks to Meilisearch, Cloudflare purge, and AI RAG pipeline; roll out incrementally via Cloudflare (`next.lpnu.ua` -> core routes -> full portal).
