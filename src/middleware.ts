@@ -22,11 +22,33 @@ function applySecurityHeaders(headers: Headers): void {
   headers.set('Content-Security-Policy', CSP);
 }
 
+interface ProcessLike {
+  env?: Record<string, string | undefined>;
+}
+
+interface CloudflareLocalsLike {
+  runtime?: {
+    cf?: unknown;
+    env?: unknown;
+  };
+}
+
+function isCloudflareRuntime(locals: unknown): boolean {
+  const runtime = (locals as CloudflareLocalsLike | undefined)?.runtime;
+  if (runtime && ('cf' in runtime || 'env' in runtime)) return true;
+  if (typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers') return true;
+  if ('WebSocketPair' in globalThis) return true;
+  const env = (globalThis as { process?: ProcessLike }).process?.env;
+  if (env?.CF_PAGES || env?.DEPLOY_TARGET === 'cloudflare') return true;
+  return false;
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
   const acceptEncoding = context.request.headers.get('accept-encoding') ?? '';
   const contentType = response.headers.get('content-type') ?? '';
   const canGzip =
+    !isCloudflareRuntime(context.locals) &&
     typeof CompressionStream !== 'undefined' &&
     context.request.method === 'GET' &&
     response.status === 200 &&
@@ -45,6 +67,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return new Response(compressed, { status: response.status, statusText: response.statusText, headers });
   }
 
-  applySecurityHeaders(response.headers);
-  return response;
+  const headers = new Headers(response.headers);
+  applySecurityHeaders(headers);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
 });
