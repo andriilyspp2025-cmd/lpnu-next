@@ -273,3 +273,20 @@ html[data-motion='reduced'] .panel-enter {
 }
 
 [data-contrast='high'] ::selection { background: #FFE600; color: #000000; }
+
+/* Protected high-contrast plate for institute emblems and partner marks */
+.emblem-plate {
+  background-color: #ffffff;
+  border: 1px solid var(--border-hairline);
+}
+
+html[data-contrast='high'] .emblem-plate,
+html[data-palette='darkhc'] .emblem-plate {
+  background-color: #ffffff !important;
+  border: 2px solid #ffe600 !important;
+}
+
+html[data-contrast='high'] .emblem-plate img,
+html[data-palette='darkhc'] .emblem-plate img {
+  filter: none !important;
+}

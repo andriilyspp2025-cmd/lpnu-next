@@ -1,0 +1,49 @@
+---
+import type { InstitutePartner } from '@/data/institutes-detail';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  partner: InstitutePartner;
+}
+
+const { locale, partner } = Astro.props;
+const uk = locale === 'uk';
+const title = uk ? partner.titleUk : partner.titleEn;
+const text = uk ? partner.textUk : partner.textEn;
+const linkLabel = uk ? (partner.linkLabelUk ?? 'Детальніше') : (partner.linkLabelEn ?? 'Learn more');
+---
+
+<div class="bg-[var(--surface-canvas)] border border-[var(--border-hairline)] border-l-2 border-l-[var(--brand-brass-light)] p-6 sm:p-7 mb-10">
+  {partner.logo && (
+    <div class="emblem-plate px-4 py-2.5 h-14 inline-flex items-center mb-4">
+      <img
+        src={partner.logo}
+        alt={uk ? (partner.logoAltUk ?? title) : (partner.logoAltEn ?? title)}
+        width="160"
+        height="36"
+        class="max-h-9 w-auto object-contain"
+      />
+    </div>
+  )}
+  <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-1">
+    {uk ? 'Партнерство з індустрією та спільнотою' : 'Industry & Strategic Partnership'}
+  </div>
+  <h2 class="font-display text-xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0 mb-2">
+    {title}
+  </h2>
+  <p class="text-[0.9375rem] text-[var(--ink-secondary)] leading-relaxed m-0">
+    {text}
+  </p>
+  {partner.url && (
+    <a
+      href={partner.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 mt-4 text-[0.9375rem] font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline hover:underline"
+    >
+      <span>{linkLabel}</span>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
+    </a>
+  )}
+</div>
