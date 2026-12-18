@@ -4,8 +4,8 @@ import PageHero from '@/components/sections/PageHero.astro';
 import InstitutePartnerCard from '@/components/sections/InstitutePartnerCard.astro';
 import InstituteDocuments from '@/components/sections/InstituteDocuments.astro';
 import InstituteSidebar from '@/components/sections/InstituteSidebar.astro';
-import { PROGRAMS } from '@/data/programs';
-import type { InstituteDetail } from '@/data/institutes-detail';
+import { getCms } from '@/lib/cms/adapter';
+import type { InstituteDetail } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -20,7 +20,7 @@ const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 const name = uk ? institute.nameUk : institute.nameEn;
 const acronym = uk ? institute.acronymUk : institute.acronymEn;
-const instPrograms = PROGRAMS.filter((p) => p.instituteSlug === institute.slug);
+const instPrograms = await getCms().getPrograms(institute.slug);
 const primaryPhone = institute.phones[0]?.number ?? '';
 const heroEmblem = institute.heroEmblem
   ? {

@@ -1,18 +1,18 @@
 <script lang="ts">
   import {
-    NMT_PROGRAMS, FOURTH_SUBJECTS, calculateNmtScore, type FourthSubject
-  } from '@/data/nmt-coefficients';
+    FOURTH_SUBJECTS, calculateNmtScore, type FourthSubject, type NmtProgramRule
+  } from '@/lib/admissions/nmt';
   import type { Locale } from '@/lib/i18n/navigation';
 
-  let { locale }: { locale: Locale } = $props();
+  let { locale, rules }: { locale: Locale; rules: NmtProgramRule[] } = $props();
   let uk = $derived(locale === 'uk');
-  let selectedId = $state(NMT_PROGRAMS[0].id);
+  let selectedId = $state(rules[0]?.id ?? '');
   let fourth = $state<FourthSubject>('physics');
   let scores = $state<[number, number, number, number]>([168, 174, 160, 172]);
   let tkScore = $state(165);
   let isPriority12 = $state(true);
 
-  let rule = $derived(NMT_PROGRAMS.find((p) => p.id === selectedId) ?? NMT_PROGRAMS[0]);
+  let rule = $derived(rules.find((p) => p.id === selectedId) ?? rules[0]);
   let result = $derived(calculateNmtScore(rule, fourth, scores, tkScore, isPriority12));
   let fourthLabel = $derived.by(() => {
     const f = FOURTH_SUBJECTS.find((s) => s.id === fourth) ?? FOURTH_SUBJECTS[0];
@@ -56,7 +56,7 @@
         {uk ? 'Спеціальність / освітня програма' : 'Specialty / Degree Program'}
       </label>
       <select id="nmt-preset" bind:value={selectedId} class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
-        {#each NMT_PROGRAMS as p}
+        {#each rules as p}
           <option value={p.id}>{p.code} — {uk ? p.titleUk : p.titleEn}</option>
         {/each}
       </select>

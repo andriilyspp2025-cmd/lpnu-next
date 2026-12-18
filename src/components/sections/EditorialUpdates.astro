@@ -1,5 +1,6 @@
 ---
-import { getEvents, getHeritageLinks, getNews } from '@/lib/data/newsroom';
+import { getCms } from '@/lib/cms/adapter';
+import { formatEventCards, formatNewsCards, getHeritageLinks } from '@/lib/data/newsroom';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -8,8 +9,10 @@ interface Props {
 
 const { locale } = Astro.props;
 const uk = locale === 'uk';
-const [leadStory, ...secondaryStories] = getNews(locale);
-const events = getEvents(locale);
+const cms = getCms();
+const [newsItems, eventItems] = await Promise.all([cms.getNews(), cms.getEvents()]);
+const [leadStory, ...secondaryStories] = formatNewsCards(newsItems, locale);
+const events = formatEventCards(eventItems, locale);
 const heritageLinks = getHeritageLinks(locale);
 ---
 

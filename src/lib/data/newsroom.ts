@@ -1,4 +1,4 @@
-import { EVENTS_LIST, NEWS_ITEMS } from '@/data/news-full';
+import type { FullEventItem, FullNewsItem } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
 
 export interface NewsArticle {
@@ -25,10 +25,10 @@ export interface HeritageLink {
   external?: boolean;
 }
 
-export function getNews(locale: Locale): NewsArticle[] {
+export function formatNewsCards(items: FullNewsItem[], locale: Locale): NewsArticle[] {
   const uk = locale === 'uk';
   const pre = uk ? '' : '/en';
-  return NEWS_ITEMS.slice(0, 3).map((item) => ({
+  return items.slice(0, 3).map((item) => ({
     badge: uk ? item.badgeUk : item.badgeEn,
     date: uk ? item.dateUk : item.dateEn,
     title: uk ? item.titleUk : item.titleEn,
@@ -39,10 +39,10 @@ export function getNews(locale: Locale): NewsArticle[] {
   }));
 }
 
-export function getEvents(locale: Locale): UniversityEvent[] {
+export function formatEventCards(items: FullEventItem[], locale: Locale): UniversityEvent[] {
   const uk = locale === 'uk';
   const pre = uk ? '' : '/en';
-  return EVENTS_LIST.slice(0, 4).map((ev) => ({
+  return items.slice(0, 4).map((ev) => ({
     day: ev.day,
     month: uk ? ev.monthUk : ev.monthEn,
     category: uk ? ev.categoryUk : ev.categoryEn,

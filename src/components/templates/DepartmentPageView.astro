@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
-import { PROGRAMS } from '@/data/programs';
-import type { DepartmentMeta } from '@/data/departments-meta';
-import type { InstituteDepartment, InstituteDetail } from '@/data/institutes-detail';
+import { getCms } from '@/lib/cms/adapter';
+import type { DepartmentMeta, InstituteDepartment, InstituteDetail } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -34,7 +33,7 @@ const heroEmblem = institute.heroEmblem
   ? { src: institute.heroEmblem, alt: uk ? `Емблема ${instAcronym}` : `${instAcronym} emblem` }
   : { src: uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg', alt: uk ? 'Герб Львівської політехніки' : 'Lviv Polytechnic crest', invertOnDark: true };
 const emblemSrc = institute.emblem ?? (uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg');
-const instPrograms = PROGRAMS.filter((p) => p.instituteSlug === institute.slug);
+const instPrograms = await getCms().getPrograms(institute.slug);
 ---
 
 <BaseLayout

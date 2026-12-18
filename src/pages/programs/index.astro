@@ -2,6 +2,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import ProgramCatalog from '@/components/islands/ProgramCatalog.svelte';
+import { getCms } from '@/lib/cms/adapter';
+const cms = getCms();
+const [programs, institutes] = await Promise.all([cms.getPrograms(), cms.getInstitutes()]);
 ---
 
 <BaseLayout
@@ -23,5 +26,5 @@ import ProgramCatalog from '@/components/islands/ProgramCatalog.svelte';
       { label: 'Правила прийому (lpnu.ua)', href: 'https://lpnu.ua/pryimalna-komisiia/pravyla-pryiomu', external: true }
     ]}
   />
-  <ProgramCatalog client:load locale="uk" />
+  <ProgramCatalog client:load locale="uk" programs={programs} institutes={institutes} />
 </BaseLayout>

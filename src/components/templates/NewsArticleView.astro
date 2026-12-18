@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { NEWS_ITEMS, type FullNewsItem } from '@/data/news-full';
+import { getCms } from '@/lib/cms/adapter';
+import type { FullNewsItem } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -15,7 +16,8 @@ const title = uk ? article.titleUk : article.titleEn;
 const summary = uk ? article.summaryUk : article.summaryEn;
 const paragraphs = uk ? article.paragraphsUk : article.paragraphsEn;
 const quote = uk ? article.quoteUk : article.quoteEn;
-const related = NEWS_ITEMS.filter((n) => n.slug !== article.slug).slice(0, 3);
+const allNews = await getCms().getNews();
+const related = allNews.filter((n) => n.slug !== article.slug).slice(0, 3);
 ---
 
 <BaseLayout

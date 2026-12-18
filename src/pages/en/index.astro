@@ -4,6 +4,8 @@ import EditorialHero from '@/components/sections/EditorialHero.astro';
 import UniversityImpact from '@/components/sections/UniversityImpact.astro';
 import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
 import EditorialUpdates from '@/components/sections/EditorialUpdates.astro';
+import { getCms } from '@/lib/cms/adapter';
+const institutes = await getCms().getInstitutes();
 ---
 
 <BaseLayout
@@ -15,6 +17,6 @@ import EditorialUpdates from '@/components/sections/EditorialUpdates.astro';
 >
   <EditorialHero locale="en" />
   <UniversityImpact locale="en" />
-  <InstituteIndex client:load locale="en" />
+  <InstituteIndex client:load locale="en" institutes={institutes} />
   <EditorialUpdates locale="en" />
 </BaseLayout>

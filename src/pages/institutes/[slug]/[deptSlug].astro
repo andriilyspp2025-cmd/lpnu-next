@@ -1,13 +1,13 @@
 ---
 import DepartmentPageView from '@/components/templates/DepartmentPageView.astro';
 import NotFoundView from '@/components/templates/NotFoundView.astro';
-import { getDepartmentMeta } from '@/data/departments-meta';
-import { getInstituteDetail } from '@/data/institutes-detail';
+import { getCms } from '@/lib/cms/adapter';
 
+const cms = getCms();
 const { slug = '', deptSlug = '' } = Astro.params;
-const institute = getInstituteDetail(slug);
+const institute = await cms.getInstituteBySlug(slug);
 const department = institute?.departments.find((d) => d.slug === deptSlug);
-const meta = institute && department ? getDepartmentMeta(institute.slug, deptSlug) : undefined;
+const meta = institute && department ? await cms.getDepartmentMeta(institute.slug, deptSlug) : undefined;
 
 if (!institute || !department) {
   Astro.response.status = 404;

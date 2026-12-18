@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import NewsArchive from '@/components/islands/NewsArchive.svelte';
+import { getCms } from '@/lib/cms/adapter';
+const newsItems = await getCms().getNews();
 ---
 
 <BaseLayout
@@ -20,5 +22,5 @@ import NewsArchive from '@/components/islands/NewsArchive.svelte';
     lead="Key academic milestones, European alliances, engineering research highlights, and campus stories."
     actions={[{ label: 'Events Calendar', href: '/en/events' }]}
   />
-  <NewsArchive client:load locale="en" />
+  <NewsArchive client:load locale="en" items={newsItems} />
 </BaseLayout>

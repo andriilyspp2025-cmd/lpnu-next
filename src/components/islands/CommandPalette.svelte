@@ -1,24 +1,21 @@
 <script lang="ts">
-  import { buildSearchEntries } from '@/lib/data/institutes';
+  import type { SearchEntry } from '@/lib/cms/types';
   import type { Locale } from '@/lib/i18n/navigation';
   import { handleTabTrap } from '@/lib/ui/focus-trap';
 
   interface Props {
     locale: Locale;
+    entries: SearchEntry[];
     triggerLabel: string;
     ariaLabel: string;
     placeholder: string;
     emptyText: string;
     hintText: string;
-    groupServicesLabel: string;
-    groupInstitutesLabel: string;
-    groupProgramsLabel: string;
     closeLabel: string;
   }
 
   let {
-    locale, triggerLabel, ariaLabel, placeholder, emptyText, hintText,
-    groupServicesLabel, groupInstitutesLabel, groupProgramsLabel, closeLabel
+    entries, triggerLabel, ariaLabel, placeholder, emptyText, hintText, closeLabel
   }: Props = $props();
 
   let dialogEl: HTMLDialogElement | null = $state(null);
@@ -26,14 +23,10 @@
   let lastFocused: HTMLElement | null = null;
   let query = $state('');
 
-  let allEntries = $derived(
-    buildSearchEntries(locale, { services: groupServicesLabel, institutes: groupInstitutesLabel, programs: groupProgramsLabel })
-  );
-
   let filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return allEntries.slice(0, 12);
-    return allEntries
+    if (!q) return entries.slice(0, 12);
+    return entries
       .filter((i) => i.title.toLowerCase().includes(q) || i.badge.toLowerCase().includes(q) || i.meta.toLowerCase().includes(q))
       .slice(0, 24);
   });
