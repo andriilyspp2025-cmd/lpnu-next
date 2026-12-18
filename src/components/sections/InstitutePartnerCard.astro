@@ -1,6 +1,7 @@
 ---
 import type { InstitutePartner } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
+import { imageSources } from '@/lib/ui/media';
 
 interface Props {
   locale: Locale;
@@ -9,21 +10,27 @@ interface Props {
 
 const { locale, partner } = Astro.props;
 const uk = locale === 'uk';
+const logoSrc = partner.logo ? imageSources(partner.logo) : null;
 const title = uk ? partner.titleUk : partner.titleEn;
 const text = uk ? partner.textUk : partner.textEn;
 const linkLabel = uk ? (partner.linkLabelUk ?? 'Детальніше') : (partner.linkLabelEn ?? 'Learn more');
 ---
 
 <div class="bg-[var(--surface-canvas)] border border-[var(--border-hairline)] border-l-2 border-l-[var(--brand-brass-light)] p-6 sm:p-7 mb-10">
-  {partner.logo && (
+  {logoSrc && (
     <div class="emblem-plate px-4 py-2.5 h-14 inline-flex items-center mb-4">
-      <img
-        src={partner.logo}
-        alt={uk ? (partner.logoAltUk ?? title) : (partner.logoAltEn ?? title)}
-        width="160"
-        height="36"
-        class="max-h-9 w-auto object-contain"
-      />
+      <picture class="contents">
+        <source srcset={logoSrc.avif} type="image/avif" />
+        <source srcset={logoSrc.webp} type="image/webp" />
+        <img
+          src={logoSrc.fallback}
+          alt={uk ? (partner.logoAltUk ?? title) : (partner.logoAltEn ?? title)}
+          width="160"
+          height="36"
+          loading="lazy"
+          class="max-h-9 w-auto object-contain"
+        />
+      </picture>
     </div>
   )}
   <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-1">

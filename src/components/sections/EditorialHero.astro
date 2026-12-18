@@ -1,11 +1,13 @@
 ---
 import type { Locale } from '@/lib/i18n/navigation';
+import { imageSources } from '@/lib/ui/media';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const heroImg = imageSources('/images/lpnu-main-building.jpg');
 const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 
@@ -83,16 +85,20 @@ const copy = {
     </div>
 
     <div class="lg:col-span-7 lg:border-l border-t lg:border-t-0 border-[var(--border-hairline)] overflow-hidden bg-[var(--surface-stone)] min-h-[320px] sm:min-h-[460px] lg:min-h-[620px]">
-      <img
-        data-hero-parallax
-        src="/images/lpnu-main-building.jpg"
-        alt={copy.imgAlt}
-        width="1600"
-        height="1067"
-        loading="eager"
-        fetchpriority="high"
-        class="hero-photo-enter w-full h-full object-cover object-center will-change-transform"
-      />
+      <picture class="contents">
+        <source srcset={heroImg.avif} type="image/avif" />
+        <source srcset={heroImg.webp} type="image/webp" />
+        <img
+          data-hero-parallax
+          src={heroImg.fallback}
+          alt={copy.imgAlt}
+          width="1600"
+          height="1067"
+          loading="eager"
+          fetchpriority="high"
+          class="hero-photo-enter w-full h-full object-cover object-center will-change-transform"
+        />
+      </picture>
     </div>
   </div>
 </section>

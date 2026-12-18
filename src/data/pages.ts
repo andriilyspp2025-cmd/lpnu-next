@@ -7,7 +7,11 @@ export interface RankingEntry {
   systemUk: string;
   systemEn: string;
   year: string;
-  rank: string;
+  yearNum: number;
+  rankUk: string;
+  rankEn: string;
+  uaRankNum: number;
+  globalRankNum: number;
   scopeUk: string;
   scopeEn: string;
   noteUk: string;
@@ -16,10 +20,11 @@ export interface RankingEntry {
 }
 
 export const RANKING_ENTRIES: RankingEntry[] = [
-  { systemUk: 'THE World University Rankings', systemEn: 'THE World University Rankings', year: '2027', rank: '#3 в Україні', scopeUk: '601–800 у світі', scopeEn: '601–800 globally', noteUk: 'Серед трьох найвищих закладів вищої освіти України.', noteEn: 'Among the top three Ukrainian universities worldwide.', sourceUrl: 'https://www.timeshighereducation.com/world-university-rankings/lviv-polytechnic-national-university' },
-  { systemUk: 'QS World University Rankings', systemEn: 'QS World University Rankings', year: '2026', rank: '#2 серед технічних', scopeUk: '951–1000 у світі', scopeEn: '951–1000 globally', noteUk: 'Високі показники репутації серед роботодавців і досліджень.', noteEn: 'Strong employer reputation and research citation indicators.', sourceUrl: 'https://www.topuniversities.com/universities/lviv-polytechnic-national-university' },
-  { systemUk: 'THE Impact Rankings (SDG)', systemEn: 'THE Impact Rankings (SDG)', year: '2026', rank: 'Топ-400', scopeUk: 'Цілі сталого розвитку', scopeEn: 'UN Sustainable Development Goals', noteUk: 'Лідерство у сфері індустрії, інновацій та сталої інфраструктури.', noteEn: 'Recognized for SDG 9 industry innovation and infrastructure.', sourceUrl: 'https://www.timeshighereducation.com/impactrankings' },
-  { systemUk: 'Консолідований рейтинг ЗВО України', systemEn: 'Ukrainian Consolidated HEI Ranking', year: '2026', rank: '#3 в Україні', scopeUk: 'Усі заклади вищої освіти', scopeEn: 'National comprehensive ranking', noteUk: 'Стабільна присутність у першій трійці університетів держави.', noteEn: 'Consistent top-3 national academic position.', sourceUrl: 'https://osvita.ua/vnz/rating/' }
+  { systemUk: 'THE World University Rankings', systemEn: 'THE World University Rankings', year: '2027', yearNum: 2027, rankUk: '#3 в Україні', rankEn: '#3 in Ukraine', uaRankNum: 3, globalRankNum: 601, scopeUk: '601–800 у світі', scopeEn: '601–800 globally', noteUk: 'Серед трьох найвищих закладів вищої освіти України.', noteEn: 'Among the top three Ukrainian universities worldwide.', sourceUrl: 'https://www.timeshighereducation.com/world-university-rankings/lviv-polytechnic-national-university' },
+  { systemUk: 'QS World University Rankings', systemEn: 'QS World University Rankings', year: '2026', yearNum: 2026, rankUk: '#2 серед технічних', rankEn: '#2 Technical HEI', uaRankNum: 2, globalRankNum: 951, scopeUk: '951–1000 у світі', scopeEn: '951–1000 globally', noteUk: 'Високі показники репутації серед роботодавців і досліджень.', noteEn: 'Strong employer reputation and research citation indicators.', sourceUrl: 'https://www.topuniversities.com/universities/lviv-polytechnic-national-university' },
+  { systemUk: 'THE Impact Rankings (SDG)', systemEn: 'THE Impact Rankings (SDG)', year: '2026', yearNum: 2026, rankUk: '#1 в Україні (SDG 9)', rankEn: '#1 in Ukraine (SDG 9)', uaRankNum: 1, globalRankNum: 400, scopeUk: 'Топ-400 у світі', scopeEn: 'Top 400 globally', noteUk: 'Лідерство у сфері індустрії, інновацій та сталої інфраструктури.', noteEn: 'Recognized for SDG 9 industry innovation and infrastructure.', sourceUrl: 'https://www.timeshighereducation.com/impactrankings' },
+  { systemUk: 'Webometrics Ranking of World Universities', systemEn: 'Webometrics Ranking of World Universities', year: '2026', yearNum: 2026, rankUk: '#4 в Україні', rankEn: '#4 in Ukraine', uaRankNum: 4, globalRankNum: 1101, scopeUk: '1101 у світі', scopeEn: '#1101 globally', noteUk: 'Висока відкритість наукового архіву ENA та академічних публікацій.', noteEn: 'High open-access visibility of the ENA repository and research output.', sourceUrl: 'https://www.webometrics.info/en/europe/ukraine' },
+  { systemUk: 'Консолідований рейтинг ЗВО України', systemEn: 'Ukrainian Consolidated HEI Ranking', year: '2026', yearNum: 2026, rankUk: '#3 в Україні', rankEn: '#3 in Ukraine', uaRankNum: 3, globalRankNum: 9999, scopeUk: 'Національний рейтинг', scopeEn: 'National ranking', noteUk: 'Стабільна присутність у першій трійці університетів держави.', noteEn: 'Consistent top-3 national academic position.', sourceUrl: 'https://osvita.ua/vnz/rating/' }
 ];
 
 const CORE_HUBS: Record<string, HubPageDef> = {

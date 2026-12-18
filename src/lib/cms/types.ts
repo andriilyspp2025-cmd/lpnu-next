@@ -10,6 +10,7 @@ import type { NmtProgramRule } from '@/lib/admissions/nmt';
 import type { CampusBuilding, CampusBuildingType } from '@/data/campus';
 import type { CompliancePageDef } from '@/data/compliance';
 import type { DepartmentMeta } from '@/data/departments-meta';
+import type { ErasmusProject } from '@/data/erasmus';
 import type { AdmissionsFaqItem, FaqCategory } from '@/data/faq';
 import type {
   InstituteDepartment,
@@ -29,6 +30,7 @@ export type {
   DegreeLevel,
   DepartmentMeta,
   EducationalProgram,
+  ErasmusProject,
   FaqCategory,
   FullEventItem,
   FullNewsItem,
@@ -74,5 +76,6 @@ export interface CmsProvider {
   getCompliancePage(slug: string): Promise<CompliancePageDef | undefined>;
   getCampusBuildings(): Promise<CampusBuilding[]>;
   getAdmissionsFaq(): Promise<AdmissionsFaqItem[]>;
+  getErasmusProjects(): Promise<ErasmusProject[]>;
   getSearchEntries(locale: Locale, groups: SearchGroupLabels): Promise<SearchEntry[]>;
 }

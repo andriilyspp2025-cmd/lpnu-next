@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCms } from '@/lib/cms/adapter';
 import type { FullNewsItem } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
+import { imageSources } from '@/lib/ui/media';
 
 interface Props {
   locale: Locale;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const { locale, article } = Astro.props;
+const heroImg = imageSources(article.image);
 const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 const title = uk ? article.titleUk : article.titleEn;
@@ -49,7 +51,7 @@ const related = allNews.filter((n) => n.slug !== article.slug).slice(0, 3);
       </div>
 
       <figure class="my-10 overflow-hidden bg-[var(--surface-stone)] aspect-[16/9] max-h-[560px] w-full">
-        <img src={article.image} alt={uk ? article.altUk : article.altEn} width="1440" height="810" loading="eager" class="w-full h-full object-cover" />
+        <picture class="contents"><source srcset={heroImg.avif} type="image/avif" /><source srcset={heroImg.webp} type="image/webp" /><img src={heroImg.fallback} alt={uk ? article.altUk : article.altEn} width="1440" height="810" loading="eager" class="w-full h-full object-cover" /></picture>
       </figure>
 
       <div class="max-w-[65ch] space-y-6 text-[1.0625rem] leading-[1.7] text-[var(--ink-primary)]">

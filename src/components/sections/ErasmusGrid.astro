@@ -1,0 +1,62 @@
+---
+import type { ErasmusProject } from '@/lib/cms/types';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  projects: ErasmusProject[];
+}
+
+const { locale, projects } = Astro.props;
+const uk = locale === 'uk';
+---
+
+<section id="erasmus-projects" class="bg-[var(--surface-canvas)] py-14 sm:py-20 border-t border-[var(--border-hairline)]">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-1">
+          {uk ? 'Міжнародні консорціуми' : 'International Consortia'}
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0">
+          {uk ? 'Проєкти Erasmus+, Digital Europe та Horizon Europe' : 'Erasmus+, Digital Europe & Horizon Europe Projects'}
+        </h2>
+      </div>
+      <span class="text-[0.875rem] font-medium text-[var(--ink-muted)] tabular-nums">
+        {projects.length} {uk ? 'активних проєктів' : 'active projects'}
+      </span>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--border-hairline)] border border-[var(--border-hairline)]">
+      {projects.map((p) => (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-[var(--surface-card)] hover:bg-[var(--surface-stone)] p-6 flex flex-col justify-between gap-5 no-underline transition-colors group"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{p.program}</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
+                <path d="M5 11 11 5M6 5h5v5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] m-0 mb-2">
+              {p.acronym}
+            </h3>
+            <p class="text-[0.9375rem] font-medium leading-snug text-[var(--ink-primary)] m-0 mb-2">
+              {uk ? p.titleUk : p.titleEn}
+            </p>
+            <p class="text-[0.875rem] leading-relaxed text-[var(--ink-secondary)] m-0">
+              {uk ? p.focusUk : p.focusEn}
+            </p>
+          </div>
+          <span class="text-[0.8125rem] font-semibold text-[var(--brand-navy)] group-hover:text-[var(--brand-brass-text)]">
+            {uk ? 'Сторінка проєкту ↗' : 'Project page ↗'}
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

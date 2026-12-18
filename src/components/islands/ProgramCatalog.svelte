@@ -41,6 +41,12 @@
     return found ? (uk ? found.acronymUk : found.acronymEn) : slug;
   }
 
+  function formatTuition(prog: EducationalProgram): string {
+    const val = form === 'part-time' && prog.tuitionPartTimeUahPerYear ? prog.tuitionPartTimeUahPerYear : prog.tuitionUahPerYear;
+    const formatted = String(val).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return uk ? `${formatted} грн/рік` : `${formatted} UAH/yr`;
+  }
+
   function syncUnderline() {
     const el = tabEls[degree];
     if (!el) return;
@@ -116,6 +122,10 @@
             <div class="min-w-0">
               <h3 class="text-[1.0625rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] m-0">{uk ? prog.titleUk : prog.titleEn}</h3>
               <p class="text-[0.875rem] text-[var(--ink-secondary)] mt-1 mb-0">{uk ? prog.summaryUk : prog.summaryEn}</p>
+              <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[0.8125rem] tabular-nums text-[var(--ink-muted)]">
+                <span>{uk ? 'Контракт:' : 'Tuition:'} <strong class="font-medium text-[var(--ink-primary)]">{formatTuition(prog)}</strong></span>
+                <span>{uk ? 'Ліценз. обсяг:' : 'Quota:'} <strong class="font-medium text-[var(--ink-primary)]">{prog.licensedQuota}</strong></span>
+              </div>
             </div>
             <span class="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
               <span>{uk ? 'Детальніше' : 'Details'}</span>
@@ -124,6 +134,11 @@
           </a>
         {/each}
       </div>
+      <p class="text-[0.8125rem] text-[var(--ink-muted)] m-0">
+        {uk
+          ? 'Вартість контракту наведена орієнтовно (2025/2026) та уточнюється у наказах Приймальної комісії на vstup.lpnu.ua.'
+          : 'Contract tuition fees are indicative (2025/2026) and confirmed by official Admissions Office orders at vstup.lpnu.ua.'}
+      </p>
     {/if}
   </div>
 </section>

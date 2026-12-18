@@ -1,6 +1,7 @@
 import { CAMPUS_BUILDINGS } from '@/data/campus';
 import { resolveCompliancePage } from '@/data/compliance';
 import { getDepartmentMeta } from '@/data/departments-meta';
+import { ERASMUS_PROJECTS } from '@/data/erasmus';
 import { ADMISSIONS_FAQ } from '@/data/faq';
 import { getInstituteDetail, INSTITUTE_DETAILS } from '@/data/institutes-detail';
 import { EVENTS_LIST, getNewsArticle, NEWS_ITEMS } from '@/data/news-full';
@@ -98,6 +99,10 @@ export class LocalCmsProvider implements CmsProvider {
 
   async getAdmissionsFaq() {
     return ADMISSIONS_FAQ;
+  }
+
+  async getErasmusProjects() {
+    return ERASMUS_PROJECTS;
   }
 
   async getSearchEntries(locale: Locale, groups: SearchGroupLabels): Promise<SearchEntry[]> {

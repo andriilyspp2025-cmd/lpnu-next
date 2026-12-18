@@ -5,6 +5,7 @@ import type {
   CampusBuilding,
   CmsProvider,
   EducationalProgram,
+  ErasmusProject,
   FullEventItem,
   FullNewsItem,
   InstituteItem,
@@ -104,6 +105,12 @@ export class Drupal11CmsProvider implements CmsProvider {
     const rows = await this.fetchCollection<Record<string, unknown>>('/jsonapi/node/faq?page[limit]=50');
     if (!rows?.length) return localCms.getAdmissionsFaq();
     return localCms.getAdmissionsFaq();
+  }
+
+  async getErasmusProjects(): Promise<ErasmusProject[]> {
+    const rows = await this.fetchCollection<Record<string, unknown>>('/jsonapi/node/erasmus_project?page[limit]=50');
+    if (!rows?.length) return localCms.getErasmusProjects();
+    return localCms.getErasmusProjects();
   }
 
   getSearchEntries(locale: Locale, groups: SearchGroupLabels) {

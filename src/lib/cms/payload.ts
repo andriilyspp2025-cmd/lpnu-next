@@ -5,6 +5,7 @@ import type {
   CampusBuilding,
   CmsProvider,
   EducationalProgram,
+  ErasmusProject,
   FullEventItem,
   FullNewsItem,
   InstituteItem,
@@ -97,6 +98,12 @@ export class PayloadCmsProvider implements CmsProvider {
     const docs = await this.fetchCollection<Record<string, unknown>>('/api/admissions-faq?limit=50');
     if (!docs?.length) return localCms.getAdmissionsFaq();
     return localCms.getAdmissionsFaq();
+  }
+
+  async getErasmusProjects(): Promise<ErasmusProject[]> {
+    const docs = await this.fetchCollection<Record<string, unknown>>('/api/erasmus-projects?limit=50');
+    if (!docs?.length) return localCms.getErasmusProjects();
+    return localCms.getErasmusProjects();
   }
 
   getSearchEntries(locale: Locale, groups: SearchGroupLabels) {
