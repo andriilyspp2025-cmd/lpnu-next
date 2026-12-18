@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { osmUrl, projectCampusBuilding } from '@/lib/campus/projection';
+  import 'leaflet/dist/leaflet.css';
+  import { onDestroy } from 'svelte';
+  import { createCampusLeafletMap, osmUrl, type CampusLeafletController } from '@/lib/campus/leaflet-map';
   import type { CampusBuilding, CampusBuildingType } from '@/lib/cms/types';
   import type { Locale } from '@/lib/i18n/navigation';
 
@@ -8,6 +10,9 @@
   let onlyShelter = $state(false);
   let onlyAccessible = $state(false);
   let selectedId = $state(buildings[0]?.id ?? 'main');
+  let mapEl: HTMLDivElement | null = $state(null);
+  let controller = $state<CampusLeafletController | null>(null);
+  let prevFilterKey = '';
   let uk = $derived(locale === 'uk');
   let pre = $derived(uk ? '' : '/en');
 
@@ -29,12 +34,29 @@
 
   let selected = $derived(filtered.find((b) => b.id === selectedId) ?? filtered[0] ?? null);
 
-  function markerFill(b: CampusBuilding, active: boolean): string {
-    if (active) return '#C5A059';
-    if (b.type === 'library') return '#7EC8E3';
-    if (b.type === 'dormitory') return '#D9CBB0';
-    return '#FFFFFF';
-  }
+  function selectBuilding(b: CampusBuilding, fly = false) { selectedId = b.id; if (fly) controller?.focusBuilding(b); }
+
+  $effect(() => {
+    if (!mapEl) return;
+    let active = true;
+    let instance: CampusLeafletController | null = null;
+    createCampusLeafletMap(mapEl, (id) => { selectedId = id; }).then((ctrl) => {
+      if (!active) { ctrl.destroy(); return; }
+      instance = ctrl;
+      controller = ctrl;
+    });
+    return () => { active = false; instance?.destroy(); controller = null; };
+  });
+
+  $effect(() => {
+    if (!controller) return;
+    const key = `${filter}|${onlyShelter}|${onlyAccessible}`;
+    const fit = prevFilterKey !== '' && prevFilterKey !== key;
+    prevFilterKey = key;
+    controller.syncMarkers(filtered, selected?.id ?? null, locale, fit);
+  });
+
+  onDestroy(() => { controller?.destroy(); });
 </script>
 
 <section id="campus-map" class="bg-[var(--surface-canvas)] py-14 sm:py-20 border-t border-[var(--border-hairline)]">
@@ -69,42 +91,13 @@
 
     <div class="grid lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 space-y-4">
-        <div class="navy-atmosphere border border-white/15 p-3 sm:p-4 overflow-hidden">
-          <svg viewBox="0 0 640 420" class="w-full h-auto block" role="img" aria-label={uk ? 'Схема корпусів, бібліотек і гуртожитків Львівської політехніки' : 'Map of Lviv Polytechnic buildings, libraries, and dormitories'}>
-            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
-              <line x1="0" y1="84" x2="640" y2="84" /><line x1="0" y1="168" x2="640" y2="168" />
-              <line x1="0" y1="252" x2="640" y2="252" /><line x1="0" y1="336" x2="640" y2="336" />
-              <line x1="160" y1="0" x2="160" y2="420" /><line x1="320" y1="0" x2="320" y2="420" /><line x1="480" y1="0" x2="480" y2="420" />
-            </g>
-            <g fill="rgba(255,255,255,0.48)" font-size="11" font-family="inherit">
-              <text x="28" y="232">{uk ? 'вул. С. Бандери · Старосольських' : 'Bandery · Starosolskykh St.'}</text>
-              <text x="28" y="396">{uk ? 'Студмістечко (вул. Лукаша · Сахарова)' : 'Student Dormitories Zone'}</text>
-            </g>
-            <g fill="none" stroke="rgba(197,160,89,0.4)" stroke-dasharray="4 4">
-              <rect x="24" y="24" width="152" height="72" /><rect x="496" y="84" width="124" height="78" /><rect x="470" y="320" width="150" height="78" />
-            </g>
-            <g fill="rgba(197,160,89,0.88)" font-size="10.5" font-weight="600">
-              <text x="34" y="42">{uk ? 'Під Голоском' : 'Pid Holoskom'}</text>
-              <text x="506" y="102">{uk ? 'вул. Кн. Романа' : 'Kniazia Romana'}</text>
-              <text x="480" y="338">{uk ? 'вул. Лазаренка' : 'Lazarenka St.'}</text>
-            </g>
-            {#each filtered as b}
-              {@const pt = projectCampusBuilding(b)}
-              {@const active = selected?.id === b.id}
-              <g role="button" tabindex="0" aria-label={`${uk ? b.codeUk : b.codeEn}: ${uk ? b.nameUk : b.nameEn}`}
-                onclick={() => (selectedId = b.id)}
-                onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectedId = b.id; } }}
-                class="cursor-pointer focus:outline-none">
-                {#if active}<circle cx={pt.x} cy={pt.y} r="15" fill="rgba(197,160,89,0.28)" stroke="#C5A059" stroke-width="1.5" />{/if}
-                <circle cx={pt.x} cy={pt.y} r={active ? 8 : 6} fill={markerFill(b, active)} stroke="#0B132B" stroke-width="1.5" />
-              </g>
-            {/each}
-          </svg>
-          <div class="mt-3 pt-3 border-t border-white/15 flex flex-wrap gap-4 text-[0.8125rem] text-white/80">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white"></span>{uk ? 'Корпуси' : 'Academic'}</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7EC8E3]"></span>{uk ? 'Бібліотеки' : 'Libraries'}</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D9CBB0]"></span>{uk ? 'Гуртожитки' : 'Dormitories'}</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C5A059]"></span>{uk ? 'Обраний об’єкт' : 'Selected'}</span>
+        <div class="bg-[var(--surface-card)] border border-[var(--border-hairline)] overflow-hidden">
+          <div bind:this={mapEl} class="isolate relative z-0 w-full h-[360px] sm:h-[440px]" role="region" aria-label={uk ? 'Інтерактивна карта корпусів і гуртожитків Львова' : 'Interactive Leaflet map of Lviv Polytechnic campus'}></div>
+          <div class="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--surface-canvas)] flex flex-wrap gap-x-5 gap-y-1.5 text-[0.8125rem] text-[var(--ink-secondary)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0B132B]"></span>{uk ? 'Корпуси' : 'Academic'}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0E6BA8]"></span>{uk ? 'Бібліотеки' : 'Libraries'}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#8B6F47]"></span>{uk ? 'Гуртожитки' : 'Dormitories'}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C5A059] ring-2 ring-[#0B132B]/25"></span>{uk ? 'Обраний об’єкт' : 'Selected'}</span>
           </div>
         </div>
 
@@ -139,14 +132,18 @@
           <div class="p-8 text-center text-[0.9375rem] text-[var(--ink-secondary)]">{uk ? 'За обраними фільтрами об’єктів не знайдено.' : 'No buildings match the selected filters.'}</div>
         {:else}
           {#each filtered as b}
-            <button type="button" onclick={() => (selectedId = b.id)}
+            <button type="button" onclick={() => selectBuilding(b, true)}
               class="w-full p-4 text-left flex items-center justify-between gap-3 cursor-pointer transition-colors {selected?.id === b.id ? 'bg-[var(--surface-stone)] border-l-2 border-l-[var(--brand-brass-light)]' : 'hover:bg-[var(--surface-canvas)]'}">
               <div class="min-w-0">
                 <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{uk ? b.codeUk : b.codeEn}</div>
                 <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] truncate">{uk ? b.nameUk : b.nameEn}</div>
                 <div class="text-[0.8125rem] text-[var(--ink-secondary)] truncate">{uk ? b.addressUk : b.addressEn}</div>
               </div>
-              <span class="text-[0.8125rem] text-[var(--ink-muted)] shrink-0 tabular-nums">{b.accessibleEntrance ? '♿' : ''}</span>
+              {#if b.accessibleEntrance}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={uk ? 'Безбар’єрний вхід' : 'Step-free entrance'} class="text-[var(--ink-secondary)] shrink-0">
+                  <circle cx="12" cy="4.5" r="2" /><path d="M12 8.5v5l3.5 2.5 1.5 3.5M12 13.5l-3 1-1.5 4M7 9.5h10" />
+                </svg>
+              {/if}
             </button>
           {/each}
         {/if}

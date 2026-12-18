@@ -295,3 +295,88 @@ html[data-palette='darkhc'] .emblem-plate img {
   filter: brightness(0) invert(1);
   opacity: 0.92;
 }
+
+/* Leaflet interactive campus map styling */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--surface-stone);
+}
+
+.leaflet-container img {
+  max-width: none !important;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.32) contrast(0.95) brightness(1.03);
+}
+
+.lpnu-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.lpnu-pin {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(11, 19, 43, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.lpnu-pin--academic { background: #0B132B; }
+.lpnu-pin--library { background: #0E6BA8; }
+.lpnu-pin--dormitory { background: #8B6F47; }
+
+.lpnu-pin--active {
+  width: 18px;
+  height: 18px;
+  background: #C5A059;
+  border-color: #0B132B;
+  box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.34), 0 3px 10px rgba(11, 19, 43, 0.45);
+}
+
+.leaflet-control-zoom a {
+  background: var(--surface-card) !important;
+  color: var(--ink-primary) !important;
+  border-color: var(--border-hairline) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--surface-canvas) !important;
+  color: var(--brand-navy) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(246, 244, 239, 0.88) !important;
+  color: #334155 !important;
+  font-size: 11px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #0B132B !important;
+}
+
+html[data-contrast='high'] .leaflet-tile-pane,
+html[data-palette='darkhc'] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) contrast(1.25) brightness(0.92);
+}
+
+html[data-contrast='high'] .lpnu-pin--active,
+html[data-palette='darkhc'] .lpnu-pin--active {
+  background: #FFE600 !important;
+  border-color: #000000 !important;
+  box-shadow: 0 0 0 5px rgba(255, 230, 0, 0.45) !important;
+}
+
+html[data-contrast='high'] .leaflet-control-attribution,
+html[data-palette='darkhc'] .leaflet-control-attribution {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-contrast='high'] .leaflet-control-attribution a,
+html[data-palette='darkhc'] .leaflet-control-attribution a {
+  color: #FFE600 !important;
+}
