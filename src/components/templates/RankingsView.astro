@@ -44,6 +44,7 @@ const pre = uk ? '' : '/en';
               <th class="p-4">{uk ? 'Позиція' : 'Rank'}</th>
               <th class="p-4">{uk ? 'Діапазон / Охоплення' : 'Global Band'}</th>
               <th class="p-4">{uk ? 'Коментар' : 'Summary'}</th>
+              <th class="p-4">{uk ? 'Джерело' : 'Source'}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border-hairline)] text-[0.9375rem]">
@@ -54,6 +55,11 @@ const pre = uk ? '' : '/en';
                 <td class="p-4 font-semibold text-[var(--brand-brass-text)]">{r.rank}</td>
                 <td class="p-4 tabular-nums text-[var(--ink-primary)]">{uk ? r.scopeUk : r.scopeEn}</td>
                 <td class="p-4 text-[var(--ink-secondary)]">{uk ? r.noteUk : r.noteEn}</td>
+                <td class="p-4 whitespace-nowrap">
+                  <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)]">
+                    {uk ? 'Перевірити ↗' : 'Verify ↗'}
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>

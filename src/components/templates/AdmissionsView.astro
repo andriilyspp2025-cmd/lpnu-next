@@ -13,9 +13,15 @@ const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 
 const steps = [
-  { num: '01', title: uk ? 'Вибір програми та розрахунок НМТ' : 'Choose a track & estimate NMT', desc: uk ? 'Перегляньте каталог спеціальностей і розрахуйте конкурсний бал нижче.' : 'Compare degree programs and estimate your competitive score below.' },
-  { num: '02', title: uk ? 'Подання електронної заяви (ЄДЕБО)' : 'Submit online application (EDBO)', desc: uk ? 'Реєстрація електронного кабінету на vstup.edbo.gov.ua у встановлені строки.' : 'Register your applicant cabinet at vstup.edbo.gov.ua during admissions windows.' },
-  { num: '03', title: uk ? 'Підтвердження вибору та зарахування' : 'Confirm offer & enroll', desc: uk ? 'Виконання вимог до зарахування через електронний кабінет або приймальну комісію.' : 'Complete enrollment confirmation online or with the Admissions Office.' }
+  { num: '01', href: `${pre}/programs`, ext: false, title: uk ? 'Вибір програми та розрахунок НМТ' : 'Choose a track & estimate NMT', desc: uk ? 'Перегляньте каталог спеціальностей і розрахуйте конкурсний бал нижче.' : 'Compare degree programs and estimate your competitive score below.' },
+  { num: '02', href: 'https://vstup.edbo.gov.ua', ext: true, title: uk ? 'Подання електронної заяви (ЄДЕБО)' : 'Submit online application (EDBO)', desc: uk ? 'Реєстрація електронного кабінету на vstup.edbo.gov.ua у встановлені строки.' : 'Register your applicant cabinet at vstup.edbo.gov.ua during admissions windows.' },
+  { num: '03', href: 'https://lpnu.ua/pryimalna-komisiia/pravyla-pryiomu', ext: true, title: uk ? 'Правила прийому та зарахування' : 'Admissions rules & enrollment', desc: uk ? 'Офіційні Правила прийому НУ «ЛП» та виконання вимог до зарахування.' : 'Official LPNU admissions rules and enrollment confirmation.' }
+];
+
+const docs2026 = [
+  { title: uk ? 'Правила прийому 2026 (PDF)' : 'Admissions Rules 2026 (PDF)', href: 'https://lpnu.ua/sites/default/files/2021/12/31/paragraphs/37607/pravila-priyomu-2026-20-08-2026.pdf' },
+  { title: uk ? 'Вагові коефіцієнти НМТ — Додаток 5 (PDF)' : 'NMT Coefficients — Dodatok 5 (PDF)', href: 'https://lpnu.ua/sites/default/files/2021/12/31/paragraphs/37607/dodatok-5-22-06-2026_0.pdf' },
+  { title: uk ? 'Спеціальності особливої підтримки — Додаток 7 (PDF)' : 'Special Support Tracks — Dodatok 7 (PDF)', href: 'https://lpnu.ua/sites/default/files/2021/12/31/paragraphs/37607/dodatok-7-26.pdf' }
 ];
 ---
 
@@ -48,15 +54,32 @@ const steps = [
     <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-12">
       <div class="grid md:grid-cols-3 gap-px bg-[var(--border-hairline)] border border-[var(--border-hairline)]">
         {steps.map((s) => (
-          <div class="bg-[var(--surface-card)] p-6 sm:p-8">
-            <div class="font-display text-sm font-semibold text-[var(--brand-brass-text)] tabular-nums mb-3">{s.num}</div>
-            <h2 class="font-display text-lg font-medium text-[var(--ink-primary)] m-0 mb-2">{s.title}</h2>
+          <a
+            href={s.href}
+            target={s.ext ? '_blank' : undefined}
+            rel={s.ext ? 'noopener noreferrer' : undefined}
+            class="bg-[var(--surface-card)] hover:bg-[var(--surface-stone)] p-6 sm:p-8 block no-underline transition-colors group"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-sm font-semibold text-[var(--brand-brass-text)] tabular-nums">{s.num}</span>
+              <span class="text-[0.875rem] text-[var(--ink-muted)] group-hover:text-[var(--brand-navy)]">{s.ext ? '↗' : '→'}</span>
+            </div>
+            <h2 class="font-display text-lg font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] m-0 mb-2">{s.title}</h2>
             <p class="text-[0.9375rem] text-[var(--ink-secondary)] m-0 leading-relaxed">{s.desc}</p>
-          </div>
+          </a>
         ))}
       </div>
 
       <NmtCalculator client:load locale={locale} />
+
+      <div class="grid md:grid-cols-3 gap-4">
+        {docs2026.map((d) => (
+          <a href={d.href} target="_blank" rel="noopener noreferrer" class="bg-[var(--surface-card)] border border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] p-5 flex items-center justify-between gap-3 no-underline transition-colors group">
+            <span class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">{d.title}</span>
+            <span class="text-[var(--brand-brass-text)] shrink-0">↗</span>
+          </a>
+        ))}
+      </div>
 
       <div id="winter" class="navy-atmosphere text-white p-8 sm:p-10 grid lg:grid-cols-12 gap-6 items-center">
         <div class="relative z-10 lg:col-span-8">

@@ -42,6 +42,22 @@ export const PROGRAMS: EducationalProgram[] = [
     nmtWeights: [0.3, 0.5, 0.2, 0.3]
   },
   {
+    id: 'ist-bsc', code: 'F6 / 126', titleUk: 'Інформаційні системи і технології', titleEn: 'Information Systems and Technologies',
+    instituteSlug: '/ikni', degree: 'bachelor', forms: ['full-time', 'part-time'],
+    durationUk: '3 роки 10 міс.', durationEn: '3 yrs 10 mos',
+    summaryUk: 'Розподілені інформаційні системи, інтерактивні платформи та корпоративні мережі.',
+    summaryEn: 'Distributed information systems, interactive platforms, and enterprise networks.',
+    nmtWeights: [0.3, 0.5, 0.2, 0.3]
+  },
+  {
+    id: 'ce-bsc', code: 'F7 / 123', titleUk: 'Комп’ютерна інженерія', titleEn: 'Computer Engineering',
+    instituteSlug: '/ikta', degree: 'bachelor', forms: ['full-time', 'part-time'],
+    durationUk: '3 роки 10 міс.', durationEn: '3 yrs 10 mos',
+    summaryUk: 'Архітектура обчислювальних систем, мікроконтролери, мережеве та ПЛІС-проєктування.',
+    summaryEn: 'Computer architecture, microcontrollers, networking, and FPGA systems.',
+    nmtWeights: [0.3, 0.5, 0.2, 0.3]
+  },
+  {
     id: 'cyber-bsc', code: 'F5 / 125', titleUk: 'Кібербезпека та захист інформації', titleEn: 'Cybersecurity and Information Protection',
     instituteSlug: '/ikta', degree: 'bachelor', forms: ['full-time', 'part-time'],
     durationUk: '3 роки 10 міс.', durationEn: '3 yrs 10 mos',

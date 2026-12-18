@@ -12,6 +12,8 @@ export interface InstituteSocial {
 
 export interface InstituteDepartment {
   code: string;
+  slug?: string;
+  officialUrl: string;
   nameUk: string;
   nameEn: string;
 }

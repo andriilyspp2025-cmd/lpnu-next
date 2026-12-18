@@ -12,13 +12,14 @@ export interface RankingEntry {
   scopeEn: string;
   noteUk: string;
   noteEn: string;
+  sourceUrl: string;
 }
 
 export const RANKING_ENTRIES: RankingEntry[] = [
-  { systemUk: 'THE World University Rankings', systemEn: 'THE World University Rankings', year: '2027', rank: '#3 в Україні', scopeUk: '601–800 у світі', scopeEn: '601–800 globally', noteUk: 'Серед трьох найвищих закладів вищої освіти України.', noteEn: 'Among the top three Ukrainian universities worldwide.' },
-  { systemUk: 'QS World University Rankings', systemEn: 'QS World University Rankings', year: '2026', rank: '#2 серед технічних', scopeUk: '951–1000 у світі', scopeEn: '951–1000 globally', noteUk: 'Високі показники репутації серед роботодавців і досліджень.', noteEn: 'Strong employer reputation and research citation indicators.' },
-  { systemUk: 'THE Impact Rankings (SDG)', systemEn: 'THE Impact Rankings (SDG)', year: '2026', rank: 'Топ-400', scopeUk: 'Цілі сталого розвитку', scopeEn: 'UN Sustainable Development Goals', noteUk: 'Лідерство у сфері індустрії, інновацій та сталої інфраструктури.', noteEn: 'Recognized for SDG 9 industry innovation and infrastructure.' },
-  { systemUk: 'Консолідований рейтинг ЗВО України', systemEn: 'Ukrainian Consolidated HEI Ranking', year: '2026', rank: '#3 в Україні', scopeUk: 'Усі заклади вищої освіти', scopeEn: 'National comprehensive ranking', noteUk: 'Стабільна присутність у першій трійці університетів держави.', noteEn: 'Consistent top-3 national academic position.' }
+  { systemUk: 'THE World University Rankings', systemEn: 'THE World University Rankings', year: '2027', rank: '#3 в Україні', scopeUk: '601–800 у світі', scopeEn: '601–800 globally', noteUk: 'Серед трьох найвищих закладів вищої освіти України.', noteEn: 'Among the top three Ukrainian universities worldwide.', sourceUrl: 'https://www.timeshighereducation.com/world-university-rankings/lviv-polytechnic-national-university' },
+  { systemUk: 'QS World University Rankings', systemEn: 'QS World University Rankings', year: '2026', rank: '#2 серед технічних', scopeUk: '951–1000 у світі', scopeEn: '951–1000 globally', noteUk: 'Високі показники репутації серед роботодавців і досліджень.', noteEn: 'Strong employer reputation and research citation indicators.', sourceUrl: 'https://www.topuniversities.com/universities/lviv-polytechnic-national-university' },
+  { systemUk: 'THE Impact Rankings (SDG)', systemEn: 'THE Impact Rankings (SDG)', year: '2026', rank: 'Топ-400', scopeUk: 'Цілі сталого розвитку', scopeEn: 'UN Sustainable Development Goals', noteUk: 'Лідерство у сфері індустрії, інновацій та сталої інфраструктури.', noteEn: 'Recognized for SDG 9 industry innovation and infrastructure.', sourceUrl: 'https://www.timeshighereducation.com/impactrankings' },
+  { systemUk: 'Консолідований рейтинг ЗВО України', systemEn: 'Ukrainian Consolidated HEI Ranking', year: '2026', rank: '#3 в Україні', scopeUk: 'Усі заклади вищої освіти', scopeEn: 'National comprehensive ranking', noteUk: 'Стабільна присутність у першій трійці університетів держави.', noteEn: 'Consistent top-3 national academic position.', sourceUrl: 'https://osvita.ua/vnz/rating/' }
 ];
 
 const CORE_HUBS: Record<string, HubPageDef> = {

@@ -2,7 +2,7 @@ import type { InstituteRecord } from './institute-types';
 
 export const RECORDS_A: Record<string, InstituteRecord> = {
   '/ikni': {
-    emblem: '/images/institutes/ikni.jpg',
+    emblem: '/images/institutes/ikni.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., професор', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Матвійків Олег Михайлович', directorNameEn: 'Oleh Matviikiv',
@@ -31,15 +31,15 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
       linkLabelUk: 'Програми IT Expert', linkLabelEn: 'IT Expert Programs'
     },
     departments: [
-      { code: 'АСУ', nameUk: 'Кафедра автоматизованих систем управління', nameEn: 'Department of Automated Control Systems' },
-      { code: 'ІСМ', nameUk: 'Кафедра інформаційних систем та мереж', nameEn: 'Department of Information Systems and Networks' },
-      { code: 'ІТВС', nameUk: 'Кафедра інформаційних технологій видавничої справи', nameEn: 'Department of Publishing Information Technologies' },
-      { code: 'ННВЦ', nameUk: 'Навчально-науково-виробничий центр «Інформаційні технології та системи»', nameEn: 'Training & Research Center "Information Technologies and Systems"' },
-      { code: 'ПЗ', nameUk: 'Кафедра програмного забезпечення', nameEn: 'Department of Software Engineering' },
-      { code: 'ПЛ', nameUk: 'Кафедра прикладної лінгвістики', nameEn: 'Department of Applied Linguistics' },
-      { code: 'САП', nameUk: 'Кафедра систем автоматизованого проектування', nameEn: 'Department of Computer-Aided Design' },
-      { code: 'СВР', nameUk: 'Кафедра систем віртуальної реальності', nameEn: 'Department of Virtual Reality Systems' },
-      { code: 'СШІ', nameUk: 'Кафедра систем штучного інтелекту', nameEn: 'Department of Artificial Intelligence Systems' }
+      { code: 'АСУ', slug: 'asu', officialUrl: 'https://lpnu.ua/asu', nameUk: 'Кафедра автоматизованих систем управління', nameEn: 'Department of Automated Control Systems' },
+      { code: 'ІСМ', slug: 'ism', officialUrl: 'https://lpnu.ua/ism', nameUk: 'Кафедра інформаційних систем та мереж', nameEn: 'Department of Information Systems and Networks' },
+      { code: 'ІТВС', slug: 'itvs', officialUrl: 'https://lpnu.ua/itvs', nameUk: 'Кафедра інформаційних технологій видавничої справи', nameEn: 'Department of Publishing Information Technologies' },
+      { code: 'ННВЦ', slug: 'nnvts', officialUrl: 'https://lpnu.ua/nnvts', nameUk: 'Навчально-науково-виробничий центр «Інформаційні технології та системи»', nameEn: 'Training & Research Center "Information Technologies and Systems"' },
+      { code: 'ПЗ', slug: 'pz', officialUrl: 'https://lpnu.ua/pz', nameUk: 'Кафедра програмного забезпечення', nameEn: 'Department of Software Engineering' },
+      { code: 'ПЛ', slug: 'prl', officialUrl: 'https://lpnu.ua/prl', nameUk: 'Кафедра прикладної лінгвістики', nameEn: 'Department of Applied Linguistics' },
+      { code: 'САП', slug: 'sap', officialUrl: 'https://lpnu.ua/sap', nameUk: 'Кафедра систем автоматизованого проектування', nameEn: 'Department of Computer-Aided Design' },
+      { code: 'СВР', slug: 'svr', officialUrl: 'https://lpnu.ua/svr', nameUk: 'Кафедра систем віртуальної реальності', nameEn: 'Department of Virtual Reality Systems' },
+      { code: 'СШІ', slug: 'sshi', officialUrl: 'https://lpnu.ua/sshi', nameUk: 'Кафедра систем штучного інтелекту', nameEn: 'Department of Artificial Intelligence Systems' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІКНІ (2026)', titleEn: 'ICSIT Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Загальна презентація інституту та кафедр', metaEn: 'PDF · Institute & departments guide', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ikni.pdf', downloadable: true },
@@ -50,7 +50,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/ikta': {
-    emblem: '/images/institutes/ikta.jpg',
+    emblem: '/images/institutes/ikta.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'к.т.н., доц.', directorTitleEn: 'Ph.D., Assoc. Prof.',
     directorNameUk: 'Костів Юрій Михайлович', directorNameEn: 'Yurii Kostiv',
@@ -66,13 +66,13 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Провідний центр із кібербезпеки, комп’ютерної інженерії, інтелектуальної мехатроніки, робототехніки та інформаційно-вимірювальних технологій.',
     overviewEn: 'Leading hub for cybersecurity, computer hardware engineering, intelligent mechatronics, robotics, and precision metrology.',
     departments: [
-      { code: 'БІТ', nameUk: 'Кафедра безпеки інформаційних технологій', nameEn: 'Department of Information Technology Security' },
-      { code: 'ЕОМ', nameUk: 'Кафедра електронних обчислювальних машин', nameEn: 'Department of Computer Engineering' },
-      { code: 'ЗІ', nameUk: 'Кафедра захисту інформації', nameEn: 'Department of Information Protection' },
-      { code: 'ІВТ', nameUk: 'Кафедра інформаційно-вимірювальних технологій', nameEn: 'Department of Information-Measuring Technologies' },
-      { code: 'ІМР', nameUk: 'Кафедра інтелектуальної мехатроніки і роботики', nameEn: 'Department of Intelligent Mechatronics and Robotics' },
-      { code: 'КСА', nameUk: 'Кафедра комп’ютеризованих систем автоматики', nameEn: 'Department of Computerized Automation Systems' },
-      { code: 'СКС', nameUk: 'Кафедра спеціалізованих комп’ютерних систем', nameEn: 'Department of Specialized Computer Systems' }
+      { code: 'БІТ', slug: 'bit', officialUrl: 'https://lpnu.ua/bit', nameUk: 'Кафедра безпеки інформаційних технологій', nameEn: 'Department of Information Technology Security' },
+      { code: 'ЕОМ', slug: 'eom', officialUrl: 'https://lpnu.ua/eom', nameUk: 'Кафедра електронних обчислювальних машин', nameEn: 'Department of Computer Engineering' },
+      { code: 'ЗІ', slug: 'zi', officialUrl: 'https://lpnu.ua/zi', nameUk: 'Кафедра захисту інформації', nameEn: 'Department of Information Protection' },
+      { code: 'ІВТ', slug: 'ivt', officialUrl: 'https://lpnu.ua/ivt', nameUk: 'Кафедра інформаційно-вимірювальних технологій', nameEn: 'Department of Information-Measuring Technologies' },
+      { code: 'ІМР', slug: 'imr', officialUrl: 'https://lpnu.ua/imr', nameUk: 'Кафедра інтелектуальної мехатроніки і роботики', nameEn: 'Department of Intelligent Mechatronics and Robotics' },
+      { code: 'КСА', slug: 'ksa', officialUrl: 'https://lpnu.ua/ksa', nameUk: 'Кафедра комп’ютеризованих систем автоматики', nameEn: 'Department of Computerized Automation Systems' },
+      { code: 'СКС', slug: 'sks', officialUrl: 'https://lpnu.ua/sks', nameUk: 'Кафедра спеціалізованих комп’ютерних систем', nameEn: 'Department of Specialized Computer Systems' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІКТА (2026)', titleEn: 'ICTA Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційний буклет інституту', metaEn: 'PDF · Official institute guide', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ikta.pdf', downloadable: true },
@@ -82,7 +82,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/ikte': {
-    emblem: '/images/institutes/ikte.png',
+    emblem: '/images/institutes/ikte.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., доцент', directorTitleEn: 'Dr.Sc., Assoc. Prof.',
     directorNameUk: 'Озірковський Леонід Деонісійович', directorNameEn: 'Leonid Ozirkovskyi',
@@ -100,12 +100,12 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Інститут телекомунікацій нового покоління, програмно-апаратних інфокомунікаційних систем, напівпровідникової електроніки та радіоелектронних технологій.',
     overviewEn: 'Institute focused on next-generation telecoms, hardware-software infocommunications, semiconductor electronics, and RF engineering.',
     departments: [
-      { code: 'ЕЗІКТ', nameUk: 'Кафедра електронних засобів інформаційно-комп’ютерних технологій', nameEn: 'Department of Electronic Means of IT & Computer Systems' },
-      { code: 'ЕЛІ', nameUk: 'Кафедра електронної інженерії', nameEn: 'Department of Electronic Engineering' },
-      { code: 'ІКТ', nameUk: 'Кафедра інформаційно-комунікаційних технологій', nameEn: 'Department of Information and Communication Technologies' },
-      { code: 'НПЕ', nameUk: 'Кафедра напівпровідникової електроніки', nameEn: 'Department of Semiconductor Electronics' },
-      { code: 'ПАСІ', nameUk: 'Кафедра програмно-апаратних систем інфокомунікацій', nameEn: 'Department of Hardware-Software Infocommunication Systems' },
-      { code: 'РЕТС', nameUk: 'Кафедра радіоелектронних технологій інформаційних систем', nameEn: 'Department of Radio Electronic Technologies' }
+      { code: 'ЕЗІКТ', slug: 'ezikt', officialUrl: 'https://lpnu.ua/ezikt', nameUk: 'Кафедра електронних засобів інформаційно-комп’ютерних технологій', nameEn: 'Department of Electronic Means of IT & Computer Systems' },
+      { code: 'ЕЛІ', slug: 'eli', officialUrl: 'https://lpnu.ua/eli', nameUk: 'Кафедра електронної інженерії', nameEn: 'Department of Electronic Engineering' },
+      { code: 'ІКТ', slug: 'ikt', officialUrl: 'https://lpnu.ua/ikt', nameUk: 'Кафедра інформаційно-комунікаційних технологій', nameEn: 'Department of Information and Communication Technologies' },
+      { code: 'НПЕ', slug: 'npe', officialUrl: 'https://lpnu.ua/npe', nameUk: 'Кафедра напівпровідникової електроніки', nameEn: 'Department of Semiconductor Electronics' },
+      { code: 'ПАСІ', slug: 'pasi', officialUrl: 'https://lpnu.ua/pasi', nameUk: 'Кафедра програмно-апаратних систем інфокомунікацій', nameEn: 'Department of Hardware-Software Infocommunication Systems' },
+      { code: 'РЕТС', slug: 'rets', officialUrl: 'https://lpnu.ua/rets', nameUk: 'Кафедра радіоелектронних технологій інформаційних систем', nameEn: 'Department of Radio Electronic Technologies' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІКТЕ (2026)', titleEn: 'ICTE Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна презентація інституту', metaEn: 'PDF · Institute guide', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ikte.pdf', downloadable: true },
@@ -115,7 +115,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/imfn': {
-    emblem: '/images/institutes/imfn.jpg',
+    emblem: '/images/institutes/imfn.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., проф.', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Пукач Петро Ярославович', directorNameEn: 'Petro Pukach',
@@ -132,12 +132,12 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Фундаментальна математична і фізична база університету: прикладна математика, чисельне моделювання, наноматеріали та міжнародна інформація.',
     overviewEn: 'LPNU cornerstone for applied mathematics, computational modeling, nanomaterials physics, and international information.',
     departments: [
-      { code: 'ВМ', nameUk: 'Кафедра вищої математики', nameEn: 'Department of Higher Mathematics' },
-      { code: 'КЗФ', nameUk: 'Кафедра загальної фізики', nameEn: 'Department of General Physics' },
-      { code: 'МІ', nameUk: 'Кафедра міжнародної інформації', nameEn: 'Department of International Information' },
-      { code: 'ОМП', nameUk: 'Кафедра обчислювальної математики та програмування', nameEn: 'Department of Computational Mathematics and Programming' },
-      { code: 'ПМ', nameUk: 'Кафедра прикладної математики', nameEn: 'Department of Applied Mathematics' },
-      { code: 'ПФН', nameUk: 'Кафедра прикладної фізики і наноматеріалознавства', nameEn: 'Department of Applied Physics and Nanomaterials Science' }
+      { code: 'ВМ', slug: 'vm', officialUrl: 'https://lpnu.ua/vm', nameUk: 'Кафедра вищої математики', nameEn: 'Department of Higher Mathematics' },
+      { code: 'КЗФ', slug: 'kzf', officialUrl: 'https://lpnu.ua/kzf', nameUk: 'Кафедра загальної фізики', nameEn: 'Department of General Physics' },
+      { code: 'МІ', slug: 'mi', officialUrl: 'https://lpnu.ua/mi', nameUk: 'Кафедра міжнародної інформації', nameEn: 'Department of International Information' },
+      { code: 'ОМП', slug: 'omp', officialUrl: 'https://lpnu.ua/omp', nameUk: 'Кафедра обчислювальної математики та програмування', nameEn: 'Department of Computational Mathematics and Programming' },
+      { code: 'ПМ', slug: 'pm', officialUrl: 'https://lpnu.ua/pm', nameUk: 'Кафедра прикладної математики', nameEn: 'Department of Applied Mathematics' },
+      { code: 'ПФН', slug: 'pfn', officialUrl: 'https://lpnu.ua/pfn', nameUk: 'Кафедра прикладної фізики і наноматеріалознавства', nameEn: 'Department of Applied Physics and Nanomaterials Science' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІМФН (2026)', titleEn: 'IAMFS Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна презентація інституту', metaEn: 'PDF · Official booklet', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/imfn.pdf', downloadable: true },
@@ -147,7 +147,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/iard': {
-    emblem: '/images/institutes/iard.jpg',
+    emblem: '/images/institutes/iard.svg',
     directorRoleUk: 'В.о. директорки інституту', directorRoleEn: 'Acting Director',
     directorTitleUk: 'д.арх.', directorTitleEn: 'Dr.Arch.',
     directorNameUk: 'Ідак Юлія Володимирівна', directorNameEn: 'Yuliia Idak',
@@ -162,13 +162,13 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Одна з найстаріших архітектурних шкіл Європи: містобудування, реставрація історичної спадщини, візуальний дизайн і дизайн архітектурного середовища.',
     overviewEn: 'Historic European school of architecture, urban planning, heritage conservation, visual design, and environmental design.',
     departments: [
-      { code: 'АП', nameUk: 'Кафедра архітектурного проектування', nameEn: 'Department of Architectural Design' },
-      { code: 'АПІ', nameUk: 'Кафедра архітектурного проектування та інженерії', nameEn: 'Department of Architectural Design and Engineering' },
-      { code: 'АТР', nameUk: 'Кафедра архітектури та реставрації', nameEn: 'Department of Architecture and Restoration' },
-      { code: 'ВДМ', nameUk: 'Кафедра візуального дизайну і мистецтва', nameEn: 'Department of Visual Design and Art' },
-      { code: 'ДАС', nameUk: 'Кафедра дизайну архітектурного середовища', nameEn: 'Department of Architectural Environment Design' },
-      { code: 'ДОА', nameUk: 'Кафедра дизайну та основ архітектури', nameEn: 'Department of Design and Architectural Fundamentals' },
-      { code: 'МБ', nameUk: 'Кафедра містобудування', nameEn: 'Department of Urban Planning' }
+      { code: 'АП', slug: 'ap', officialUrl: 'https://lpnu.ua/ap', nameUk: 'Кафедра архітектурного проектування', nameEn: 'Department of Architectural Design' },
+      { code: 'АПІ', slug: 'api', officialUrl: 'https://lpnu.ua/api', nameUk: 'Кафедра архітектурного проектування та інженерії', nameEn: 'Department of Architectural Design and Engineering' },
+      { code: 'АТР', slug: 'atr', officialUrl: 'https://lpnu.ua/atr', nameUk: 'Кафедра архітектури та реставрації', nameEn: 'Department of Architecture and Restoration' },
+      { code: 'ВДМ', slug: 'vdm', officialUrl: 'https://lpnu.ua/vdm', nameUk: 'Кафедра візуального дизайну і мистецтва', nameEn: 'Department of Visual Design and Art' },
+      { code: 'ДАС', slug: 'das', officialUrl: 'https://lpnu.ua/das', nameUk: 'Кафедра дизайну архітектурного середовища', nameEn: 'Department of Architectural Environment Design' },
+      { code: 'ДОА', slug: 'doa', officialUrl: 'https://lpnu.ua/doa', nameUk: 'Кафедра дизайну та основ архітектури', nameEn: 'Department of Design and Architectural Fundamentals' },
+      { code: 'МБ', slug: 'mb', officialUrl: 'https://lpnu.ua/mb', nameUk: 'Кафедра містобудування', nameEn: 'Department of Urban Planning' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІАРД (2026)', titleEn: 'IARD Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Кафедри та творчі напрями', metaEn: 'PDF · Studios & curricula', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/iard.pdf', downloadable: true },
@@ -178,7 +178,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/ibib': {
-    emblem: '/images/institutes/ibib.jpg',
+    emblem: '/images/institutes/ibib.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., проф.', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Бліхарський Зіновій Ярославович', directorNameEn: 'Zinovii Blikharskyi',
@@ -199,13 +199,13 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Інженерія мостів і автомобільних доріг, будівельні конструкції, теплогазопостачання, гідротехніка та безпека інфраструктурних об’єктів.',
     overviewEn: 'Bridge & highway engineering, building structures, water engineering, HVAC systems, and infrastructure life safety.',
     departments: [
-      { code: 'АДМ', nameUk: 'Кафедра автомобільних доріг та мостів', nameEn: 'Department of Highways and Bridges' },
-      { code: 'БВ', nameUk: 'Кафедра будівельного виробництва', nameEn: 'Department of Construction Production' },
-      { code: 'БКМ', nameUk: 'Кафедра будівельних конструкцій та мостів', nameEn: 'Department of Building Structures and Bridges' },
-      { code: 'ГВІ', nameUk: 'Кафедра гідротехніки та водної інженерії', nameEn: 'Department of Hydraulics and Water Engineering' },
-      { code: 'ЗВП', nameUk: 'Кафедра загальновійськової підготовки', nameEn: 'Department of General Military Training' },
-      { code: 'ОМБМ', nameUk: 'Кафедра опору матеріалів та будівельної механіки', nameEn: 'Department of Strength of Materials and Structural Mechanics' },
-      { code: 'ТГВ', nameUk: 'Кафедра теплогазопостачання і вентиляції', nameEn: 'Department of Heat and Gas Supply and Ventilation' }
+      { code: 'АДМ', slug: 'adm', officialUrl: 'https://lpnu.ua/adm', nameUk: 'Кафедра автомобільних доріг та мостів', nameEn: 'Department of Highways and Bridges' },
+      { code: 'БВ', slug: 'bv', officialUrl: 'https://lpnu.ua/bv', nameUk: 'Кафедра будівельного виробництва', nameEn: 'Department of Construction Production' },
+      { code: 'БКМ', slug: 'bkm', officialUrl: 'https://lpnu.ua/bkm', nameUk: 'Кафедра будівельних конструкцій та мостів', nameEn: 'Department of Building Structures and Bridges' },
+      { code: 'ГВІ', slug: 'hvi', officialUrl: 'https://lpnu.ua/hvi', nameUk: 'Кафедра гідротехніки та водної інженерії', nameEn: 'Department of Hydraulics and Water Engineering' },
+      { code: 'ЗВП', slug: 'zvp', officialUrl: 'https://lpnu.ua/zvp', nameUk: 'Кафедра загальновійськової підготовки', nameEn: 'Department of General Military Training' },
+      { code: 'ОМБМ', slug: 'ombm', officialUrl: 'https://lpnu.ua/ombm', nameUk: 'Кафедра опору матеріалів та будівельної механіки', nameEn: 'Department of Strength of Materials and Structural Mechanics' },
+      { code: 'ТГВ', slug: 'thv', officialUrl: 'https://lpnu.ua/thv', nameUk: 'Кафедра теплогазопостачання і вентиляції', nameEn: 'Department of Heat and Gas Supply and Ventilation' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІБІБ (2026)', titleEn: 'ICEE Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна брошура інституту', metaEn: 'PDF · Official brochure', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ibib.pdf', downloadable: true },
@@ -215,7 +215,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/igdg': {
-    emblem: '/images/institutes/igdg.jpg',
+    emblem: '/images/institutes/igdg.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., професор', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Савчин Ігор Романович', directorNameEn: 'Ihor Savchyn',
@@ -235,12 +235,12 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Єдиний спеціалізований інститут геодезії в Україні: супутникова та вища геодезія, ГІС, фотограмметрія, геопросторове моделювання та кадастр територій.',
     overviewEn: 'Ukraine’s dedicated Geodesy institute specializing in satellite geodesy, GIS, photogrammetry, geospatial modeling, and land cadastre.',
     departments: [
-      { code: 'ВГА', nameUk: 'Кафедра вищої геодезії та астрономії', nameEn: 'Department of Higher Geodesy and Astronomy' },
-      { code: 'ГТП', nameUk: 'Кафедра геопросторових технологій в природокористуванні', nameEn: 'Department of Geospatial Technologies in Nature Management' },
-      { code: 'ІГД', nameUk: 'Кафедра інженерної геодезії', nameEn: 'Department of Engineering Geodesy' },
-      { code: 'КГ', nameUk: 'Кафедра геодезії', nameEn: 'Department of Geodesy' },
-      { code: 'КГМ', nameUk: 'Кафедра картографії та геопросторового моделювання', nameEn: 'Department of Cartography and Geospatial Modeling' },
-      { code: 'КДТ', nameUk: 'Кафедра кадастру територій', nameEn: 'Department of Land Cadastre' }
+      { code: 'ВГА', slug: 'vha', officialUrl: 'https://lpnu.ua/vha', nameUk: 'Кафедра вищої геодезії та астрономії', nameEn: 'Department of Higher Geodesy and Astronomy' },
+      { code: 'ГТП', slug: 'htp', officialUrl: 'https://lpnu.ua/htp', nameUk: 'Кафедра геопросторових технологій в природокористуванні', nameEn: 'Department of Geospatial Technologies in Nature Management' },
+      { code: 'ІГД', slug: 'igd', officialUrl: 'https://lpnu.ua/igd', nameUk: 'Кафедра інженерної геодезії', nameEn: 'Department of Engineering Geodesy' },
+      { code: 'КГ', slug: 'kh', officialUrl: 'https://lpnu.ua/kh', nameUk: 'Кафедра геодезії', nameEn: 'Department of Geodesy' },
+      { code: 'КГМ', slug: 'khm', officialUrl: 'https://lpnu.ua/khm', nameUk: 'Кафедра картографії та геопросторового моделювання', nameEn: 'Department of Cartography and Geospatial Modeling' },
+      { code: 'КДТ', slug: 'kdt', officialUrl: 'https://lpnu.ua/kdt', nameUk: 'Кафедра кадастру територій', nameEn: 'Department of Land Cadastre' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІГДГ (2026)', titleEn: 'IGDG Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна презентація 2026', metaEn: 'PDF · 2026 presentation', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ihdh.pdf', downloadable: true },
@@ -250,7 +250,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/iesk': {
-    emblem: '/images/institutes/iesk.jpg',
+    emblem: '/images/institutes/iesk.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., проф.', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Маляр Андрій Васильович', directorNameEn: 'Andrii Maliar',
@@ -265,11 +265,11 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     overviewUk: 'Енергетична стійкість країни, електроенергетичні системи, електромеханіка, комп’ютерно-інтегроване керування, теплові та атомні електростанції.',
     overviewEn: 'National energy resilience, power systems, electromechanical engineering, integrated automation, and thermal/nuclear power plants.',
     departments: [
-      { code: 'АВКТ', nameUk: 'Кафедра автоматизації та комп’ютерно-інтегрованих технологій', nameEn: 'Department of Automation and Computer-Integrated Technologies' },
-      { code: 'ЕЕС', nameUk: 'Кафедра електроенергетичних систем', nameEn: 'Department of Electrical Power Systems' },
-      { code: 'ЕМС', nameUk: 'Кафедра електромеханічних та електротехнічних систем', nameEn: 'Department of Electromechanical and Electrotechnical Systems' },
-      { code: 'ТЗЕ', nameUk: 'Кафедра теоретичної та загальної електротехніки', nameEn: 'Department of Theoretical and General Electrical Engineering' },
-      { code: 'ТТАЕ', nameUk: 'Кафедра теплоенергетики, теплових та атомних електричних станцій', nameEn: 'Department of Thermal and Nuclear Power Plants' }
+      { code: 'АВКТ', slug: 'avkt', officialUrl: 'https://lpnu.ua/avkt', nameUk: 'Кафедра автоматизації та комп’ютерно-інтегрованих технологій', nameEn: 'Department of Automation and Computer-Integrated Technologies' },
+      { code: 'ЕЕС', slug: 'ees', officialUrl: 'https://lpnu.ua/ees', nameUk: 'Кафедра електроенергетичних систем', nameEn: 'Department of Electrical Power Systems' },
+      { code: 'ЕМС', slug: 'ems', officialUrl: 'https://lpnu.ua/ems', nameUk: 'Кафедра електромеханічних та електротехнічних систем', nameEn: 'Department of Electromechanical and Electrotechnical Systems' },
+      { code: 'ТЗЕ', slug: 'tze', officialUrl: 'https://lpnu.ua/tze', nameUk: 'Кафедра теоретичної та загальної електротехніки', nameEn: 'Department of Theoretical and General Electrical Engineering' },
+      { code: 'ТТАЕ', slug: 'ttae', officialUrl: 'https://lpnu.ua/ttae', nameUk: 'Кафедра теплоенергетики, теплових та атомних електричних станцій', nameEn: 'Department of Thermal and Nuclear Power Plants' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІЕСК (2026)', titleEn: 'IESC Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна брошура інституту', metaEn: 'PDF · Institute brochure', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/iesk.pdf', downloadable: true },
@@ -279,7 +279,7 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
     ]
   },
   '/imit': {
-    emblem: '/images/institutes/imit.jpg',
+    emblem: '/images/institutes/imit.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'к.т.н., доцент', directorTitleEn: 'Ph.D., Assoc. Prof.',
     directorNameUk: 'Ройко Юрій Ярославович', directorNameEn: 'Yurii Roiko',
@@ -305,15 +305,15 @@ export const RECORDS_A: Record<string, InstituteRecord> = {
       linkLabelUk: 'Партнери ІМІТ', linkLabelEn: 'IMET Partners'
     },
     departments: [
-      { code: 'АВІ', nameUk: 'Кафедра авіаційної та виробничої інженерії', nameEn: 'Department of Aviation and Manufacturing Engineering' },
-      { code: 'АТ', nameUk: 'Кафедра автомобільного транспорту', nameEn: 'Department of Automotive Transport' },
-      { code: 'ЗТ', nameUk: 'Кафедра залізничного транспорту', nameEn: 'Department of Railway Transport' },
-      { code: 'МІМ', nameUk: 'Кафедра матеріалознавства та інженерії матеріалів', nameEn: 'Department of Materials Science and Engineering' },
-      { code: 'НЦ КДТЗ', nameUk: 'Навчальний центр комп’ютерної діагностики транспортних засобів «Львівська політехніка — Академія Бош»', nameEn: 'Vehicle Computer Diagnostics Center (LPNU — Bosch Academy)' },
-      { code: 'ПМАІ', nameUk: 'Кафедра проєктування машин та автомобільного інжинірингу', nameEn: 'Department of Machine Design and Automotive Engineering' },
-      { code: 'РІТМ', nameUk: 'Кафедра робототехніки та інтегрованих технологій машинобудування', nameEn: 'Department of Robotics and Integrated Manufacturing Technologies' },
-      { code: 'ТМІГ', nameUk: 'Кафедра технічної механіки та інженерної графіки', nameEn: 'Department of Technical Mechanics and Engineering Graphics' },
-      { code: 'ТТ', nameUk: 'Кафедра транспортних технологій', nameEn: 'Department of Transport Technologies' }
+      { code: 'АВІ', slug: 'avi', officialUrl: 'https://lpnu.ua/avi', nameUk: 'Кафедра авіаційної та виробничої інженерії', nameEn: 'Department of Aviation and Manufacturing Engineering' },
+      { code: 'АТ', slug: 'at', officialUrl: 'https://lpnu.ua/at', nameUk: 'Кафедра автомобільного транспорту', nameEn: 'Department of Automotive Transport' },
+      { code: 'ЗТ', slug: 'zt', officialUrl: 'https://lpnu.ua/zt', nameUk: 'Кафедра залізничного транспорту', nameEn: 'Department of Railway Transport' },
+      { code: 'МІМ', slug: 'mim', officialUrl: 'https://lpnu.ua/mim', nameUk: 'Кафедра матеріалознавства та інженерії матеріалів', nameEn: 'Department of Materials Science and Engineering' },
+      { code: 'НЦ КДТЗ', slug: 'nts-kdtz', officialUrl: 'https://lpnu.ua/nts-kdtz', nameUk: 'Навчальний центр комп’ютерної діагностики транспортних засобів «Львівська політехніка — Академія Бош»', nameEn: 'Vehicle Computer Diagnostics Center (LPNU — Bosch Academy)' },
+      { code: 'ПМАІ', slug: 'pmai', officialUrl: 'https://lpnu.ua/pmai', nameUk: 'Кафедра проєктування машин та автомобільного інжинірингу', nameEn: 'Department of Machine Design and Automotive Engineering' },
+      { code: 'РІТМ', slug: 'ritm', officialUrl: 'https://lpnu.ua/ritm', nameUk: 'Кафедра робототехніки та інтегрованих технологій машинобудування', nameEn: 'Department of Robotics and Integrated Manufacturing Technologies' },
+      { code: 'ТМІГ', slug: 'tmih', officialUrl: 'https://lpnu.ua/tmih', nameUk: 'Кафедра технічної механіки та інженерної графіки', nameEn: 'Department of Technical Mechanics and Engineering Graphics' },
+      { code: 'ТТ', slug: 'tt', officialUrl: 'https://lpnu.ua/tt', nameUk: 'Кафедра транспортних технологій', nameEn: 'Department of Transport Technologies' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІМІТ (2026)', titleEn: 'IMET Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Загальний буклет інституту', metaEn: 'PDF · Institute overview', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/imit.pdf', downloadable: true },

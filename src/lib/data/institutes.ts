@@ -1,3 +1,5 @@
+import { RECORDS_A } from '@/data/institutes-records-a';
+import { RECORDS_B } from '@/data/institutes-records-b';
 import { NEWS_ITEMS } from '@/data/news-full';
 import { PROGRAMS } from '@/data/programs';
 
@@ -131,6 +133,19 @@ export function buildSearchEntries(
       meta: uk ? p.summaryUk : p.summaryEn,
       href: `${pre}/programs?q=${encodeURIComponent(p.code)}`
     })),
+    ...INSTITUTES.flatMap((inst) => {
+      const acr = uk ? inst.acronymUk : inst.acronymEn;
+      const rec = RECORDS_A[inst.slug] ?? RECORDS_B[inst.slug];
+      return (rec?.departments ?? [])
+        .filter((d) => Boolean(d.slug))
+        .map((d) => ({
+          group: groups.institutes,
+          badge: `${d.code} · ${acr}`,
+          title: uk ? d.nameUk : d.nameEn,
+          meta: `${acr} — ${uk ? inst.nameUk : inst.nameEn}`,
+          href: `${pre}/institutes${inst.slug}/${d.slug}`
+        }));
+    }),
     ...NEWS_ITEMS.map((n) => ({
       group: groups.services,
       badge: uk ? n.badgeUk : n.badgeEn,

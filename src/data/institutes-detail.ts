@@ -14,6 +14,7 @@ export type {
 
 export interface InstituteDetail extends InstituteItem, InstituteRecord {
   email: string;
+  heroEmblem?: string;
 }
 
 const ALL_RECORDS: Record<string, InstituteRecord> = {
@@ -23,9 +24,11 @@ const ALL_RECORDS: Record<string, InstituteRecord> = {
 
 export const INSTITUTE_DETAILS: InstituteDetail[] = INSTITUTES.map((inst) => {
   const rec = ALL_RECORDS[inst.slug] ?? ALL_RECORDS['/ikni'];
+  const heroEmblem = rec.emblem ? rec.emblem.replace(/\.svg$/, '-hero.svg') : undefined;
   return {
     ...inst,
     ...rec,
+    heroEmblem,
     email: rec.emails[0] ?? ''
   };
 });

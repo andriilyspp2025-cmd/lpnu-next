@@ -22,6 +22,16 @@ const name = uk ? institute.nameUk : institute.nameEn;
 const acronym = uk ? institute.acronymUk : institute.acronymEn;
 const instPrograms = PROGRAMS.filter((p) => p.instituteSlug === institute.slug);
 const primaryPhone = institute.phones[0]?.number ?? '';
+const heroEmblem = institute.heroEmblem
+  ? {
+      src: institute.heroEmblem,
+      alt: uk ? `Емблема ${acronym} Львівської політехніки` : `${acronym} official emblem`
+    }
+  : {
+      src: uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg',
+      alt: uk ? 'Герб Львівської політехніки' : 'Lviv Polytechnic crest',
+      invertOnDark: true
+    };
 ---
 
 <BaseLayout
@@ -40,6 +50,7 @@ const primaryPhone = institute.phones[0]?.number ?? '';
     eyebrow={`${acronym} · ${uk ? 'Навчально-науковий інститут' : 'Academic & Research Institute'}`}
     title={name}
     lead={uk ? institute.overviewUk : institute.overviewEn}
+    heroEmblem={heroEmblem}
     actions={[
       { label: uk ? 'Усі освітні програми' : 'Browse Degree Programs', href: `${pre}/programs` },
       { label: uk ? 'Вступнику' : 'Admissions', href: `${pre}/admissions` }
@@ -61,12 +72,26 @@ const primaryPhone = institute.phones[0]?.number ?? '';
           {uk ? 'Кафедри та наукові підрозділи' : 'Academic Departments & Units'}
         </h2>
         <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-          {institute.departments.map((dept) => (
-            <div class="py-4 text-[1rem] font-medium text-[var(--ink-primary)] flex items-baseline justify-between gap-4">
-              <span>{uk ? dept.nameUk : dept.nameEn}</span>
-              <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] shrink-0">{dept.code}</span>
-            </div>
-          ))}
+          {institute.departments.map((dept) => {
+            const internal = Boolean(dept.slug);
+            const href = internal ? `${pre}/institutes${institute.slug}/${dept.slug}` : dept.officialUrl;
+            return (
+              <a
+                href={href}
+                target={internal ? undefined : '_blank'}
+                rel={internal ? undefined : 'noopener noreferrer'}
+                class="py-4 px-2 -mx-2 text-[1rem] font-medium text-[var(--ink-primary)] flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] transition-colors group"
+              >
+                <span class="group-hover:text-[var(--brand-navy)]">{uk ? dept.nameUk : dept.nameEn}</span>
+                <span class="inline-flex items-center gap-2 shrink-0">
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{dept.code}</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] transition-transform duration-200 group-hover:translate-x-0.5">
+                    {internal ? <path d="M3 8h10M9 4l4 4-4 4" /> : <path d="M5 11 11 5M6 5h5v5" />}
+                  </svg>
+                </span>
+              </a>
+            );
+          })}
         </div>
 
         <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0 mt-12 mb-6">

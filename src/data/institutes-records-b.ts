@@ -2,7 +2,7 @@ import type { InstituteRecord } from './institute-types';
 
 export const RECORDS_B: Record<string, InstituteRecord> = {
   '/ikhkht': {
-    emblem: '/images/institutes/ikhkht.png',
+    emblem: '/images/institutes/ikhkht.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.т.н., проф.', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Дзіняк Богдан Остапович', directorNameEn: 'Bohdan Dziniak',
@@ -33,18 +33,18 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
       linkLabelUk: 'Портал ІХХТ', linkLabelEn: 'ICCT Portal'
     },
     departments: [
-      { code: 'ЕБПД', nameUk: 'Кафедра екологічної безпеки та природоохоронної діяльності', nameEn: 'Department of Environmental Safety and Nature Protection' },
-      { code: 'ЕЗП', nameUk: 'Кафедра екології та збалансованого природокористування', nameEn: 'Department of Ecology and Sustainable Nature Management' },
-      { code: 'НДЛ-5', nameUk: 'НДЛ-5 Центр дослідження полімерів та виробів медичного призначення', nameEn: 'NDL-5 Polymers & Medical Devices Research Lab' },
-      { code: 'ОХ', nameUk: 'Кафедра органічної хімії', nameEn: 'Department of Organic Chemistry' },
-      { code: 'ТБСФБ', nameUk: 'Кафедра технології біологічно активних сполук, фармації та біотехнології', nameEn: 'Department of Biotechnology, Pharmacy & Biologically Active Compounds' },
-      { code: 'ТОП', nameUk: 'Кафедра технології органічних продуктів', nameEn: 'Department of Organic Products Technology' },
-      { code: 'ФАЗХ', nameUk: 'Кафедра фізичної, аналітичної та загальної хімії', nameEn: 'Department of Physical, Analytical and General Chemistry' },
-      { code: 'ХІ', nameUk: 'Кафедра хімічної інженерії', nameEn: 'Department of Chemical Engineering' },
-      { code: 'ХТНГ', nameUk: 'Кафедра хімічної технології переробки нафти та газу', nameEn: 'Department of Oil and Gas Processing Technology' },
-      { code: 'ХТНР', nameUk: 'Кафедра хімії і технології неорганічних речовин', nameEn: 'Department of Chemistry and Technology of Inorganic Substances' },
-      { code: 'ХТПП', nameUk: 'Кафедра хімічної технології переробки пластмас', nameEn: 'Department of Plastics Processing Technology' },
-      { code: 'ХТС', nameUk: 'Кафедра хімічної технології силікатів', nameEn: 'Department of Silicates Technology' }
+      { code: 'ЕБПД', slug: 'ebpd', officialUrl: 'https://lpnu.ua/ebpd', nameUk: 'Кафедра екологічної безпеки та природоохоронної діяльності', nameEn: 'Department of Environmental Safety and Nature Protection' },
+      { code: 'ЕЗП', slug: 'ezp', officialUrl: 'https://lpnu.ua/ezp', nameUk: 'Кафедра екології та збалансованого природокористування', nameEn: 'Department of Ecology and Sustainable Nature Management' },
+      { code: 'НДЛ-5', slug: 'ndl-5', officialUrl: 'https://lpnu.ua/ndl-5', nameUk: 'НДЛ-5 Центр дослідження полімерів та виробів медичного призначення', nameEn: 'NDL-5 Polymers & Medical Devices Research Lab' },
+      { code: 'ОХ', slug: 'okh', officialUrl: 'https://lpnu.ua/okh', nameUk: 'Кафедра органічної хімії', nameEn: 'Department of Organic Chemistry' },
+      { code: 'ТБСФБ', slug: 'tbsfb', officialUrl: 'https://lpnu.ua/tbsfb', nameUk: 'Кафедра технології біологічно активних сполук, фармації та біотехнології', nameEn: 'Department of Biotechnology, Pharmacy & Biologically Active Compounds' },
+      { code: 'ТОП', slug: 'top', officialUrl: 'https://lpnu.ua/top', nameUk: 'Кафедра технології органічних продуктів', nameEn: 'Department of Organic Products Technology' },
+      { code: 'ФАЗХ', slug: 'fazh', officialUrl: 'https://lpnu.ua/fazh', nameUk: 'Кафедра фізичної, аналітичної та загальної хімії', nameEn: 'Department of Physical, Analytical and General Chemistry' },
+      { code: 'ХІ', slug: 'hi', officialUrl: 'https://lpnu.ua/hi', nameUk: 'Кафедра хімічної інженерії', nameEn: 'Department of Chemical Engineering' },
+      { code: 'ХТНГ', slug: 'khtnh', officialUrl: 'https://lpnu.ua/khtnh', nameUk: 'Кафедра хімічної технології переробки нафти та газу', nameEn: 'Department of Oil and Gas Processing Technology' },
+      { code: 'ХТНР', slug: 'htnr', officialUrl: 'https://lpnu.ua/htnr', nameUk: 'Кафедра хімії і технології неорганічних речовин', nameEn: 'Department of Chemistry and Technology of Inorganic Substances' },
+      { code: 'ХТПП', slug: 'htpp', officialUrl: 'https://lpnu.ua/htpp', nameUk: 'Кафедра хімічної технології переробки пластмас', nameEn: 'Department of Plastics Processing Technology' },
+      { code: 'ХТС', slug: 'hts', officialUrl: 'https://lpnu.ua/hts', nameUk: 'Кафедра хімічної технології силікатів', nameEn: 'Department of Silicates Technology' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІХХТ (2026)', titleEn: 'ICCT Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Загальна брошура інституту', metaEn: 'PDF · Official brochure', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ihht.pdf', downloadable: true },
@@ -54,7 +54,7 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     ]
   },
   '/ipmt': {
-    emblem: '/images/institutes/ipmt.png',
+    emblem: '/images/institutes/ipmt.svg',
     directorRoleUk: 'Директорка інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'к.е.н., доц.', directorTitleEn: 'Ph.D., Assoc. Prof.',
     directorNameUk: 'Стеців Леся Петрівна', directorNameEn: 'Lesia Stetsiv',
@@ -73,13 +73,13 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     overviewUk: 'Графіка та мистецтво книги, цифрові мультимедійні технології, медійні та видавничо-поліграфічні комплекси й технології паковань.',
     overviewEn: 'Book design & graphic arts, multimedia production, automated printing complexes, publishing, and packaging technologies.',
     departments: [
-      { code: 'ГМК', nameUk: 'Кафедра графіки та мистецтва книги', nameEn: 'Department of Graphics and Book Art' },
-      { code: 'КППВ', nameUk: 'Кафедра комп’ютеризованих комплексів поліграфічних та пакувальних виробництв', nameEn: 'Department of Computerized Printing and Packaging Systems' },
-      { code: 'КТВП', nameUk: 'Кафедра комп’ютерних технологій у видавничо-поліграфічних процесах', nameEn: 'Department of Computer Technologies in Publishing & Printing' },
-      { code: 'МІКС', nameUk: 'Кафедра медійних технологій, інформаційної та книжкової справи', nameEn: 'Department of Media Technologies, Information and Book Science' },
-      { code: 'ММВП', nameUk: 'Кафедра менеджменту та маркетингу у видавничо-поліграфічній справі', nameEn: 'Department of Management and Marketing in Publishing & Printing' },
-      { code: 'МТ', nameUk: 'Кафедра мультимедійних технологій', nameEn: 'Department of Multimedia Technologies' },
-      { code: 'ПТП', nameUk: 'Кафедра поліграфічних технологій та паковань', nameEn: 'Department of Printing Technologies and Packaging' }
+      { code: 'ГМК', slug: 'hmk', officialUrl: 'https://lpnu.ua/hmk', nameUk: 'Кафедра графіки та мистецтва книги', nameEn: 'Department of Graphics and Book Art' },
+      { code: 'КППВ', slug: 'kppv', officialUrl: 'https://lpnu.ua/kppv', nameUk: 'Кафедра комп’ютеризованих комплексів поліграфічних та пакувальних виробництв', nameEn: 'Department of Computerized Printing and Packaging Systems' },
+      { code: 'КТВП', slug: 'ktvp', officialUrl: 'https://lpnu.ua/ktvp', nameUk: 'Кафедра комп’ютерних технологій у видавничо-поліграфічних процесах', nameEn: 'Department of Computer Technologies in Publishing & Printing' },
+      { code: 'МІКС', slug: 'miks', officialUrl: 'https://lpnu.ua/miks', nameUk: 'Кафедра медійних технологій, інформаційної та книжкової справи', nameEn: 'Department of Media Technologies, Information and Book Science' },
+      { code: 'ММВП', slug: 'mmvp', officialUrl: 'https://lpnu.ua/mmvp', nameUk: 'Кафедра менеджменту та маркетингу у видавничо-поліграфічній справі', nameEn: 'Department of Management and Marketing in Publishing & Printing' },
+      { code: 'МТ', slug: 'mt', officialUrl: 'https://lpnu.ua/mt', nameUk: 'Кафедра мультимедійних технологій', nameEn: 'Department of Multimedia Technologies' },
+      { code: 'ПТП', slug: 'ptp', officialUrl: 'https://lpnu.ua/ptp', nameUk: 'Кафедра поліграфічних технологій та паковань', nameEn: 'Department of Printing Technologies and Packaging' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІПМТ (2026)', titleEn: 'IPMT Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна презентація інституту', metaEn: 'PDF · Institute guide', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ipmt.pdf', downloadable: true },
@@ -88,7 +88,7 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     ]
   },
   '/inem': {
-    emblem: '/images/institutes/inem.jpg',
+    emblem: '/images/institutes/inem.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.е.н., проф.', directorTitleEn: 'Dr.Sc., Prof.',
     directorNameUk: 'Гончар Михайло Федорович', directorNameEn: 'Mykhailo Honchar',
@@ -105,15 +105,15 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     overviewUk: 'Найбільший економіко-управлінський інститут Західної України: корпоративні фінанси, логістика, митна діяльність, міжнародний бізнес та маркетинг.',
     overviewEn: 'Western Ukraine’s flagship institute of economics, corporate finance, customs & international business, logistics, and marketing.',
     departments: [
-      { code: 'ЕПІ', nameUk: 'Кафедра економіки підприємства та інвестицій', nameEn: 'Department of Enterprise Economics and Investments' },
-      { code: 'ЗМД', nameUk: 'Кафедра зовнішньоекономічної та митної діяльності', nameEn: 'Department of Foreign Economic and Customs Activity' },
-      { code: 'МЛ', nameUk: 'Кафедра маркетингу і логістики', nameEn: 'Department of Marketing and Logistics' },
-      { code: 'ММП', nameUk: 'Кафедра менеджменту і міжнародного підприємництва', nameEn: 'Department of Management and International Business' },
-      { code: 'МО', nameUk: 'Кафедра менеджменту організацій', nameEn: 'Department of Organization Management' },
-      { code: 'МПА', nameUk: 'Кафедра менеджменту персоналу та адміністрування', nameEn: 'Department of HR Management and Administration' },
-      { code: 'ОА', nameUk: 'Кафедра обліку та аналізу', nameEn: 'Department of Accounting and Analysis' },
-      { code: 'ТПЕ', nameUk: 'Кафедра теоретичної та прикладної економіки', nameEn: 'Department of Theoretical and Applied Economics' },
-      { code: 'ФІН', nameUk: 'Кафедра фінансів', nameEn: 'Department of Finance' }
+      { code: 'ЕПІ', slug: 'epi', officialUrl: 'https://lpnu.ua/epi', nameUk: 'Кафедра економіки підприємства та інвестицій', nameEn: 'Department of Enterprise Economics and Investments' },
+      { code: 'ЗМД', slug: 'zmd', officialUrl: 'https://lpnu.ua/zmd', nameUk: 'Кафедра зовнішньоекономічної та митної діяльності', nameEn: 'Department of Foreign Economic and Customs Activity' },
+      { code: 'МЛ', slug: 'ml', officialUrl: 'https://lpnu.ua/ml', nameUk: 'Кафедра маркетингу і логістики', nameEn: 'Department of Marketing and Logistics' },
+      { code: 'ММП', slug: 'mmp', officialUrl: 'https://lpnu.ua/mmp', nameUk: 'Кафедра менеджменту і міжнародного підприємництва', nameEn: 'Department of Management and International Business' },
+      { code: 'МО', slug: 'mo', officialUrl: 'https://lpnu.ua/mo', nameUk: 'Кафедра менеджменту організацій', nameEn: 'Department of Organization Management' },
+      { code: 'МПА', slug: 'mpa', officialUrl: 'https://lpnu.ua/mpa', nameUk: 'Кафедра менеджменту персоналу та адміністрування', nameEn: 'Department of HR Management and Administration' },
+      { code: 'ОА', slug: 'oa', officialUrl: 'https://lpnu.ua/oa', nameUk: 'Кафедра обліку та аналізу', nameEn: 'Department of Accounting and Analysis' },
+      { code: 'ТПЕ', slug: 'tpe', officialUrl: 'https://lpnu.ua/tpe', nameUk: 'Кафедра теоретичної та прикладної економіки', nameEn: 'Department of Theoretical and Applied Economics' },
+      { code: 'ФІН', slug: 'fin', officialUrl: 'https://lpnu.ua/fin', nameUk: 'Кафедра фінансів', nameEn: 'Department of Finance' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІНЕМ (2026)', titleEn: 'IEM Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Загальна брошура інституту', metaEn: 'PDF · Official brochure', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/inem.pdf', downloadable: true },
@@ -123,7 +123,7 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     ]
   },
   '/ivbi': {
-    emblem: '/images/institutes/ivbi.jpg',
+    emblem: '/images/institutes/ivbi.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.е.н., ст. дослідник', directorTitleEn: 'Dr.Sc., Senior Researcher',
     directorNameUk: 'Попадинець Назарій Миколайович', directorNameEn: 'Nazarii Popadynets',
@@ -142,12 +142,12 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     overviewUk: 'Підготовка управлінців для державного сектору й місцевого самоврядування, управління проєктами, підприємництво, безпека праці та туризм.',
     overviewEn: 'Training leaders in public governance, municipal recovery, project management, entrepreneurship, occupational safety, and tourism.',
     departments: [
-      { code: 'АФМ', nameUk: 'Кафедра адміністративного та фінансового менеджменту', nameEn: 'Department of Administrative and Financial Management' },
-      { code: 'БПЖД', nameUk: 'Кафедра безпеки праці і життєдіяльності людини', nameEn: 'Department of Occupational Safety and Life Safety' },
-      { code: 'ПВР', nameUk: 'Кафедра публічного врядування', nameEn: 'Department of Public Governance' },
-      { code: 'ПЕЕТ', nameUk: 'Кафедра підприємництва та екологічної експертизи товарів', nameEn: 'Department of Entrepreneurship and Environmental Expertise' },
-      { code: 'ТУР', nameUk: 'Кафедра туризму', nameEn: 'Department of Tourism' },
-      { code: 'УП', nameUk: 'Кафедра управління проектами', nameEn: 'Department of Project Management' }
+      { code: 'АФМ', slug: 'afm', officialUrl: 'https://lpnu.ua/afm', nameUk: 'Кафедра адміністративного та фінансового менеджменту', nameEn: 'Department of Administrative and Financial Management' },
+      { code: 'БПЖД', slug: 'bpzhd', officialUrl: 'https://lpnu.ua/bpzhd', nameUk: 'Кафедра безпеки праці і життєдіяльності людини', nameEn: 'Department of Occupational Safety and Life Safety' },
+      { code: 'ПВР', slug: 'pvr', officialUrl: 'https://lpnu.ua/pvr', nameUk: 'Кафедра публічного врядування', nameEn: 'Department of Public Governance' },
+      { code: 'ПЕЕТ', slug: 'peet', officialUrl: 'https://lpnu.ua/peet', nameUk: 'Кафедра підприємництва та екологічної експертизи товарів', nameEn: 'Department of Entrepreneurship and Environmental Expertise' },
+      { code: 'ТУР', slug: 'tur', officialUrl: 'https://lpnu.ua/tur', nameUk: 'Кафедра туризму', nameEn: 'Department of Tourism' },
+      { code: 'УП', slug: 'up', officialUrl: 'https://lpnu.ua/up', nameUk: 'Кафедра управління проектами', nameEn: 'Department of Project Management' }
     ],
     documents: [
       { titleUk: 'Довідник вступника ІВБІ (2026)', titleEn: 'IGB Applicant Guide (2026)', type: 'PDF', metaUk: 'PDF · Повний довідник спеціальностей', metaEn: 'PDF · Full admissions guide', url: 'https://lpnu.ua/sites/default/files/groups/2026-07/ivbidovidnik.pdf', downloadable: true },
@@ -157,7 +157,7 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     ]
   },
   '/igsn': {
-    emblem: '/images/institutes/igsn.jpg',
+    emblem: '/images/institutes/igsn.svg',
     directorRoleUk: 'Директорка інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'к.філол.н., доц.', directorTitleEn: 'Ph.D., Assoc. Prof.',
     directorNameUk: 'Куньч Зоряна Йосипівна', directorNameEn: 'Zoriana Kunch',
@@ -174,17 +174,17 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     overviewUk: 'Політологія й міжнародні відносини, інформаційна діяльність, соціологія й соціальна робота, культурологія, музеєзнавство та мовні центри.',
     overviewEn: 'Political science & international relations, social communications, sociology, cultural heritage, and university language centers.',
     departments: [
-      { code: 'ІМГС', nameUk: 'Кафедра іноземних мов гуманітарно-соціального спрямування', nameEn: 'Department of Foreign Languages (Humanities)' },
-      { code: 'ІМКС', nameUk: 'Кафедра історії, музеєзнавства та культурної спадщини', nameEn: 'Department of History, Museology and Cultural Heritage' },
-      { code: 'ІМТС', nameUk: 'Кафедра іноземних мов технічного спрямування', nameEn: 'Department of Foreign Languages (Engineering)' },
-      { code: 'КФ', nameUk: 'Кафедра філософії', nameEn: 'Department of Philosophy' },
-      { code: 'МЦПП', nameUk: 'Міжнародний центр професійного партнерства «Інтеграція»', nameEn: 'International Integration Centre for Professional Partnerships' },
-      { code: 'ВЕКТОР', nameUk: 'Науково-аналітичний центр політичних досліджень «Вектор»', nameEn: 'Vector Analytical Center for Political Studies' },
-      { code: 'ПМВ', nameUk: 'Кафедра політології та міжнародних відносин', nameEn: 'Department of Political Science and International Relations' },
-      { code: 'СКІД', nameUk: 'Кафедра соціальних комунікацій та інформаційної діяльності', nameEn: 'Department of Social Communications and Information Activities' },
-      { code: 'СР', nameUk: 'Кафедра соціології та соціальної роботи', nameEn: 'Department of Sociology and Social Work' },
-      { code: 'УМ', nameUk: 'Кафедра української мови', nameEn: 'Department of Ukrainian Language' },
-      { code: 'ФВ', nameUk: 'Кафедра фізичного виховання', nameEn: 'Department of Physical Education' }
+      { code: 'ІМГС', slug: 'imhs', officialUrl: 'https://lpnu.ua/imhs', nameUk: 'Кафедра іноземних мов гуманітарно-соціального спрямування', nameEn: 'Department of Foreign Languages (Humanities)' },
+      { code: 'ІМКС', slug: 'imks', officialUrl: 'https://lpnu.ua/imks', nameUk: 'Кафедра історії, музеєзнавства та культурної спадщини', nameEn: 'Department of History, Museology and Cultural Heritage' },
+      { code: 'ІМТС', slug: 'imts', officialUrl: 'https://lpnu.ua/imts', nameUk: 'Кафедра іноземних мов технічного спрямування', nameEn: 'Department of Foreign Languages (Engineering)' },
+      { code: 'КФ', slug: 'kf', officialUrl: 'https://lpnu.ua/kf', nameUk: 'Кафедра філософії', nameEn: 'Department of Philosophy' },
+      { code: 'МЦПП', slug: 'integration', officialUrl: 'https://lpnu.ua/integration', nameUk: 'Міжнародний центр професійного партнерства «Інтеграція»', nameEn: 'International Integration Centre for Professional Partnerships' },
+      { code: 'ВЕКТОР', slug: 'nats-pd-vektor', officialUrl: 'https://lpnu.ua/nats-pd-vektor', nameUk: 'Науково-аналітичний центр політичних досліджень «Вектор»', nameEn: 'Vector Analytical Center for Political Studies' },
+      { code: 'ПМВ', slug: 'pmv', officialUrl: 'https://lpnu.ua/pmv', nameUk: 'Кафедра політології та міжнародних відносин', nameEn: 'Department of Political Science and International Relations' },
+      { code: 'СКІД', slug: 'skid', officialUrl: 'https://lpnu.ua/skid', nameUk: 'Кафедра соціальних комунікацій та інформаційної діяльності', nameEn: 'Department of Social Communications and Information Activities' },
+      { code: 'СР', slug: 'sr', officialUrl: 'https://lpnu.ua/sr', nameUk: 'Кафедра соціології та соціальної роботи', nameEn: 'Department of Sociology and Social Work' },
+      { code: 'УМ', slug: 'um', officialUrl: 'https://lpnu.ua/um', nameUk: 'Кафедра української мови', nameEn: 'Department of Ukrainian Language' },
+      { code: 'ФВ', slug: 'fv', officialUrl: 'https://lpnu.ua/fv', nameUk: 'Кафедра фізичного виховання', nameEn: 'Department of Physical Education' }
     ],
     documents: [
       { titleUk: 'Освітні програми ІГСН (2026)', titleEn: 'IHSS Degree Programs (2026)', type: 'PDF', metaUk: 'PDF · Оновлений каталог програм ІГСН', metaEn: 'PDF · Updated IHSS program catalog', url: 'https://lpnu.ua/sites/default/files/groups/2026-07/osvitni-programi-igsn.pdf', downloadable: true },
@@ -193,7 +193,7 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     ]
   },
   '/ippo': {
-    emblem: '/images/institutes/ippo.jpg',
+    emblem: '/images/institutes/ippo.svg',
     directorRoleUk: 'Директор інституту', directorRoleEn: 'Institute Director',
     directorTitleUk: 'д.ю.н., проф., заслужений юрист України, голова Вченої ради університету', directorTitleEn: 'Dr.Sc. (Law), Prof., Chair of Academic Senate',
     directorNameUk: 'Ортинський Володимир Львович', directorNameEn: 'Volodymyr Ortynskyi',
@@ -218,18 +218,18 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
       linkLabelUk: 'Партнери ІППО', linkLabelEn: 'ILPIE Partners'
     },
     departments: [
-      { code: 'АІП', nameUk: 'Кафедра адміністративного та інформаційного права', nameEn: 'Department of Administrative and Information Law' },
-      { code: 'ЖЗМК', nameUk: 'Кафедра журналістики та засобів масової комунікації', nameEn: 'Department of Journalism and Mass Communication' },
-      { code: 'МКП', nameUk: 'Кафедра міжнародного та кримінального права', nameEn: 'Department of International and Criminal Law' },
-      { code: 'ПІО', nameUk: 'Кафедра педагогіки та інноваційної освіти', nameEn: 'Department of Pedagogy and Innovative Education' },
-      { code: 'ППМЗ', nameUk: 'Кафедра практичної психології ментального здоров’я', nameEn: 'Department of Practical Mental Health Psychology' },
-      { code: 'ТПК', nameUk: 'Кафедра теорії права та конституціоналізму', nameEn: 'Department of Legal Theory and Constitutionalism' },
-      { code: 'ТПП', nameUk: 'Кафедра теоретичної та прикладної психології', nameEn: 'Department of Theoretical and Applied Psychology' },
-      { code: 'ЦБП', nameUk: 'Центр Британського Права', nameEn: 'Center for British Law' },
-      { code: 'ЦЗР', nameUk: 'Центр законопроектної роботи', nameEn: 'Center for Legislative Drafting' },
-      { code: 'ЦІОТ', nameUk: 'Центр інноваційних освітніх технологій', nameEn: 'Center for Innovative Educational Technologies' },
-      { code: 'ЦПП', nameUk: 'Кафедра цивільного права та процесу', nameEn: 'Department of Civil Law and Procedure' },
-      { code: 'ЮК', nameUk: 'Юридична клініка', nameEn: 'Legal Clinic' }
+      { code: 'АІП', slug: 'aip', officialUrl: 'https://lpnu.ua/aip', nameUk: 'Кафедра адміністративного та інформаційного права', nameEn: 'Department of Administrative and Information Law' },
+      { code: 'ЖЗМК', slug: 'zhzmk', officialUrl: 'https://lpnu.ua/zhzmk', nameUk: 'Кафедра журналістики та засобів масової комунікації', nameEn: 'Department of Journalism and Mass Communication' },
+      { code: 'МКП', slug: 'mkp', officialUrl: 'https://lpnu.ua/mkp', nameUk: 'Кафедра міжнародного та кримінального права', nameEn: 'Department of International and Criminal Law' },
+      { code: 'ПІО', slug: 'pio', officialUrl: 'https://lpnu.ua/pio', nameUk: 'Кафедра педагогіки та інноваційної освіти', nameEn: 'Department of Pedagogy and Innovative Education' },
+      { code: 'ППМЗ', slug: 'ppmz', officialUrl: 'https://lpnu.ua/ppmz', nameUk: 'Кафедра практичної психології ментального здоров’я', nameEn: 'Department of Practical Mental Health Psychology' },
+      { code: 'ТПК', slug: 'tpk', officialUrl: 'https://lpnu.ua/tpk', nameUk: 'Кафедра теорії права та конституціоналізму', nameEn: 'Department of Legal Theory and Constitutionalism' },
+      { code: 'ТПП', slug: 'tpp', officialUrl: 'https://lpnu.ua/tpp', nameUk: 'Кафедра теоретичної та прикладної психології', nameEn: 'Department of Theoretical and Applied Psychology' },
+      { code: 'ЦБП', slug: 'tsbp', officialUrl: 'https://lpnu.ua/tsbp', nameUk: 'Центр Британського Права', nameEn: 'Center for British Law' },
+      { code: 'ЦЗР', slug: 'tszr', officialUrl: 'https://lpnu.ua/tszr', nameUk: 'Центр законопроектної роботи', nameEn: 'Center for Legislative Drafting' },
+      { code: 'ЦІОТ', slug: 'ciot', officialUrl: 'https://lpnu.ua/ciot', nameUk: 'Центр інноваційних освітніх технологій', nameEn: 'Center for Innovative Educational Technologies' },
+      { code: 'ЦПП', slug: 'tspp', officialUrl: 'https://lpnu.ua/tspp', nameUk: 'Кафедра цивільного права та процесу', nameEn: 'Department of Civil Law and Procedure' },
+      { code: 'ЮК', slug: 'cbpd', officialUrl: 'https://lpnu.ua/cbpd', nameUk: 'Юридична клініка', nameEn: 'Legal Clinic' }
     ],
     documents: [
       { titleUk: 'Ознайомчий буклет ІППО (2026)', titleEn: 'ILPIE Overview Booklet (2026)', type: 'PDF', metaUk: 'PDF · Офіційна презентація інституту', metaEn: 'PDF · Official brochure', url: 'https://lpnu.ua/sites/default/files/groups/2026-06/ippo.pdf', downloadable: true },
@@ -256,12 +256,12 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
     overviewUk: 'Інститут післядипломної та неперервної освіти: мікрокваліфікації, сертифікатні програми, підвищення кваліфікації публічних службовців та мовні центри.',
     overviewEn: 'Institute of continuing and executive education: micro-credentials, professional certification, civil service training, and language centers.',
     departments: [
-      { code: 'ЛОЦ', nameUk: 'Лінгвістично-освітній центр', nameEn: 'Linguistic and Educational Center' },
-      { code: 'НУОЦ', nameUk: 'Німецько-Український освітній центр', nameEn: 'German-Ukrainian Educational Center' },
-      { code: 'ЦМ', nameUk: 'Центр мікрокваліфікацій', nameEn: 'Micro-Credentials Center' },
-      { code: 'ЦПАС', nameUk: 'Центр професійної атестації та сертифікації', nameEn: 'Professional Attestation & Certification Center' },
-      { code: 'ЦПКПС', nameUk: 'Центр підвищення кваліфікації публічних службовців', nameEn: 'Civil Servants Professional Development Center' },
-      { code: 'ЦПКФ', nameUk: 'Центр підвищення кваліфікації фахівців', nameEn: 'Center for Professional Development' }
+      { code: 'ЛОЦ', slug: 'lots', officialUrl: 'https://lpnu.ua/lots', nameUk: 'Лінгвістично-освітній центр', nameEn: 'Linguistic and Educational Center' },
+      { code: 'НУОЦ', slug: 'nuots', officialUrl: 'https://lpnu.ua/nuots', nameUk: 'Німецько-Український освітній центр', nameEn: 'German-Ukrainian Educational Center' },
+      { code: 'ЦМ', slug: 'tsentr-mikrokvalifikatsii', officialUrl: 'https://lpnu.ua/tsentr-mikrokvalifikatsii', nameUk: 'Центр мікрокваліфікацій', nameEn: 'Micro-Credentials Center' },
+      { code: 'ЦПАС', slug: 'tsentr-profesiinoi-atestatsii-ta-sertyfikatsii', officialUrl: 'https://lpnu.ua/tsentr-profesiinoi-atestatsii-ta-sertyfikatsii', nameUk: 'Центр професійної атестації та сертифікації', nameEn: 'Professional Attestation & Certification Center' },
+      { code: 'ЦПКПС', slug: 'tsentr-pidvyshchennia-kvalifikatsii-publichnykh-sluzhbovtsiv', officialUrl: 'https://lpnu.ua/tsentr-pidvyshchennia-kvalifikatsii-publichnykh-sluzhbovtsiv', nameUk: 'Центр підвищення кваліфікації публічних службовців', nameEn: 'Civil Servants Professional Development Center' },
+      { code: 'ЦПКФ', slug: 'tspkf', officialUrl: 'https://lpnu.ua/tspkf', nameUk: 'Центр підвищення кваліфікації фахівців', nameEn: 'Center for Professional Development' }
     ],
     documents: [
       { titleUk: 'Ознайомча інформація про ІПРО', titleEn: 'IPCE Institute Overview', type: 'LINK', metaUk: 'Структура та освітні послуги', metaEn: 'Overview on lpnu.ua', url: 'https://lpnu.ua/ipro/oznaiomcha-informatsiia' },
@@ -296,9 +296,9 @@ export const RECORDS_B: Record<string, InstituteRecord> = {
       linkLabelUk: 'Партнери МІОК', linkLabelEn: 'IIECD Partners'
     },
     departments: [
-      { code: 'МІОК · ОСВІТА', nameUk: 'Освітні проєкти та популяризація української мови у світі', nameEn: 'Ukrainian Language & Global Education Projects' },
-      { code: 'МІОК · МІГРАЦІЯ', nameUk: 'Дослідження міграційних процесів та глобального українства', nameEn: 'Migration Studies and Global Diaspora Research' },
-      { code: 'МІОК · ДІАСПОРА', nameUk: 'Співпраця з українськими громадами та організаціями світу', nameEn: 'Global Diaspora Partnerships & Cultural Diplomacy' }
+      { code: 'МІОК · ОСВІТА', officialUrl: 'http://miok.lviv.ua/', nameUk: 'Освітні проєкти та популяризація української мови у світі', nameEn: 'Ukrainian Language & Global Education Projects' },
+      { code: 'МІОК · МІГРАЦІЯ', officialUrl: 'http://miok.lviv.ua/', nameUk: 'Дослідження міграційних процесів та глобального українства', nameEn: 'Migration Studies and Global Diaspora Research' },
+      { code: 'МІОК · ДІАСПОРА', officialUrl: 'https://lpnu.ua/miok/partnery-instytutu', nameUk: 'Співпраця з українськими громадами та організаціями світу', nameEn: 'Global Diaspora Partnerships & Cultural Diplomacy' }
     ],
     documents: [
       { titleUk: 'Офіційний портал МІОК', titleEn: 'Official IIECD Website', type: 'LINK', metaUk: 'Публікації, проєкти та підручники', metaEn: 'Publications, textbooks & projects', url: 'http://miok.lviv.ua/' },

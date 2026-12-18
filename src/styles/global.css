@@ -231,7 +231,7 @@ html[data-motion='reduced'] .panel-enter {
 .nav-desktop-wrap { display: none; }
 .nav-mobile-wrap { display: block; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1180px) {
   .nav-desktop-wrap { display: flex; }
   .nav-mobile-wrap { display: none; }
 }
@@ -289,4 +289,9 @@ html[data-palette='darkhc'] .emblem-plate {
 html[data-contrast='high'] .emblem-plate img,
 html[data-palette='darkhc'] .emblem-plate img {
   filter: none !important;
+}
+
+.lpnu-hero-crest-invert {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }

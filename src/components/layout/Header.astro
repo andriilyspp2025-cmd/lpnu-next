@@ -81,10 +81,9 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
         aria-label={ui.langSwitchLabel}
       >
         <span
-          transition:name="lang-slider"
           aria-hidden="true"
           class:list={[
-            'lang-slider-bg pointer-events-none col-start-1 row-start-1 h-[34px] w-full rounded-full bg-[var(--surface-card)] shadow-[0_1px_3px_rgba(11,19,43,0.12)] transition-transform duration-300 ease-editorial',
+            'lang-slider-bg z-0 pointer-events-none col-start-1 row-start-1 h-[34px] w-full rounded-full bg-[var(--surface-card)] shadow-[0_1px_3px_rgba(11,19,43,0.12)] transition-transform duration-300 ease-editorial',
             locale === 'en' ? 'translate-x-full' : 'translate-x-0'
           ]}
         ></span>
