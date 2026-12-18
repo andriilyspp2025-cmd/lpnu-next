@@ -37,7 +37,7 @@ Full command reference: `docs/CONTEXT-PROTOCOL.md`.
 
 - **Astro 5** (`output: 'server'`, `@astrojs/node`, TS `strict: true`): All static/content layouts and pages in `.astro` (Zero-JS default).
 - **Svelte 5** (`@astrojs/svelte`): Interactive islands ONLY (`InstantSearch`, `ProgramFinder`, `NmtCalculator`, `MegaMenu`, `AccessibilityBar`, `CampusMap`). Use **Svelte 5 Runes ONLY** (`$state`, `$derived`, `$effect`, `$props`); forbid `export let` and `$:`.
-- **Tailwind CSS v4 + Design Tokens:** Define palette (`#2e3192`, `#0076A8`) and a11y states (`[data-contrast="high"]`, `[data-font-scale="125|150"]`) in `src/styles/tokens.css`. Bundle local fonts ONLY (`@fontsource/inter`, `@fontsource/roboto`); forbid external Google Fonts.
+- **Tailwind CSS v4 + Design Tokens:** Define palette (`#2e3192`, `#0076A8`) and a11y states (`[data-contrast="high"]`, `[data-font-scale="125|150"]`) in `src/styles/tokens.css`. Bundle local variable fonts ONLY (`@fontsource-variable/manrope`, `@fontsource-variable/literata`, `@fontsource-variable/jetbrains-mono`); forbid external Google Fonts. Follow `docs/DESIGN-SYSTEM.md` (Neo-Academic Architectural Precision—zero generic AI-slop UI).
 - **CMS Adapter (`src/lib/cms/`):** Forbid hardcoded content arrays in components. Fetch all data via typed `CmsProvider` (`adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), switched via `CMS_PROVIDER`.
 - **Search (`Meilisearch`):** Route all search/filtering via `src/lib/search/meili.ts` (`< 20 ms`, UK/EN typo-tolerant, faceted).
 
@@ -70,5 +70,5 @@ Full command reference: `docs/CONTEXT-PROTOCOL.md`.
 ## 7. Security by Design & Workflow
 
 - **Security:** `https://` links only; zero secrets/`.env` in Git; never disclose unpatched third-party flaws in repo; sanitize dynamic HTML (`set:html`/`{@html}`); enforce `Caddyfile` headers (`HSTS`, `CSP`, `X-Frame-Options: SAMEORIGIN`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `/.well-known/security.txt` per `RFC 9116`).
-- **Environment & Git:** Windows PowerShell 5.1 (`;` not `&&`); `SHA-256` Git (`origin/main`) isolated to `d:\project\lpnu-next`; Conventional Commits.
+- **Environment & Git:** Windows PowerShell 5.1 (`;` not `&&`, run `npm.cmd` instead of `npm`); `SHA-256` Git isolated to `d:\project\lpnu-next`. **Branching Ruleset:** NEVER push directly to `main` or `dev`; create `feat/*`, `fix/*`, or `docs/*` branches off `dev`, commit & push feature branches, and merge via PR into `dev`. Conventional Commits.
 - **Pre-commit Gates:** Phase 1+ `npm run check` & `npm run build`; Phase 5+ `npm run test:e2e` (`Playwright` + `@axe-core/playwright`). Update `README.md` and `docs/ROADMAP.md` checkboxes upon phase completion.
