@@ -24,6 +24,7 @@ const STATIC_PAIRS: SitemapPair[] = [
   { uk: '/accessibility', en: '/en/accessibility' },
   { uk: '/transparency', en: '/en/transparency' },
   { uk: '/privacy', en: '/en/privacy' },
+  { uk: '/search', en: '/en/search' },
   { uk: '/memory', en: '/en/memory' },
   { uk: '/tsvr', en: '/en/veteran-center' },
   { uk: '/inkliuzyvnyi-osvitnii-tsentr', en: '/en/inclusive-center' },

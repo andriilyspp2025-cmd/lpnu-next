@@ -5,6 +5,7 @@ import NmtCalculator from '@/components/islands/NmtCalculator.svelte';
 import AdmissionsFaq from '@/components/sections/AdmissionsFaq.astro';
 import { getCms } from '@/lib/cms/adapter';
 import type { Locale } from '@/lib/i18n/navigation';
+import { buildFaqSchema } from '@/lib/seo/schema';
 
 interface Props {
   locale: Locale;
@@ -15,6 +16,7 @@ const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 const cms = getCms();
 const [nmtRules, faqItems] = await Promise.all([cms.getNmtRules(), cms.getAdmissionsFaq()]);
+const schemas = [buildFaqSchema(locale, faqItems)];
 
 const steps = [
   { num: '01', href: `${pre}/programs`, ext: false, title: uk ? 'Вибір програми та розрахунок НМТ' : 'Choose a track & estimate NMT', desc: uk ? 'Перегляньте каталог спеціальностей і розрахуйте конкурсний бал нижче.' : 'Compare degree programs and estimate your competitive score below.' },
@@ -36,6 +38,7 @@ const docs2026 = [
   canonicalPath={uk ? '/admissions' : '/en/admissions'}
   alternatePath={uk ? '/en/admissions' : '/admissions'}
   breadcrumbs={[{ label: uk ? 'Вступнику' : 'Admissions' }]}
+  schemas={schemas}
 >
   <PageHero
     variant="navy"

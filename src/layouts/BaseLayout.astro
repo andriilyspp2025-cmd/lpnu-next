@@ -12,6 +12,7 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import Footer from '@/components/layout/Footer.astro';
 import type { BreadcrumbItem, Locale } from '@/lib/i18n/navigation';
 import { getUi } from '@/lib/i18n/ui';
+import { buildBreadcrumbSchema, serializeJsonLd, type SchemaNode } from '@/lib/seo/schema';
 
 interface Props {
   locale: Locale;
@@ -20,13 +21,17 @@ interface Props {
   canonicalPath: string;
   alternatePath: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
   breadcrumbs?: BreadcrumbItem[];
+  schemas?: SchemaNode[];
   noindex?: boolean;
 }
 
 const {
   locale, title, description, canonicalPath, alternatePath,
-  ogImage = '/images/lpnu-main-building.jpg', breadcrumbs, noindex = false
+  ogImage = '/images/lpnu-main-building.jpg', ogImageAlt, ogType = 'website',
+  breadcrumbs, schemas = [], noindex = false
 } = Astro.props;
 
 const ui = getUi(locale);
@@ -34,7 +39,12 @@ const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
 const canonicalUrl = `${origin}${canonicalPath}`;
 const ukUrl = `${origin}${locale === 'uk' ? canonicalPath : alternatePath}`;
 const enUrl = `${origin}${locale === 'en' ? canonicalPath : alternatePath}`;
-const ogImageUrl = `${origin}${ogImage}`;
+const ogImageUrl = /^https?:\/\//i.test(ogImage) ? ogImage : `${origin}${ogImage}`;
+const resolvedOgAlt = ogImageAlt ?? ui.siteName;
+const allSchemas: SchemaNode[] = [
+  ...(breadcrumbs && breadcrumbs.length > 0 ? [buildBreadcrumbSchema(origin, locale, breadcrumbs, canonicalUrl)] : []),
+  ...schemas
+];
 ---
 
 <!doctype html>
@@ -50,14 +60,24 @@ const ogImageUrl = `${origin}${ogImage}`;
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={ukUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={ui.siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={resolvedOgAlt} />
     <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'uk' ? 'en_US' : 'uk_UA'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={resolvedOgAlt} />
     <meta name="theme-color" content="#0B132B" />
+    {allSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+    ))}
     <ClientRouter />
     <script is:inline>
       (() => {

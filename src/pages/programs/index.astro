@@ -3,8 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import ProgramCatalog from '@/components/islands/ProgramCatalog.svelte';
 import { getCms } from '@/lib/cms/adapter';
+import { buildProgramsSchema } from '@/lib/seo/schema';
 const cms = getCms();
 const [programs, institutes] = await Promise.all([cms.getPrograms(), cms.getInstitutes()]);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = [buildProgramsSchema(origin, 'uk', programs, institutes)];
 ---
 
 <BaseLayout
@@ -14,6 +17,7 @@ const [programs, institutes] = await Promise.all([cms.getPrograms(), cms.getInst
   canonicalPath="/programs"
   alternatePath="/en/programs"
   breadcrumbs={[{ label: 'Освіта', href: '/education' }, { label: 'Каталог програм' }]}
+  schemas={schemas}
 >
   <PageHero
     variant="navy"

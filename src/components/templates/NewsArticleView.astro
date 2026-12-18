@@ -4,6 +4,7 @@ import { getCms } from '@/lib/cms/adapter';
 import type { FullNewsItem } from '@/lib/cms/types';
 import type { Locale } from '@/lib/i18n/navigation';
 import { imageSources } from '@/lib/ui/media';
+import { buildNewsArticleSchema } from '@/lib/seo/schema';
 
 interface Props {
   locale: Locale;
@@ -20,6 +21,8 @@ const paragraphs = uk ? article.paragraphsUk : article.paragraphsEn;
 const quote = uk ? article.quoteUk : article.quoteEn;
 const allNews = await getCms().getNews();
 const related = allNews.filter((n) => n.slug !== article.slug).slice(0, 3);
+const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
+const schemas = [buildNewsArticleSchema(origin, locale, article)];
 ---
 
 <BaseLayout
@@ -29,10 +32,13 @@ const related = allNews.filter((n) => n.slug !== article.slug).slice(0, 3);
   canonicalPath={`${pre}/news/${article.slug}`}
   alternatePath={uk ? `/en/news/${article.slug}` : `/news/${article.slug}`}
   ogImage={article.image}
+  ogImageAlt={uk ? article.altUk : article.altEn}
+  ogType="article"
   breadcrumbs={[
     { label: uk ? 'Новини' : 'News', href: `${pre}/news` },
     { label: uk ? article.badgeUk : article.badgeEn }
   ]}
+  schemas={schemas}
 >
   <article class="bg-[var(--surface-canvas)] py-12 sm:py-16 border-b border-[var(--border-hairline)]">
     <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
