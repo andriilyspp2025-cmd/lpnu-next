@@ -80,7 +80,7 @@
     aria-controls="lpnu-a11y-popover"
     aria-label={buttonLabel}
     title={buttonLabel}
-    class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-brass-light)] hover:text-[var(--brand-navy)] transition-colors cursor-pointer"
+    class="min-w-[44px] min-h-[44px] rounded-lg inline-flex items-center justify-center border border-[var(--border-hairline)] bg-[var(--surface-stone)]/60 hover:bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] transition-colors ease-editorial cursor-pointer"
   >
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
       <circle cx="12" cy="5.5" r="2" />

@@ -267,6 +267,11 @@ html[data-reduce-motion='true'] .hero-photo-enter {
   color: #000000 !important;
 }
 
+[data-contrast='high'] .lang-active {
+  background-color: #FFE600 !important;
+  color: #000000 !important;
+}
+
 [data-contrast='high'] [aria-expanded='true'] {
   color: #FFE600 !important;
   border-color: #FFE600 !important;

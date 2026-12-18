@@ -72,7 +72,7 @@
       aria-expanded={mobileOpen}
       aria-controls="lpnu-mobile-drawer"
       aria-label={mobileOpen ? menuCloseLabel : menuOpenLabel}
-      class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 hover:border-[var(--brand-brass-light)]"
+      class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-stone)]/60 hover:bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 transition-colors"
     >
       <span class="hidden sm:inline">{mobileOpen ? menuCloseLabel : menuOpenLabel}</span>
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">

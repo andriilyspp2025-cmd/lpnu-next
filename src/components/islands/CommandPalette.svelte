@@ -71,16 +71,13 @@
   type="button"
   onclick={openPalette}
   aria-label={ariaLabel}
-  class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-brass-light)] inline-flex items-center justify-center gap-2 text-[0.9375rem] font-medium cursor-pointer transition-colors"
+  class="min-w-[44px] min-h-[44px] px-3 sm:px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-stone)]/60 hover:bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] inline-flex items-center justify-center gap-2 text-[0.9375rem] font-medium cursor-pointer transition-colors ease-editorial"
 >
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
     <circle cx="11" cy="11" r="7" />
     <path d="m20 20-3.5-3.5" />
   </svg>
   <span class="hidden sm:inline">{triggerLabel}</span>
-  <kbd class="hidden lg:inline-block kbd-hide-zoom kbd-mono text-[0.75rem] px-1.5 py-0.5 border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[var(--ink-secondary)]">
-    Ctrl+K
-  </kbd>
 </button>
 
 <dialog
