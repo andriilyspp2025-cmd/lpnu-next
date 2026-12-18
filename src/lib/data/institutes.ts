@@ -100,7 +100,10 @@ export function buildSearchEntries(
     { slug: '/projects', u: 'Проєкти, гранти та Tech Startup School', e: 'Projects, Grants & SID City', du: 'Horizon Europe, Erasmus+, інноваційна екосистема', de: 'Horizon Europe, Erasmus+, Tech Startup School & SID City' },
     { slug: '/news', u: 'Новини університету', e: 'University Newsroom', du: 'Редакційні матеріали, міжнародні партнерства, кампус', de: 'Editorial coverage, alliances & campus updates' },
     { slug: '/events', u: 'Календар подій', e: 'Events Calendar', du: 'Конференції, дні відкритих дверей, наукові семінари', de: 'Conferences, open days & academic seminars' },
-    { slug: '/memory', u: 'Книга пам’яті та стійкості', e: 'Memory Book & Resilience', du: '«Книга пам’яті» та «Політехніки – для перемоги»', de: 'In memoriam and university resilience initiatives' }
+    { slug: '/memory', u: 'Книга пам’яті та стійкості', e: 'Memory Book & Resilience', du: '«Книга пам’яті» та «Політехніки – для перемоги»', de: 'In memoriam and university resilience initiatives' },
+    { slug: '/transparency', u: 'Публічна інформація та прозорість', e: 'Public Information & Transparency', du: 'Статут, ліцензії, кошторис, закупівлі (ст. 30 ЗУ «Про освіту»)', de: 'Charter, licenses, financial reports, tenders (Art. 30)' },
+    { slug: '/accessibility', u: 'Заява про цифрову доступність', e: 'Digital Accessibility Statement', du: 'Відповідність ДСТУ EN 301 549:2022, WCAG 2.1 AA', de: 'EN 301 549:2022 & WCAG 2.1 AA compliance' },
+    { slug: '/privacy', u: 'Політика конфіденційності та cookie', e: 'Privacy & Cookie Policy', du: 'Захист персональних даних (№ 2297-VI, EU GDPR)', de: 'Data protection notice under GDPR & Law No. 2297-VI' }
   ].map((p) => ({
     group: groups.services,
     badge: uk ? 'Розділ' : 'Section',

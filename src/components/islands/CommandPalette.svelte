@@ -1,6 +1,7 @@
 <script lang="ts">
   import { buildSearchEntries } from '@/lib/data/institutes';
   import type { Locale } from '@/lib/i18n/navigation';
+  import { handleTabTrap } from '@/lib/ui/focus-trap';
 
   interface Props {
     locale: Locale;
@@ -22,6 +23,7 @@
 
   let dialogEl: HTMLDialogElement | null = $state(null);
   let inputEl: HTMLInputElement | null = $state(null);
+  let lastFocused: HTMLElement | null = null;
   let query = $state('');
 
   let allEntries = $derived(
@@ -38,6 +40,7 @@
 
   function openPalette() {
     if (!dialogEl) return;
+    lastFocused = document.activeElement as HTMLElement | null;
     query = '';
     if (!dialogEl.open) dialogEl.showModal();
     requestAnimationFrame(() => inputEl?.focus());
@@ -45,6 +48,7 @@
 
   function closePalette() {
     if (dialogEl?.open) dialogEl.close();
+    requestAnimationFrame(() => lastFocused?.focus());
   }
 
   $effect(() => {
@@ -83,6 +87,7 @@
 <dialog
   bind:this={dialogEl}
   oncancel={(e) => { e.preventDefault(); closePalette(); }}
+  onkeydown={(e) => handleTabTrap(e, dialogEl)}
   onclick={(e) => { if (e.target === dialogEl) closePalette(); }}
   aria-label={ariaLabel}
   class="panel-enter rounded-xl w-[min(680px,calc(100vw-2rem))] m-auto mt-[10vh] p-0 bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--border-strong)] shadow-popover backdrop:bg-[rgba(18,14,56,0.52)] backdrop:backdrop-blur-[3px]"

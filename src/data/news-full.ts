@@ -250,7 +250,7 @@ export const EVENTS_LIST: FullEventItem[] = [
     titleEn: 'Computing & Engineering Institutes Open Day (ICSIT, ICTA, ICTE)',
     summaryUk: 'Знайомство з лабораторіями ШІ, кібербезпеки, робототехніки та правилами вступу.',
     summaryEn: 'Tour AI, cybersecurity, and robotics labs and meet faculty mentors.',
-    href: '/admissions'
+    href: '/institutes/ikni'
   }
 ];
 

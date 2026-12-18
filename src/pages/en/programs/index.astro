@@ -19,8 +19,8 @@ import ProgramCatalog from '@/components/islands/ProgramCatalog.svelte';
     italicAccent="at Lviv Polytechnic"
     lead="Search accredited Bachelor, Master, and Doctoral programs across 17 institutes by specialization, study mode, or code."
     actions={[
-      { label: 'Admissions 2027', href: '/en/admissions' },
-      { label: 'All 17 Institutes', href: '/en/institutes' }
+      { label: 'Official Catalog (directory.lpnu.ua)', href: 'https://directory.lpnu.ua', external: true },
+      { label: 'Admissions Rules (lpnu.ua)', href: 'https://lpnu.ua/pryimalna-komisiia/pravyla-pryiomu', external: true }
     ]}
   />
   <ProgramCatalog client:load locale="en" />

@@ -1,17 +1,20 @@
 ---
 import AdmissionsView from '@/components/templates/AdmissionsView.astro';
+import CompliancePageView from '@/components/templates/CompliancePageView.astro';
 import HubPageView from '@/components/templates/HubPageView.astro';
 import InstitutePageView from '@/components/templates/InstitutePageView.astro';
 import NotFoundView from '@/components/templates/NotFoundView.astro';
+import { resolveCompliancePage } from '@/data/compliance';
 import { getInstituteDetail } from '@/data/institutes-detail';
 import { resolveHubPage } from '@/data/pages';
 
 const { slug = '' } = Astro.params;
 const isAdmissions = slug === 'admissions' || slug === 'vstupnyku';
 const institute = isAdmissions ? undefined : getInstituteDetail(slug);
-const hubPage = isAdmissions || institute ? undefined : resolveHubPage(slug, 'en');
+const compliancePage = isAdmissions || institute ? undefined : resolveCompliancePage(slug);
+const hubPage = isAdmissions || institute || compliancePage ? undefined : resolveHubPage(slug, 'en');
 
-if (!isAdmissions && !institute && !hubPage) {
+if (!isAdmissions && !institute && !compliancePage && !hubPage) {
   Astro.response.status = 404;
 }
 ---
@@ -25,6 +28,8 @@ if (!isAdmissions && !institute && !hubPage) {
     canonicalPath={`/en${institute.slug}`}
     alternatePath={institute.slug}
   />
+) : compliancePage ? (
+  <CompliancePageView locale="en" page={compliancePage} />
 ) : hubPage ? (
   <HubPageView locale="en" page={hubPage} />
 ) : (

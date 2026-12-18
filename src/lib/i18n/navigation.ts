@@ -44,6 +44,7 @@ export function getPrimaryNav(locale: Locale): NavGroup[] {
       description: P(uk, 'Університет від 1816 року, Стратегія 2030, керівництво та «Книга пам’яті».', 'Heritage since 1816, Strategy 2030, governance, and Memory Book.'),
       items: [
         { label: P(uk, 'Про Університет', 'About University'), href: `${pre}/about` },
+        { label: P(uk, 'Публічна інформація', 'Public Information'), href: `${pre}/transparency` },
         { label: P(uk, 'Керівництво та Вчена рада', 'Leadership & Senate'), href: `${pre}/about#leadership` },
         { label: P(uk, 'Рейтинги ЗВО', 'University Rankings'), href: `${pre}/rankings` },
         { label: P(uk, '«Книга пам’яті»', 'Memory Book'), href: `${pre}/memory` }

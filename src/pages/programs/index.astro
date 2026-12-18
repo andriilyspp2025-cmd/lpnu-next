@@ -19,8 +19,8 @@ import ProgramCatalog from '@/components/islands/ProgramCatalog.svelte';
     italicAccent="Львівської політехніки"
     lead="Актуальний перелік спеціальностей бакалаврату, магістратури та PhD-програм у 17 навчально-наукових інститутах університету."
     actions={[
-      { label: 'Вступнику 2027', href: '/admissions' },
-      { label: 'Усі 17 інститутів', href: '/institutes' }
+      { label: 'Офіційний каталог (directory.lpnu.ua)', href: 'https://directory.lpnu.ua', external: true },
+      { label: 'Правила прийому (lpnu.ua)', href: 'https://lpnu.ua/pryimalna-komisiia/pravyla-pryiomu', external: true }
     ]}
   />
   <ProgramCatalog client:load locale="uk" />

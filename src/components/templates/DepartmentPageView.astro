@@ -77,9 +77,14 @@ const instPrograms = PROGRAMS.filter((p) => p.instituteSlug === institute.slug);
             {institute.departments.map((d) => {
               const active = d.slug === department.slug;
               const href = d.slug ? `${pre}/institutes${institute.slug}/${d.slug}` : d.officialUrl;
-              return (
-                <a href={href} class:list={['py-3.5 px-2 -mx-2 flex items-center justify-between gap-4 no-underline transition-colors group', active ? 'bg-[var(--surface-stone)] font-semibold' : 'hover:bg-[var(--surface-canvas)] font-medium']}>
-                  <span class={active ? 'text-[var(--brand-navy)]' : 'text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]'}>{uk ? d.nameUk : d.nameEn}</span>
+              return active ? (
+                <div aria-current="page" class="py-3.5 px-2 -mx-2 flex items-center justify-between gap-4 bg-[var(--surface-stone)] font-semibold">
+                  <span class="text-[var(--brand-navy)]">{uk ? d.nameUk : d.nameEn}</span>
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] shrink-0">{d.code}</span>
+                </div>
+              ) : (
+                <a href={href} class="py-3.5 px-2 -mx-2 flex items-center justify-between gap-4 no-underline transition-colors group hover:bg-[var(--surface-canvas)] font-medium">
+                  <span class="text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">{uk ? d.nameUk : d.nameEn}</span>
                   <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] shrink-0">{d.code}</span>
                 </a>
               );

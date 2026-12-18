@@ -57,6 +57,9 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         bodyUk: 'Колегіальне врядування університету здійснюють ректорат, Вчена рада, конференція трудового колективу та органи студентського самоврядування.',
         bodyEn: 'Collegial university governance unites the Rectorate, Academic Council, faculty senate, and student self-governance.',
         items: [
+          { labelUk: 'Керівництво університету (lpnu.ua)', labelEn: 'University Leadership (lpnu.ua)', href: 'https://lpnu.ua/lvivska-politekhnika/kerivnytstvo-universytetu', external: true },
+          { labelUk: 'Вчена рада університету (lpnu.ua)', labelEn: 'Academic Senate (lpnu.ua)', href: 'https://lpnu.ua/vchena-rada', external: true },
+          { labelUk: 'Публічна інформація та прозорість', labelEn: 'Public Information & Transparency', href: '/transparency' },
           { labelUk: 'Розклад Вченої ради', labelEn: 'Academic Council Schedule', href: '/events' },
           { labelUk: 'Колегія студентів', labelEn: 'Student Board', href: '/kolehiia-studentiv' }
         ]
@@ -91,7 +94,10 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         bodyEn: 'Accredited curricula aligned with European standards, integrated with the VNS portal and Scientific Library.',
         items: [
           { labelUk: 'Пошук спеціальностей і програм', labelEn: 'Interactive Program Catalog', href: '/programs' },
-          { labelUk: 'Центр підвищення кваліфікації (ІПРО)', labelEn: 'Professional Development (IPCE)', href: '/ipro' },
+          { labelUk: 'Центр підвищення кваліфікації (ІПРО)', labelEn: 'Professional Development (IPCE)', href: '/institutes/ipro' },
+          { labelUk: 'Розклад занять та екзаменів', labelEn: 'Class & Exam Timetables', href: 'https://lpnu.ua/rozklad-zaniat-ta-ekzameniv', external: true },
+          { labelUk: 'Графіки навчального процесу', labelEn: 'Academic Calendar', href: 'https://lpnu.ua/hrafiky-navchalnoho-protsesu', external: true },
+          { labelUk: 'Внутрішні стандарти якості', labelEn: 'Internal Quality Standards', href: 'https://lpnu.ua/vnutrishni-standarty', external: true },
           { labelUk: 'Каталог програм (directory.lpnu.ua)', labelEn: 'Official Directory Subdomain', href: 'https://directory.lpnu.ua', external: true }
         ]
       }
@@ -115,8 +121,12 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         bodyEn: 'Essential academic portals, digital library resources, and campus wellness support centers.',
         items: [
           { labelUk: 'Електронний кабінет (student.lpnu.ua)', labelEn: 'Student Portal', href: 'https://student.lpnu.ua', external: true },
+          { labelUk: 'Віртуальне навчальне середовище (ВНС)', labelEn: 'Virtual Learning Environment (VNS)', href: 'https://vns.lpnu.ua', external: true },
+          { labelUk: 'Розклад занять та екзаменів', labelEn: 'Timetables & Exam Schedules', href: 'https://lpnu.ua/rozklad-zaniat-ta-ekzameniv', external: true },
           { labelUk: 'Науково-технічна бібліотека', labelEn: 'Scientific Library', href: 'https://library.lpnu.ua', external: true },
+          { labelUk: 'Положення про стипендії', labelEn: 'Scholarship Regulations', href: 'https://lpnu.ua/polozhennia-pro-stypendialne-zabezpechennia', external: true },
           { labelUk: 'Колегія студентів', labelEn: 'Student Board', href: '/kolehiia-studentiv' },
+          { labelUk: 'Профком студентів та аспірантів', labelEn: 'Student & Postgraduate Union', href: '/profkom-studentiv-i-aspirantiv' },
           { labelUk: 'Психологічна служба', labelEn: 'Psychological Service', href: '/ps' },
           { labelUk: 'Інклюзивний освітній центр', labelEn: 'Inclusive Education Center', href: '/inkliuzyvnyi-osvitnii-tsentr' }
         ]
@@ -141,6 +151,9 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         bodyEn: 'Access repository indexing, Academic Council calendars, Erasmus+ mobility, and the Staff Trade Union.',
         items: [
           { labelUk: 'Електронний архів ENA', labelEn: 'Electronic Archive ENA', href: 'https://ena.lpnu.ua', external: true },
+          { labelUk: 'Віртуальне навчальне середовище (ВНС)', labelEn: 'Virtual Learning Environment (VNS)', href: 'https://vns.lpnu.ua', external: true },
+          { labelUk: 'Нормативні документи університету', labelEn: 'University Regulatory Documents', href: 'https://lpnu.ua/documents', external: true },
+          { labelUk: 'Публічна інформація та прозорість', labelEn: 'Public Information & Transparency', href: '/transparency' },
           { labelUk: 'Гранти та проєкти Erasmus+', labelEn: 'Erasmus+ & Horizon Projects', href: '/projects' },
           { labelUk: 'Профспілка працівників', labelEn: 'Staff Trade Union', href: '/profspilka-pratsivnykiv' }
         ]
@@ -154,7 +167,7 @@ const CORE_HUBS: Record<string, HubPageDef> = {
     leadUk: 'Понад 200 років спільноти інженерів, архітекторів, підприємців і дослідників у різних країнах світу.',
     leadEn: 'Connecting generations of engineers, architects, founders, and scholars across the globe.',
     actions: [
-      { labelUk: 'Асоціація випускників', labelEn: 'Alumni Association', hrefUk: '/asotsiatsiia-vypusknykiv', hrefEn: '/en/alumni' },
+      { labelUk: 'Асоціація випускників', labelEn: 'Alumni Association', hrefUk: '/asotsiatsiia-vypusknykiv', hrefEn: '/en/alumni-association' },
       { labelUk: 'Спільнота і пам’ять', labelEn: 'Community & Memory', hrefUk: '/memory', hrefEn: '/en/memory' }
     ],
     sections: [
@@ -165,7 +178,8 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         bodyEn: 'Support student innovation at Tech Startup School, endowed scholarships, and industry partnerships.',
         items: [
           { labelUk: 'Tech Startup School · SID City', labelEn: 'Tech Startup School · SID City', href: '/projects#sid-city' },
-          { labelUk: 'Усі 17 інститутів', labelEn: 'Explore 17 Institutes', href: '/institutes' }
+          { labelUk: 'Усі 17 інститутів', labelEn: 'Explore 17 Institutes', href: '/institutes' },
+          { labelUk: 'Благодійник року та партнерство', labelEn: 'University Benefactors & Philanthropy', href: 'https://lpnu.ua/blahodiinyk-roku', external: true }
         ]
       }
     ]
@@ -195,6 +209,9 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         items: [
           { labelUk: 'Програми аспірантури (PhD)', labelEn: 'PhD Degree Programs', href: '/programs' },
           { labelUk: 'Товариство молодих вчених (НТСА)', labelEn: 'Young Researchers Society', href: '/ntsa' },
+          { labelUk: 'Каталог наукових розробок', labelEn: 'Scientific Developments Directory', href: 'https://lpnu.ua/scientific-developments-directory', external: true },
+          { labelUk: 'Каталог дослідницького обладнання', labelEn: 'Research Equipment Directory', href: 'https://lpnu.ua/nauka/kataloh-doslidnytskoho-obladnannia-universytetu', external: true },
+          { labelUk: 'Спеціалізовані вчені ради', labelEn: 'Dissertation Councils', href: 'https://lpnu.ua/spetsrady', external: true },
           { labelUk: 'Гранти та інноваційні проєкти', labelEn: 'Grants & SID City', href: '/projects' }
         ]
       }
@@ -215,7 +232,9 @@ const CORE_HUBS: Record<string, HubPageDef> = {
         bodyEn: 'LPNU participates in 12 active Erasmus+ Capacity Building projects covering AI curricula, smart grids, and sustainable reconstruction.',
         items: [
           { labelUk: 'Виступ в Європарламенті щодо відбудови', labelEn: 'European Parliament Recovery Vision', href: '/news/europarliament-recovery-vision' },
-          { labelUk: 'Наукові дослідження', labelEn: 'Research & Labs', href: '/science' }
+          { labelUk: 'Проєктний офіс Львівської політехніки', labelEn: 'LPNU Project Office', href: 'https://lpnu.ua/proiektnyi-ofis', external: true },
+          { labelUk: 'Міжнародний офіс та Erasmus+', labelEn: 'International Office & Erasmus+', href: 'https://lpnu.ua/mizhnarodnyi-ofis', external: true },
+          { labelUk: 'Реєстр активних проєктів на lpnu.ua', labelEn: 'Active Projects Registry (lpnu.ua)', href: 'https://lpnu.ua/projects', external: true }
         ]
       },
       {

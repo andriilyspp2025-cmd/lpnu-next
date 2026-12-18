@@ -36,6 +36,7 @@ export interface UiDictionary {
   contactsTitle: string;
   ngos: NavLinkItem[];
   contacts: NavLinkItem[];
+  legalLinks: NavLinkItem[];
   photoCredit: string;
   copyright: string;
 }
@@ -95,6 +96,12 @@ const DICT: Record<Locale, UiDictionary> = {
       { label: 'YouTube (@lpnu_official)', href: 'https://www.youtube.com/@lpnu_official', external: true },
       { label: 'Політика безпеки (security.txt)', href: '/.well-known/security.txt' }
     ],
+    legalLinks: [
+      { label: 'Заява про доступність', href: '/accessibility' },
+      { label: 'Публічна інформація', href: '/transparency' },
+      { label: 'Політика конфіденційності', href: '/privacy' },
+      { label: 'Карта сайту', href: '/sitemap.xml' }
+    ],
     photoCredit: 'Фото: НУ «Львівська політехніка» та Wikimedia Commons',
     copyright: '© Національний університет «Львівська політехніка»'
   },
@@ -138,7 +145,7 @@ const DICT: Record<Locale, UiDictionary> = {
       { label: 'Student Board', href: '/en/student-board' },
       { label: 'Scientific Society of Students & Young Researchers', href: '/en/ntsa' },
       { label: 'Student & Postgraduate Union', href: '/en/student-union' },
-      { label: 'Alumni Association', href: '/en/alumni' },
+      { label: 'Alumni Association', href: '/en/alumni-association' },
       { label: 'Shevchenko Scientific Society', href: 'https://ntsh.org/', external: true },
       { label: 'BEST-Lviv', href: 'https://best-lviv.org.ua/', external: true }
     ],
@@ -151,6 +158,12 @@ const DICT: Record<Locale, UiDictionary> = {
       { label: 'Psychological Support Service', href: '/en/psychological-service' },
       { label: 'YouTube (@lpnu_official)', href: 'https://www.youtube.com/@lpnu_official', external: true },
       { label: 'Security Policy (security.txt)', href: '/.well-known/security.txt' }
+    ],
+    legalLinks: [
+      { label: 'Accessibility Statement', href: '/en/accessibility' },
+      { label: 'Public Information', href: '/en/transparency' },
+      { label: 'Privacy & Cookies', href: '/en/privacy' },
+      { label: 'Sitemap', href: '/sitemap.xml' }
     ],
     photoCredit: 'Photography: Lviv Polytechnic & Wikimedia Commons',
     copyright: '© Lviv Polytechnic National University'

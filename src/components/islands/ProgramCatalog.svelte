@@ -60,6 +60,7 @@
 </script>
 
 <section class="bg-[var(--surface-card)] py-12 sm:py-16">
+  <h2 class="sr-only">{uk ? 'Список освітніх програм' : 'Degree Programs List'}</h2>
   <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-6">
     <div class="grid md:grid-cols-[1fr_240px_180px] gap-3">
       <input
@@ -83,7 +84,7 @@
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)]">
-      <div class="relative flex flex-nowrap overflow-x-auto gap-6 [scrollbar-width:none]" role="tablist">
+      <div class="relative flex flex-nowrap overflow-x-auto gap-6 [scrollbar-width:none]" role="tablist" aria-label={uk ? 'Рівень освіти' : 'Degree level'}>
         {#each degreeTabs as t}
           <button
             bind:this={tabEls[t.id]}

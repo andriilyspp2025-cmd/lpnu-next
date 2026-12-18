@@ -11,6 +11,7 @@
   let resetArmed = $state(false);
   let prefs = $state<A11yPrefs>(defaultA11yPrefs());
   let wrapper: HTMLDivElement | null = $state(null);
+  let triggerBtn: HTMLButtonElement | null = $state(null);
   let copy = $derived(getA11yCopy(locale));
   let isModified = $derived(hasActiveA11yPrefs(prefs));
 
@@ -21,16 +22,18 @@
     return () => window.removeEventListener('lpnu-a11y-changed', sync);
   });
 
+  function closePopover(restoreFocus = false) {
+    open = false;
+    if (restoreFocus) requestAnimationFrame(() => triggerBtn?.focus());
+  }
+
   $effect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open = false; };
-    const onClick = (e: MouseEvent) => { if (wrapper && !wrapper.contains(e.target as Node)) open = false; };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closePopover(true); };
+    const onClick = (e: MouseEvent) => { if (wrapper && !wrapper.contains(e.target as Node)) closePopover(false); };
     window.addEventListener('keydown', onKey);
     document.addEventListener('click', onClick);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.removeEventListener('click', onClick);
-    };
+    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); };
   });
 
   function updatePrefs(next: A11yPrefs, ev: MouseEvent | null = null, withReveal = false) {
@@ -66,6 +69,7 @@
 
 <div bind:this={wrapper} class="relative inline-flex" role="region" aria-label={copy.regionLabel}>
   <button
+    bind:this={triggerBtn}
     type="button"
     onclick={() => (open = !open)}
     aria-expanded={open}
@@ -85,7 +89,7 @@
     <div id="lpnu-a11y-popover" class="panel-enter fixed sm:absolute right-4 sm:right-0 top-[76px] sm:top-[calc(100%+10px)] w-[min(25rem,calc(100vw-2rem))] max-h-[80dvh] overflow-y-auto z-50 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] p-4 sm:p-5 shadow-popover">
       <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[var(--border-hairline)]">
         <span class="font-display text-[1rem] font-semibold text-[var(--ink-primary)]">{copy.title}</span>
-        <button type="button" onclick={() => (open = false)} aria-label={copy.closeLabel} class="w-9 h-9 rounded-full inline-flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--surface-stone)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors">
+        <button type="button" onclick={() => closePopover(true)} aria-label={copy.closeLabel} class="w-9 h-9 rounded-full inline-flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--surface-stone)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
         </button>
       </div>

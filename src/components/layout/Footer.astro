@@ -75,7 +75,15 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
       </div>
     </div>
 
-    <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-inverse-muted)]">
+    <div class="pt-6 border-b border-[var(--border-obsidian)] pb-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+      {ui.legalLinks.map((item) => (
+        <a href={item.href} class="text-[var(--ink-inverse-muted)] hover:text-[var(--brand-brass)] no-underline hover:underline transition-colors">
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="pt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-inverse-muted)]">
       <span>{ui.copyright}</span>
       <a href="/images/CREDITS.md" class="text-[var(--ink-inverse)] no-underline hover:text-[var(--brand-brass)] hover:underline">{ui.photoCredit}</a>
     </div>

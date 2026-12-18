@@ -62,9 +62,16 @@ const localizeHref = (h: string, ext?: boolean) => (ext || !h.startsWith('/') ? 
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 class="py-4 px-2 -mx-2 flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] transition-colors group"
               >
-                <span class="text-[1rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">
-                  {uk ? item.labelUk : item.labelEn}
-                </span>
+                <div class="min-w-0">
+                  <span class="block text-[1rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">
+                    {uk ? item.labelUk : item.labelEn}
+                  </span>
+                  {(item.descUk || item.descEn) && (
+                    <span class="block text-[0.875rem] text-[var(--ink-secondary)] mt-0.5">
+                      {uk ? item.descUk : item.descEn}
+                    </span>
+                  )}
+                </div>
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
                   {item.external ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
                 </svg>

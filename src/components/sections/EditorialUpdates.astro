@@ -89,21 +89,29 @@ const heritageLinks = getHeritageLinks(locale);
           </a>
         </div>
         <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-          {events.map((ev) => (
-            <a href={ev.href} class="flex items-center gap-5 py-4 no-underline group hover:bg-[var(--surface-card)] px-2 -mx-2 transition-colors">
-              <div class="w-16 shrink-0 border-r border-[var(--border-hairline)] pr-4 text-left">
-                <div class="font-display text-2xl font-medium text-[var(--brand-navy)] leading-none tabular-nums">{ev.day}</div>
-                <div class="text-[0.8125rem] font-medium text-[var(--ink-secondary)] mt-1">{ev.month}</div>
-              </div>
-              <div class="min-w-0 flex-1">
-                <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{ev.category}</span>
-                <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] group-hover:underline leading-snug mt-0.5">{ev.title}</div>
-              </div>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
-          ))}
+          {events.map((ev) => {
+            const isExt = ev.href.startsWith('http');
+            return (
+              <a
+                href={ev.href}
+                target={isExt ? '_blank' : undefined}
+                rel={isExt ? 'noopener noreferrer' : undefined}
+                class="flex items-center gap-5 py-4 no-underline group hover:bg-[var(--surface-card)] px-2 -mx-2 transition-colors"
+              >
+                <div class="w-16 shrink-0 border-r border-[var(--border-hairline)] pr-4 text-left">
+                  <div class="font-display text-2xl font-medium text-[var(--brand-navy)] leading-none tabular-nums">{ev.day}</div>
+                  <div class="text-[0.8125rem] font-medium text-[var(--ink-secondary)] mt-1">{ev.month}</div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{ev.category}</span>
+                  <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] group-hover:underline leading-snug mt-0.5">{ev.title}</div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
+                  {isExt ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+                </svg>
+              </a>
+            );
+          })}
         </div>
       </div>
 

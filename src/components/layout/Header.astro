@@ -87,32 +87,38 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
             locale === 'en' ? 'translate-x-full' : 'translate-x-0'
           ]}
         ></span>
-        <a
-          href={ukHref}
-          hreflang="uk"
-          aria-current={locale === 'uk' ? 'page' : undefined}
-          class:list={[
-            'relative z-10 col-start-1 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] no-underline transition-colors',
-            locale === 'uk'
-              ? 'lang-slider-active font-semibold text-[var(--brand-navy)]'
-              : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-          ]}
-        >
-          UK
-        </a>
-        <a
-          href={enHref}
-          hreflang="en"
-          aria-current={locale === 'en' ? 'page' : undefined}
-          class:list={[
-            'relative z-10 col-start-2 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] no-underline transition-colors',
-            locale === 'en'
-              ? 'lang-slider-active font-semibold text-[var(--brand-navy)]'
-              : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-          ]}
-        >
-          EN
-        </a>
+        {locale === 'uk' ? (
+          <span
+            aria-current="page"
+            class="relative z-10 col-start-1 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] lang-slider-active font-semibold text-[var(--brand-navy)] select-none"
+          >
+            UK
+          </span>
+        ) : (
+          <a
+            href={ukHref}
+            hreflang="uk"
+            class="relative z-10 col-start-1 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline transition-colors"
+          >
+            UK
+          </a>
+        )}
+        {locale === 'en' ? (
+          <span
+            aria-current="page"
+            class="relative z-10 col-start-2 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] lang-slider-active font-semibold text-[var(--brand-navy)] select-none"
+          >
+            EN
+          </span>
+        ) : (
+          <a
+            href={enHref}
+            hreflang="en"
+            class="relative z-10 col-start-2 row-start-1 px-3 min-h-[34px] rounded-full inline-flex items-center justify-center text-[0.8125rem] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline transition-colors"
+          >
+            EN
+          </a>
+        )}
       </div>
 
       <AccessibilityPopover client:load locale={locale} />
