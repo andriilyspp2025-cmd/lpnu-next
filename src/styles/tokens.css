@@ -41,10 +41,11 @@
   --border-strong: #c5c2b4;
   --border-obsidian: rgba(246, 245, 240, 0.18);
 
-  /* Typography Stacks (local @fontsource-variable hooks + crisp fallbacks) */
-  --font-display: 'Manrope Variable', 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Literata Variable', 'Literata', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* Typography Stacks (local @fontsource hooks + crisp fallbacks) */
+  --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   /* Fluid Type Scale */
   --text-hero: clamp(2.25rem, 4.4vw, 4.2rem);

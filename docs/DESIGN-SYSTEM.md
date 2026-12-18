@@ -17,6 +17,7 @@ Inspired by Julian Zachariewicz's Neo-Renaissance Main Building (warm architectu
 
 ### 1.2. Anti-Slop Ban List (Non-Negotiable)
 
+- **Forbid** AI-generated imagery of university buildings, campus, students, or staff; use authentic open-licensed (`Wikimedia Commons`) or official LPNU media-bank photographs attributed in `design/assets/CREDITS.md`.
 - **Forbid** neon gradients, dark-purple glassmorphism cards, or floating WebGL blobs obscuring text.
 - **Forbid** generic 3-card pastel SaaS icon grids or drop-shadow clutter (`1px` structural hairlines replace heavy shadows).
 - **Forbid** scroll-jacking, parallax lag, or layout shifts (`CLS = 0`).
@@ -25,15 +26,16 @@ Inspired by Julian Zachariewicz's Neo-Renaissance Main Building (warm architectu
 
 ---
 
-## 2. Three-Voice Typography System
+## 2. Four-Voice Designer Typography System
 
-Load **local variable fonts ONLY** (`@fontsource-variable/*`); zero external Google Fonts requests.
+Load **local fonts ONLY** (`@fontsource-variable/unbounded`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-serif`, `@fontsource/ibm-plex-mono`); zero external Google Fonts requests.
 
 | Voice | Font Family | Role & Usage | Key Styling |
 |---|---|---|---|
-| **Architectural Display & UI** | `Manrope Variable` | Headlines, nav, buttons, body prose | Display `letter-spacing: -0.035em`, tight `line-height: 1.04`, crisp Cyrillic geometry |
-| **Editorial Heritage Serif** | `Literata Variable` | `1816` prestige accents, `"З ректорського столу"`, `"Книга пам'яті"`, quotes | Optical sizing, warm academic gravitas |
-| **Precision Technical Mono** | `JetBrains Mono Variable` | Indices (`01 / ІКНІ`), codes (`F2 / 121`), NMT scores, `49.8355° N 24.0144° E`, `Ctrl+K`, `12 ms` | Tabular numerals (`font-variant-numeric: tabular-nums`) |
+| **Architectural Display** | `Unbounded Variable` | Hero `<h1>`, section `<h2>`, KPI numerals, event date stamps | Ukrainian-co-designed geometric display, `letter-spacing: -0.03em`, `line-height: 1.06` |
+| **Swiss UI & Body** | `IBM Plex Sans` | Navigation, buttons, tables, body prose | Crisp technical legibility, balanced Cyrillic metrics |
+| **Editorial Heritage Serif** | `IBM Plex Serif` | `1816` prestige accents, `"З ректорського столу"`, `"Книга пам'яті"`, quotes | Warm academic gravitas |
+| **Precision Technical Mono** | `IBM Plex Mono` | Indices (`01 / ІКНІ`), codes (`F2 / 121`), NMT scores, `49.8355° N 24.0144° E`, `Ctrl+K`, `12 ms` | Tabular numerals (`font-variant-numeric: tabular-nums`) |
 
 ### Fluid Scale (`clamp()`)
 
@@ -78,10 +80,10 @@ Load **local variable fonts ONLY** (`@fontsource-variable/*`); zero external Goo
 
 - **Master Curve:** `--ease-arch: cubic-bezier(0.22, 1, 0.36, 1)` (decisive architectural deceleration; zero cartoon overshoot).
 - **7 Purposeful Dynamic Interactions & Photography Rules:**
-  1. **Photography Art Direction:** 16:9 full-bleed & editorial cards with masked hover zoom (`scale(1.04)` over `620ms` `--ease-arch`) and soft directional dark-indigo hero scrim (`>= 7:1` text contrast); zero text-highlight markers over faces.
+  1. **Photography Art Direction:** Steady monumental Main Building photo in Hero (`>= 7:1` scrim contrast, zero distracting background image flashing); 16:9 editorial cards with masked hover zoom (`scale(1.04)` over `620ms` `--ease-arch`); zero text-highlight markers over faces.
   2. **Scroll-Reveal Stagger (`IntersectionObserver`):** Subtle `16px` rise + fade (`is-visible`) on editorial cards and KPI count-up strip.
   3. **Hairline Draw:** Section dividers animate `scaleX(0 -> 1)` along `--ease-arch`.
-  4. **Hero 3-Slide Spotlight Switcher:** Interactive architectural/editorial switcher with animated progress rule and Pause/Play control.
+  4. **Solid Architectural Spotlight Card:** Crisp solid card (`var(--surface-card)` + top indigo accent) with manual interactive tabs (`01 Вступ`, `02 Наука`, `03 THE #3`)—no translucent glass blur.
   5. **Tactile Index Rows:** 17-institute table rows shift indigo accent rule + mono index on hover.
   6. **Full-Width Architectural Curtain Mega-Menu:** Non-freezing grid overlay revealing multi-column hubs + direct parent links.
   7. **`Ctrl+K` Instant Command Search & Pausable Gallery Ribbon:** Instant client/Meilisearch filtering + infinite partner marquee (`Tech Startup School`, `Tech Business School`, `SID City`, `ISO 9001:2015`, `Erasmus+`) with Pause/Resume toggle.

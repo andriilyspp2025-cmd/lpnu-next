@@ -37,7 +37,7 @@ Full command reference: `docs/CONTEXT-PROTOCOL.md`.
 
 - **Astro 5** (`output: 'server'`, `@astrojs/node`, TS `strict: true`): All static/content layouts and pages in `.astro` (Zero-JS default).
 - **Svelte 5** (`@astrojs/svelte`): Interactive islands ONLY (`InstantSearch`, `ProgramFinder`, `NmtCalculator`, `MegaMenu`, `AccessibilityBar`, `CampusMap`). Use **Svelte 5 Runes ONLY** (`$state`, `$derived`, `$effect`, `$props`); forbid `export let` and `$:`.
-- **Tailwind CSS v4 + Design Tokens:** Define palette (`#2e3192`, `#0076A8`) and a11y states (`[data-contrast="high"]`, `[data-font-scale="125|150"]`) in `src/styles/tokens.css`. Bundle local variable fonts ONLY (`@fontsource-variable/manrope`, `@fontsource-variable/literata`, `@fontsource-variable/jetbrains-mono`); forbid external Google Fonts. Follow `docs/DESIGN-SYSTEM.md` (Neo-Academic Architectural Precision—zero generic AI-slop UI).
+- **Tailwind CSS v4 + Design Tokens:** Define palette (`#2e3192`, `#0076A8`) and a11y states (`[data-contrast="high"]`, `[data-font-scale="125|150"]`) in `src/styles/tokens.css`. Bundle local fonts ONLY (`@fontsource-variable/unbounded`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-serif`, `@fontsource/ibm-plex-mono`); forbid external Google Fonts. Follow `docs/DESIGN-SYSTEM.md` (Neo-Academic Architectural Precision—zero generic AI-slop UI).
 - **CMS Adapter (`src/lib/cms/`):** Forbid hardcoded content arrays in components. Fetch all data via typed `CmsProvider` (`adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), switched via `CMS_PROVIDER`.
 - **Search (`Meilisearch`):** Route all search/filtering via `src/lib/search/meili.ts` (`< 20 ms`, UK/EN typo-tolerant, faceted).
 
@@ -55,7 +55,7 @@ Full command reference: `docs/CONTEXT-PROTOCOL.md`.
 
 - **Headings & Landmarks:** Exactly 1 `<h1>` inside `<main>` (never on header logo); 0 empty headings; no skipped levels; `<header>`, `<nav aria-label>`, `<main id="main-content">`, `<footer>`, focus-visible skip link.
 - **Mobile (`390×844`):** `0px` horizontal overflow; tap targets `>= 44×44px` (target `48px`); **forbid** `maximum-scale=1` or `user-scalable=no` in viewport meta.
-- **Media & Links:** Contextual `alt` (forbid boilerplate), explicit `width`/`height`, `AVIF`/`WebP`, `loading="lazy"` below fold (`fetchpriority="high"` on LCP hero). Add `rel="noopener noreferrer"` to all `target="_blank"` links.
+- **Media & Links:** Authentic open-source (`Wikimedia Commons`) or official LPNU media-bank photography ONLY with attribution in `CREDITS.md` (**forbid AI-generated photos** of LPNU buildings, campus, students, or staff). Contextual `alt` (forbid boilerplate), explicit `width`/`height`, `AVIF`/`WebP`, `loading="lazy"` below fold (`fetchpriority="high"` on LCP hero). Add `rel="noopener noreferrer"` to all `target="_blank"` links.
 
 ---
 
