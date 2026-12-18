@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
+---
+
+<BaseLayout
+  locale="uk"
+  title="17 навчально-наукових інститутів | Львівська політехніка"
+  description="Повний каталог усіх 17 навчально-наукових інститутів Національного університету «Львівська політехніка»: кафедри, програми, контакти деканатів."
+  canonicalPath="/institutes"
+  alternatePath="/en/institutes"
+  breadcrumbs={[{ label: 'Інститути' }]}
+>
+  <PageHero
+    variant="navy"
+    eyebrow="Структура університету"
+    title="Навчально-наукові"
+    italicAccent="інститути"
+    lead="17 автономних академічних та дослідницьких інститутів Львівської політехніки, що охоплюють комп’ютерні науки, архітектуру, енергетику, інженерію та суспільні науки."
+    actions={[
+      { label: 'Каталог програм', href: '/programs' },
+      { label: 'Структура університету (lpnu.ua)', href: 'https://lpnu.ua/systema-upravlinnia-iakistiu/struktura-universytetu', external: true }
+    ]}
+  />
+  <InstituteIndex client:load locale="uk" showSearch={true} useDirectoryUrls={true} />
+</BaseLayout>

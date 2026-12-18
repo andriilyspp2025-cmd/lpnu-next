@@ -8,22 +8,28 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = getUi(locale);
+const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/images/nulp-logo-eng-white.svg';
 ---
 
 <footer class="bg-[var(--surface-obsidian)] text-[var(--ink-inverse)] pt-14 pb-8 border-t border-[var(--border-obsidian)]">
   <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
     <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr_1.1fr] gap-10 pb-10 border-b border-[var(--border-obsidian)]">
       <div>
-        <h2 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-inverse-muted)] m-0 mb-4">{ui.siteName}</h2>
+        <div class="flex items-center gap-4 mb-5">
+          <img src={whiteLogoSrc} alt="" width="60" height="57" class="h-14 w-auto shrink-0" />
+          <h2 class="font-display text-sm sm:text-base font-semibold text-[var(--ink-inverse)] leading-snug m-0">
+            {ui.siteName}
+          </h2>
+        </div>
         <p class="text-[var(--ink-inverse-muted)] text-sm m-0 mb-4 leading-relaxed">
           {ui.address}<br />
           {ui.dispatcher}
         </p>
-        <p class="font-mono-tech text-xs text-[var(--ink-inverse-muted)] m-0">ISO 9001:2015 · ERASMUS+ · WCAG 2.1 AA</p>
+        <p class="text-xs text-[var(--ink-inverse-muted)] m-0">ISO 9001:2015 · Erasmus+ · WCAG 2.1 AA</p>
       </div>
 
       <div>
-        <h2 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-inverse-muted)] m-0 mb-4">{ui.ngosTitle}</h2>
+        <h2 class="font-display text-sm font-semibold text-[var(--ink-inverse)] m-0 mb-4">{ui.ngosTitle}</h2>
         <ul class="list-none m-0 p-0 grid gap-1.5">
           {ui.ngos.map((item) => (
             <li>
@@ -31,10 +37,14 @@ const ui = getUi(locale);
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="text-sm text-[var(--ink-inverse)] no-underline hover:underline inline-flex items-center gap-1 py-0.5"
+                class="text-sm text-[var(--ink-inverse-muted)] hover:text-[var(--brand-brass)] no-underline hover:underline inline-flex items-center gap-1.5 py-0.5 transition-colors"
               >
                 <span>{item.label}</span>
-                {item.external && <span aria-hidden="true">↗</span>}
+                {item.external && (
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 11 11 5M6 5h5v5" />
+                  </svg>
+                )}
               </a>
             </li>
           ))}
@@ -42,7 +52,7 @@ const ui = getUi(locale);
       </div>
 
       <div>
-        <h2 class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-inverse-muted)] m-0 mb-4">{ui.contactsTitle}</h2>
+        <h2 class="font-display text-sm font-semibold text-[var(--ink-inverse)] m-0 mb-4">{ui.contactsTitle}</h2>
         <ul class="list-none m-0 p-0 grid gap-1.5">
           {ui.contacts.map((item) => (
             <li>
@@ -50,10 +60,14 @@ const ui = getUi(locale);
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="text-sm text-[var(--ink-inverse)] no-underline hover:underline inline-flex items-center gap-1 py-0.5"
+                class="text-sm text-[var(--ink-inverse-muted)] hover:text-[var(--brand-brass)] no-underline hover:underline inline-flex items-center gap-1.5 py-0.5 transition-colors"
               >
                 <span>{item.label}</span>
-                {item.external && <span aria-hidden="true">↗</span>}
+                {item.external && (
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 11 11 5M6 5h5v5" />
+                  </svg>
+                )}
               </a>
             </li>
           ))}
@@ -61,9 +75,17 @@ const ui = getUi(locale);
       </div>
     </div>
 
-    <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-inverse-muted)]">
+    <div class="pt-6 border-b border-[var(--border-obsidian)] pb-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+      {ui.legalLinks.map((item) => (
+        <a href={item.href} class="text-[var(--ink-inverse-muted)] hover:text-[var(--brand-brass)] no-underline hover:underline transition-colors">
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="pt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-inverse-muted)]">
       <span>{ui.copyright}</span>
-      <a href="/images/CREDITS.md" class="font-mono-tech text-[var(--ink-inverse)] no-underline hover:underline">{ui.photoCredit}</a>
+      <a href="/images/CREDITS.md" class="text-[var(--ink-inverse)] no-underline hover:text-[var(--brand-brass)] hover:underline">{ui.photoCredit}</a>
     </div>
   </div>
 </footer>

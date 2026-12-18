@@ -4,6 +4,26 @@ Target workspace: `d:\project\lpnu-next`. Goal: preserve **100% feature and URL 
 
 ---
 
+## 0. Current Inventory Snapshot (2026-12-18, `feat/phase-1-foundation` @ `3d77f85`)
+
+| Phase | Completion | Implemented | Remaining |
+|---|---:|---|---|
+| **Phase 1: Foundation & Layout** | **~98%** | `Astro 5` + `Svelte 5` + `Tailwind v4`, `tokens.css`, `global.css`, `BaseLayout`, `Header`, `Footer`, `MegaMenu`, `AccessibilityPopover`, `src/middleware.ts`, `security.txt`, `Caddyfile`, `docker-compose.yml` | Add `external: true` (`target="_blank"`) for `security.txt` in Footer/Privacy; prune unused `@fontsource` fonts from `package.json` |
+| **Phase 2: Schema, CMS & Data** | **~65%** | Typed TS data (`institutes-detail.ts`, `departments-meta.ts`, `programs.ts`, `nmt-coefficients.ts`, `news-full.ts`, `pages*.ts`, `compliance.ts`), 15 SVG emblems, full `uk`/`en` parity | Add `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), campus buildings/FAQ datasets, tuition/quota fields |
+| **Phase 3: Pages & Islands** | **~85%** | `/` + `/en`, 17 institutes, 125 departments, `/programs`, `/admissions` + NMT calculator, `/news`, `/events`, `/rankings`, `/about`, `/memory`, 9 orgs, `/accessibility`, `/transparency`, `/privacy`, `/404` | `CampusMap.svelte`, sortable `RankingsTable.svelte`, admissions HTML `FAQ` accordion, 12 Erasmus+ project grid, `AVIF`/`WebP` optimization |
+| **Phase 4: Search, SEO, GEO & RAG** | **~35%** | `CommandPalette.svelte` (`Ctrl+K`), `robots.txt`, dynamic `sitemap.xml.ts` (350 URLs), `canonical`, `hreflang`, `og:*`, zero link loops (`audit-links.mjs`) | Lazy search payload / `Meilisearch` (`meili.ts`, `index-meili.ts`, `/search`), `src/lib/seo/schema.ts` (`JSON-LD` + `twitter:card`), `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json` |
+| **Phase 5: E2E, Cloud Run & Demo** | **~20%** | `scripts/audit-links.mjs` (350 routes, 58 live `lpnu.ua` checks), `impeccable detect`, `astro check`, manual browser QA | `tests/e2e/` (`Playwright` + `@axe-core/playwright`), CI workflow, Lighthouse `>= 95/100`, Cloud Run `Dockerfile` + `.dockerignore` + `/api/health`, live pitch demo |
+| **Phase 6: Live CMS & Cutover** | **0%** | — | VPN `Drupal 11 JSON:API` / `Payload CMS 3` + `PostgreSQL 17`, `33,507` URL migration + `301` map, webhooks, Cloudflare Strangler Fig |
+
+### Branch Transition & Execution Order
+1. **Pre-merge polish (`feat/phase-1-foundation`):** set `external: true` on `security.txt`, prune unused fonts -> PR to `dev` -> PR to `main`.
+2. **`feat/phase-2-cms-adapter`:** introduce `src/lib/cms/` (`CmsProvider`, `local.ts`, `drupal11.ts`, `payload.ts`) + campus/FAQ datasets.
+3. **`feat/phase-3-campus-map-polish`:** build `CampusMap.svelte`, sortable rankings, FAQ accordion, Erasmus+ grid, `AVIF`/`WebP`.
+4. **`feat/phase-4-seo-geo-search`:** add `schema.ts` (`JSON-LD`, `twitter:card`), `/llms.txt`, `/api/v1/rag-feed.json`, `Meilisearch`, lazy search payload (`institutes.js` trim).
+5. **`feat/phase-5-e2e-cloudrun`:** add `Playwright` + `@axe-core/playwright`, GitHub Actions, Cloud Run `Dockerfile` + `/api/health`, Lighthouse gate, live demo.
+
+---
+
 ## 1. Feature Parity Matrix (100% Retention + Upgrades)
 
 | # | Domain | Retained Capabilities & Verbatim Entities | `lpnu-next` Upgrades |
@@ -35,26 +55,26 @@ flowchart LR
 
 ## 3. Execution Phases & Definitions of Done
 
-### Phase 1 (Week 1) — Foundation, Design System & Accessible Layout
-- **Stack:** `astro@5`, `@astrojs/svelte`, `@astrojs/node`, `svelte@5`, `tailwindcss@4`, `@fontsource/inter`, `@fontsource/roboto`, TS `strict`.
-- **Files:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `docker-compose.yml`, `Caddyfile` (`HSTS`, `CSP`, `Referrer-Policy`, `Permissions-Policy`, `/.well-known/security.txt`), `src/styles/tokens.css`, `src/layouts/BaseLayout.astro`, `src/components/layout/{EcosystemBar,Header,Breadcrumbs,Footer}.astro`, `src/components/islands/{MegaMenu,AccessibilityBar}.svelte`.
-- **DoD:** Clean `npm run check` & `build`; `0px` mobile overflow (`390×844`); tap targets `>= 48px`; working contrast/font-scale controls.
+### Phase 1 (Week 1) — Foundation, Design System & Accessible Layout (~98% Done)
+- **Stack:** `astro@5`, `@astrojs/svelte`, `@astrojs/node`, `svelte@5`, `tailwindcss@4`, `@fontsource-variable/inter-tight`, `@fontsource/cormorant-garamond`, `@fontsource/ibm-plex-mono`, TS `strict`.
+- **Files:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `docker-compose.yml`, `Caddyfile`, `src/middleware.ts`, `public/.well-known/security.txt`, `src/styles/{tokens,global}.css`, `src/layouts/BaseLayout.astro`, `src/components/layout/{Header,Breadcrumbs,Footer}.astro`, `src/components/islands/{MegaMenu,AccessibilityPopover}.svelte`.
+- **Status:** `[x]` Build, `0px` mobile overflow, `A/A+/A++` (`100%/150%/200%`), High Contrast, focus-traps verified; `[ ]` add `target="_blank"` on `security.txt` footer/privacy link and prune unused legacy font packages.
 
-### Phase 2 (Weeks 1–2) — Typed Content Model, CMS Adapter & Seed Data
-- **Files:** `src/lib/cms/types.ts` (`UniversityOverview`, `Institute`, `EducationalProgram`, `NewsItem`, `EventItem`, `RankingTable`, `FaqItem`, `CampusBuilding`, `FooterDirectory`, `NavigationTree`), `src/lib/cms/adapter.ts` (`CmsProvider`), `src/lib/cms/local.ts` + segmented `src/data/*.json` (`uk`/`en` for 17 institutes, sample programs, rankings, news, events, FAQ), plus stubs `src/lib/cms/drupal11.ts` (`JSON:API`) and `src/lib/cms/payload.ts`.
-- **DoD:** Zero hardcoded content arrays in templates; 100% strict TS parity across `uk`/`en`.
+### Phase 2 (Weeks 1–2) — Typed Content Model, CMS Adapter & Seed Data (~65% In Progress)
+- **Done (`src/data/*.ts`):** Typed datasets for 17 institutes (`institutes-detail.ts`), 125 departments (`departments-meta.ts`), programs (`programs.ts`), 2026 NMT rules (`nmt-coefficients.ts`), news/events (`news-full.ts`), hubs/orgs (`pages.ts`, `pages-community.ts`), compliance (`compliance.ts`).
+- **Remaining:** `[ ]` Create `src/lib/cms/` (`types.ts`, `adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`); `[ ]` add `CampusBuilding` and admissions `FaqItem` data + tuition/quota fields in `programs.ts`.
 
-### Phase 3 (Weeks 2–3) — Flagship Pages & Interactive Islands (`Svelte 5`)
-- **Files:** `src/pages/index.astro`, `src/pages/en/index.astro`, `src/pages/vstupnyku.astro` (`ProgramFinder.svelte`, `NmtCalculator.svelte`), `src/pages/[institute].astro` (all 17 short slugs), `src/pages/lvivska-politekhnika.astro`, `src/pages/rankings.astro`, `src/pages/studentu.astro` (`CampusMap.svelte`), `src/pages/nauka.astro`, `src/pages/404.astro`.
-- **DoD:** All 17 institute routes live; admissions flows HTML-first; zero untranslated UI strings.
+### Phase 3 (Weeks 2–3) — Flagship Pages & Interactive Islands (~85% In Progress)
+- **Done:** Bilingual `/` + `/en`, `/admissions` (`/vstupnyku`, `NmtCalculator.svelte`), `/programs` (`ProgramCatalog.svelte`), 17 institutes (`/ikni`–`/miok` + `/institutes/[slug]`), 125 departments (`[deptSlug].astro`), `/about`, `/rankings`, `/news`, `/events`, `/science`, `/projects`, `/memory`, 9 community pages, `/accessibility`, `/transparency`, `/privacy`, `/404`.
+- **Remaining:** `[ ]` `CampusMap.svelte` (buildings, dorms, library, shelters); `[ ]` sortable `RankingsTable.svelte`; `[ ]` HTML FAQ section on `/admissions`; `[ ]` 12 `Erasmus+` project cards on `/projects`; `[ ]` `AVIF`/`WebP` image conversion.
 
-### Phase 4 (Week 3) — Instant Search (`Meilisearch`), SEO, GEO & RAG API
-- **Files:** `src/lib/search/meili.ts`, `scripts/index-meili.ts`, `src/components/islands/InstantSearch.svelte` (`Ctrl+K`), `src/pages/search.astro`, `src/lib/seo/schema.ts`, `src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts`, `src/pages/api/v1/rag-feed.json.ts`, `sitemap.xml`, `robots.txt`.
-- **DoD:** Search responds `< 20 ms`; valid JSON-LD and `hreflang` (`uk`, `en`, `x-default`) on all routes; `/llms.txt` and RAG API return `HTTP 200`.
+### Phase 4 (Week 3) — Instant Search (`Meilisearch`), SEO, GEO & RAG API (~35% In Progress)
+- **Done:** `CommandPalette.svelte` (`Ctrl+K` across 17 institutes, 125 departments, programs, news, compliance), `robots.txt`, dynamic `src/pages/sitemap.xml.ts` (350 URLs), `canonical`, `hreflang` (`uk`, `en`, `x-default`), Open Graph tags.
+- **Remaining:** `[ ]` `src/lib/search/meili.ts`, `scripts/index-meili.ts`, `/search`, lazy-load search JSON (`institutes.js` trim); `[ ]` `src/lib/seo/schema.ts` (JSON-LD + `twitter:card`); `[ ]` `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`.
 
-### Phase 5 (Week 4) — E2E Tests, Quality Gates & Pitch Environment
-- **Files:** `tests/e2e/` (`Playwright` + `@axe-core/playwright` covering 17 institute URLs, `390×844` layout, `WCAG 2.1 AA`, `hreflang`, search latency).
-- **DoD:** 100% E2E pass; Lighthouse `>= 95/100` across all 4 categories; live demo deployed for presentation.
+### Phase 5 (Week 4) — E2E Tests, Quality Gates & Pitch Environment (~20% In Progress)
+- **Done:** `scripts/audit-links.mjs` (350 routes, 389 internal & 58 external `lpnu.ua` checks, 0 loops/skips, security headers), `impeccable detect`, `astro check`, browser QA.
+- **Remaining:** `[ ]` `tests/e2e/` (`Playwright` + `@axe-core/playwright`) + CI workflow; `[ ]` Lighthouse `>= 95/100` check; `[ ]` Cloud Run-ready `Dockerfile`, `.dockerignore`, `/api/health`, and live pitch deployment.
 
-### Phase 6 (Post-Approval) — Production CMS, Migration & Strangler Fig Cutover
-- **Scope:** Connect VPN-isolated `Drupal 11 JSON:API` or `Payload CMS 3` + `PostgreSQL 17`; migrate `33,507` historical URLs + media; enforce full `301` redirect map (including `lp.edu.ua`); wire CMS webhooks to Meilisearch, Cloudflare purge, and AI RAG pipeline; roll out incrementally via Cloudflare (`next.lpnu.ua` -> core routes -> full portal).
+### Phase 6 (Post-Approval) — Production CMS, Migration & Strangler Fig Cutover (0% Todo)
+- **Remaining:** `[ ]` Connect VPN-isolated `Drupal 11 JSON:API` or `Payload CMS 3` + `PostgreSQL 17`; migrate `33,507` historical URLs + media; enforce `301` redirect map (`lp.edu.ua`); wire CMS webhooks to Meilisearch/RAG; progressive Cloudflare Strangler Fig rollout (`next.lpnu.ua` -> core routes -> full portal).

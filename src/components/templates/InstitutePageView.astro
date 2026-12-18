@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import InstitutePartnerCard from '@/components/sections/InstitutePartnerCard.astro';
+import InstituteDocuments from '@/components/sections/InstituteDocuments.astro';
+import InstituteSidebar from '@/components/sections/InstituteSidebar.astro';
+import { PROGRAMS } from '@/data/programs';
+import type { InstituteDetail } from '@/data/institutes-detail';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  institute: InstituteDetail;
+  canonicalPath: string;
+  alternatePath: string;
+}
+
+const { locale, institute, canonicalPath, alternatePath } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+const name = uk ? institute.nameUk : institute.nameEn;
+const acronym = uk ? institute.acronymUk : institute.acronymEn;
+const instPrograms = PROGRAMS.filter((p) => p.instituteSlug === institute.slug);
+const primaryPhone = institute.phones[0]?.number ?? '';
+const heroEmblem = institute.heroEmblem
+  ? {
+      src: institute.heroEmblem,
+      alt: uk ? `Емблема ${acronym} Львівської політехніки` : `${acronym} official emblem`
+    }
+  : {
+      src: uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg',
+      alt: uk ? 'Герб Львівської політехніки' : 'Lviv Polytechnic crest',
+      invertOnDark: true
+    };
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${acronym} — ${name} | ${uk ? 'Львівська політехніка' : 'Lviv Polytechnic'}`}
+  description={uk ? institute.overviewUk : institute.overviewEn}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+  breadcrumbs={[
+    { label: uk ? 'Інститути' : 'Institutes', href: `${pre}/institutes` },
+    { label: acronym }
+  ]}
+>
+  <PageHero
+    variant="navy"
+    eyebrow={`${acronym} · ${uk ? 'Навчально-науковий інститут' : 'Academic & Research Institute'}`}
+    title={name}
+    lead={uk ? institute.overviewUk : institute.overviewEn}
+    heroEmblem={heroEmblem}
+    actions={[
+      { label: uk ? 'Усі освітні програми' : 'Browse Degree Programs', href: `${pre}/programs` },
+      { label: uk ? 'Вступнику' : 'Admissions', href: `${pre}/admissions` }
+    ]}
+    facts={[
+      { value: String(institute.departments.length), label: uk ? 'Кафедри та підрозділи' : 'Academic departments & units' },
+      { value: institute.email, label: uk ? 'Електронна пошта' : 'Official email' },
+      { value: primaryPhone, label: uk ? 'Телефон дирекції / деканату' : 'Primary phone' },
+      { value: String(institute.documents.length), label: uk ? 'Документи та буклети' : 'Documents & brochures' }
+    ]}
+  />
+
+  <section class="bg-[var(--surface-card)] py-14 sm:py-20 border-b border-[var(--border-hairline)]">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)] grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-7">
+        {institute.partner && <InstitutePartnerCard locale={locale} partner={institute.partner} />}
+
+        <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0 mb-6">
+          {uk ? 'Кафедри та наукові підрозділи' : 'Academic Departments & Units'}
+        </h2>
+        <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          {institute.departments.map((dept) => {
+            const internal = Boolean(dept.slug);
+            const href = internal ? `${pre}/institutes${institute.slug}/${dept.slug}` : dept.officialUrl;
+            return (
+              <a
+                href={href}
+                target={internal ? undefined : '_blank'}
+                rel={internal ? undefined : 'noopener noreferrer'}
+                class="py-4 px-2 -mx-2 text-[1rem] font-medium text-[var(--ink-primary)] flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] transition-colors group"
+              >
+                <span class="group-hover:text-[var(--brand-navy)]">{uk ? dept.nameUk : dept.nameEn}</span>
+                <span class="inline-flex items-center gap-2 shrink-0">
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{dept.code}</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] transition-transform duration-200 group-hover:translate-x-0.5">
+                    {internal ? <path d="M3 8h10M9 4l4 4-4 4" /> : <path d="M5 11 11 5M6 5h5v5" />}
+                  </svg>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
+        <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0 mt-12 mb-6">
+          {uk ? 'Ключові освітні програми' : 'Featured Degree Programs'}
+        </h2>
+        <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          {instPrograms.map((p) => (
+            <a href={`${pre}/programs?q=${encodeURIComponent(p.code)}`} class="py-4 flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] px-2 -mx-2 transition-colors group">
+              <div>
+                <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] tabular-nums">{p.code} · {uk ? p.durationUk : p.durationEn}</div>
+                <div class="text-[1rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] mt-0.5">{uk ? p.titleUk : p.titleEn}</div>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+          ))}
+        </div>
+
+        {institute.documents.length > 0 && <InstituteDocuments locale={locale} documents={institute.documents} />}
+      </div>
+
+      <InstituteSidebar locale={locale} institute={institute} />
+    </div>
+  </section>
+</BaseLayout>

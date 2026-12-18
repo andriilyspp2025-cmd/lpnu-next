@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { PROGRAMS } from '@/data/programs';
+import type { DepartmentMeta } from '@/data/departments-meta';
+import type { InstituteDepartment, InstituteDetail } from '@/data/institutes-detail';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+  institute: InstituteDetail;
+  department: InstituteDepartment;
+  meta?: DepartmentMeta;
+}
+
+const { locale, institute, department, meta } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+const instAcronym = uk ? institute.acronymUk : institute.acronymEn;
+const instName = uk ? institute.nameUk : institute.nameEn;
+const deptName = uk ? department.nameUk : department.nameEn;
+const officialUrl = meta?.officialUrl || department.officialUrl;
+const email = meta?.emails[0] || institute.email;
+const phone = meta?.phones[0] || institute.phones[0]?.number || '';
+const address = (uk ? meta?.addressUk : '') || (uk ? institute.buildingUk : institute.buildingEn);
+const head = meta?.headUk || (uk ? institute.directorNameUk : institute.directorNameEn);
+const lead = (uk && meta?.summaryUk)
+  ? meta.summaryUk
+  : uk
+    ? `Структурний підрозділ ${instAcronym} (${instName}) Національного університету «Львівська політехніка».`
+    : `Academic unit within ${instAcronym} (${instName}) at Lviv Polytechnic National University.`;
+
+const heroEmblem = institute.heroEmblem
+  ? { src: institute.heroEmblem, alt: uk ? `Емблема ${instAcronym}` : `${instAcronym} emblem` }
+  : { src: uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg', alt: uk ? 'Герб Львівської політехніки' : 'Lviv Polytechnic crest', invertOnDark: true };
+const emblemSrc = institute.emblem ?? (uk ? '/images/nulp-logo-ukr.svg' : '/images/nulp-logo-eng.svg');
+const instPrograms = PROGRAMS.filter((p) => p.instituteSlug === institute.slug);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${department.code} — ${deptName} | ${instAcronym}`}
+  description={lead}
+  canonicalPath={`${pre}/institutes${institute.slug}/${department.slug}`}
+  alternatePath={`${uk ? '/en' : ''}/institutes${institute.slug}/${department.slug}`}
+  breadcrumbs={[
+    { label: uk ? 'Інститути' : 'Institutes', href: `${pre}/institutes` },
+    { label: instAcronym, href: `${pre}/institutes${institute.slug}` },
+    { label: department.code }
+  ]}
+>
+  <PageHero
+    variant="navy"
+    eyebrow={`${department.code} · ${instAcronym}`}
+    title={deptName}
+    lead={lead}
+    heroEmblem={heroEmblem}
+    actions={[
+      { label: uk ? 'Офіційна сторінка на lpnu.ua' : 'Official Page on lpnu.ua', href: officialUrl, external: true },
+      { label: uk ? `До сторінки ${instAcronym}` : `Back to ${instAcronym}`, href: `${pre}/institutes${institute.slug}` }
+    ]}
+    facts={[
+      { value: head, label: meta?.headUk ? (uk ? 'Завідувач / Керівник' : 'Department Head') : (uk ? 'Директор інституту' : 'Institute Director') },
+      { value: email, label: 'Email' },
+      { value: phone, label: uk ? 'Телефон' : 'Phone' }
+    ]}
+  />
+
+  <section class="bg-[var(--surface-card)] py-14 sm:py-20 border-b border-[var(--border-hairline)]">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)] grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-7 space-y-12">
+        <div>
+          <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0 mb-6">
+            {uk ? `Усі кафедри та підрозділи ${instAcronym}` : `All Departments in ${instAcronym}`}
+          </h2>
+          <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+            {institute.departments.map((d) => {
+              const active = d.slug === department.slug;
+              const href = d.slug ? `${pre}/institutes${institute.slug}/${d.slug}` : d.officialUrl;
+              return active ? (
+                <div aria-current="page" class="py-3.5 px-2 -mx-2 flex items-center justify-between gap-4 bg-[var(--surface-stone)] font-semibold">
+                  <span class="text-[var(--brand-navy)]">{uk ? d.nameUk : d.nameEn}</span>
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] shrink-0">{d.code}</span>
+                </div>
+              ) : (
+                <a href={href} class="py-3.5 px-2 -mx-2 flex items-center justify-between gap-4 no-underline transition-colors group hover:bg-[var(--surface-canvas)] font-medium">
+                  <span class="text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)]">{uk ? d.nameUk : d.nameEn}</span>
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] shrink-0">{d.code}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        {instPrograms.length > 0 && (
+          <div>
+            <h2 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0 mb-6">
+              {uk ? `Освітні програми ${instAcronym}` : `${instAcronym} Degree Programs`}
+            </h2>
+            <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+              {instPrograms.map((p) => (
+                <a href={`${pre}/programs?q=${encodeURIComponent(p.code)}`} class="py-4 px-2 -mx-2 flex items-center justify-between gap-4 no-underline hover:bg-[var(--surface-canvas)] transition-colors group">
+                  <div>
+                    <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] tabular-nums">{p.code} · {uk ? p.durationUk : p.durationEn}</div>
+                    <div class="text-[1rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] mt-0.5">{uk ? p.titleUk : p.titleEn}</div>
+                  </div>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="bg-[var(--surface-canvas)] border border-[var(--border-hairline)] p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-4 pb-6 border-b border-[var(--border-hairline)]">
+            <div class="emblem-plate w-[76px] h-[76px] p-2 flex items-center justify-center shrink-0">
+              <img src={emblemSrc} alt={instAcronym} width="76" height="76" class="w-full h-full object-contain" />
+            </div>
+            <div class="min-w-0">
+              <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{department.code} · {instAcronym}</div>
+              <div class="font-display text-[1rem] font-medium text-[var(--ink-primary)] mt-0.5">{deptName}</div>
+            </div>
+          </div>
+          <dl class="m-0 space-y-4 text-[0.9375rem]">
+            <div><dt class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">{uk ? 'Адреса' : 'Address'}</dt><dd class="m-0 mt-1 text-[var(--ink-primary)] font-medium">{address}</dd></div>
+            <div><dt class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">Email</dt><dd class="m-0 mt-1"><a href={`mailto:${email}`} class="text-[var(--brand-navy)] font-medium break-all">{email}</a></dd></div>
+            {phone && <div><dt class="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">{uk ? 'Телефон' : 'Phone'}</dt><dd class="m-0 mt-1 tabular-nums text-[var(--ink-primary)] font-medium">{phone}</dd></div>}
+          </dl>
+          {meta && meta.socials.length > 0 && (
+            <div class="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap gap-2">
+              {meta.socials.map((s) => (
+                <a href={s.url} target="_blank" rel="noopener noreferrer" class="min-h-[36px] px-3 py-1.5 border border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] bg-[var(--surface-card)] text-[0.875rem] font-medium text-[var(--ink-primary)] no-underline inline-flex items-center gap-1.5">
+                  <span>{s.label}</span><span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+          <div class="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+            <a href={officialUrl} target="_blank" rel="noopener noreferrer" class="text-[0.9375rem] font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)]">
+              {uk ? 'Підсайт на lpnu.ua ↗' : 'Official subsite ↗'}
+            </a>
+            <a href={`${pre}/institutes${institute.slug}`} class="text-[0.9375rem] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] no-underline">
+              {uk ? `← До ${instAcronym}` : `← ${instAcronym}`}
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import NewsArchive from '@/components/islands/NewsArchive.svelte';
+---
+
+<BaseLayout
+  locale="uk"
+  title="Новини університету | Львівська політехніка"
+  description="Редакційна хроніка подій, міжнародних партнерств, наукових відкриттів та студентського життя Національного університету «Львівська політехніка»."
+  canonicalPath="/news"
+  alternatePath="/en/news"
+  breadcrumbs={[{ label: 'Новини' }]}
+>
+  <PageHero
+    variant="stone"
+    eyebrow="Редакція університету"
+    title="Новини та"
+    italicAccent="події"
+    lead="Ключові події академічного життя, міжнародні угоди, інженерні досягнення та рішення керівництва університету."
+    actions={[{ label: 'Календар подій', href: '/events' }]}
+  />
+  <NewsArchive client:load locale="uk" />
+</BaseLayout>

@@ -1,100 +1,56 @@
 # Design System Specification — `lpnu-next`
 
-**Art Direction:** *Neo-Academic Architectural Precision (1816 × 2026) — Living Editorial Edition*  
-Inspired by Julian Zachariewicz's Neo-Renaissance Main Building (warm architectural limestone, carved stone proportions, drafting hairlines) fused with top global academic benchmarks.
+**Art Direction:** *European Technical University Architectural Editorial (ETH Zurich · TU Delft · Bauhaus)*  
+Architectural stone, Midnight Navy (`#0B132B` / `#0F1A36`), Architectural Brass (`#C5A059` / `#9E7B34`), refined typographic hierarchy (`Inter Tight` + `Cormorant Garamond`), and unframed monumental campus photography.
 
 ---
 
-## 1. Benchmark Synthesis & Anti-Slop Ban List
+## 1. Anti-Slop & Anti-SaaS Rules (Non-Negotiable)
 
-### 1.1. Benchmark Synthesis (What We Adopt & Reject)
-- **ETH Zurich (`ethz.ch`):** Monumental full-bleed architectural photography hero + crisp Swiss engineering gravitas.
-- **Stanford (`stanford.edu`):** Cinematic editorial pacing + magazine-grade visual News Grid with rich documentary photography.
-- **Aalto (`aalto.fi`):** Dynamic creative energy, vibrant accent hierarchy (`#2D5BFF` Cobalt + `#C9922B` Ochre + `#D95338` Coral), tactile hover choreography.
-- **Georgia Tech (`gatech.edu`):** Effortless clarity and scannability—**rejecting** page-freezing side-drawer menus (retain our non-freezing top architectural Curtain Mega-Menu).
-- **UCU (`ucu.edu.ua`):** Authentic Ukrainian academic warmth and dignified restraint on solemn blocks (`"Книга пам'яті"`, `"Політехніки – для перемоги"`).
-- **MIT (`mit.edu`):** Interactive Spotlight discovery & search-first entry—**rejecting** visual clutter via generous editorial whitespace.
-
-### 1.2. Anti-Slop Ban List (Non-Negotiable)
-
-- **Forbid** AI-generated imagery of university buildings, campus, students, or staff; use authentic open-licensed (`Wikimedia Commons`) or official LPNU media-bank photographs attributed in `design/assets/CREDITS.md`.
-- **Forbid** neon gradients, dark-purple glassmorphism cards, or floating WebGL blobs obscuring text.
-- **Forbid** generic 3-card pastel SaaS icon grids or drop-shadow clutter (`1px` structural hairlines replace heavy shadows).
-- **Forbid** scroll-jacking, parallax lag, or layout shifts (`CLS = 0`).
-- **Forbid** solid marker highlight boxes overlapping human faces or photography.
-- **Forbid** playful animations, bounce physics, or decorative motion inside solemn zones (`"Книга пам'яті"`, `"Політехніки – для перемоги"`).
+- **No Pill-Spam:** Forbid rounded pill badges (`rounded-full`) for hero tags, institute acronyms, category tabs, or news labels. Use clean typography, borderless tabs with sliding brass underline, and crisp `1px` architectural dividers.
+- **No SaaS Card-itis:** Forbid repeating grids of rounded (`rounded-xl`/`rounded-2xl`) white drop-shadow boxes. Use alternating tonal planes, subtle ambient lighting, cursor-following spotlight cells on dark Navy bands, and asymmetric magazine columns.
+- **No Bulky Ultra-Heavy Display Headings:** Use weight `500`–`600` (`Inter Tight Variable`) with tight tracking (`-0.03em`) instead of `800`/`900` banner weights.
+- **No Unicode UI Glyphs:** Render uniform `1.5px`-stroke inline SVGs everywhere.
+- **Authentic Media Only:** Official harmonized Navy `#162F6A` / white `#FFFFFF` SVG crests (`lpnu.ua`) and verified Wikimedia / LPNU press assets in `public/images/CREDITS.md`.
 
 ---
 
-## 2. Four-Voice Designer Typography System
+## 2. Typography System
 
-Load **local fonts ONLY** (`@fontsource-variable/unbounded`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-serif`, `@fontsource/ibm-plex-mono`); zero external Google Fonts requests.
+Self-hosted local fonts only (`@fontsource-variable/inter-tight`, `@fontsource/cormorant-garamond`, `@fontsource/ibm-plex-mono`):
 
-| Voice | Font Family | Role & Usage | Key Styling |
-|---|---|---|---|
-| **Architectural Display** | `Unbounded Variable` | Hero `<h1>`, section `<h2>`, KPI numerals, event date stamps | Ukrainian-co-designed geometric display, `letter-spacing: -0.03em`, `line-height: 1.06` |
-| **Swiss UI & Body** | `IBM Plex Sans` | Navigation, buttons, tables, body prose | Crisp technical legibility, balanced Cyrillic metrics |
-| **Editorial Heritage Serif** | `IBM Plex Serif` | `1816` prestige accents, `"З ректорського столу"`, `"Книга пам'яті"`, quotes | Warm academic gravitas |
-| **Precision Technical Mono** | `IBM Plex Mono` | Indices (`01 / ІКНІ`), codes (`F2 / 121`), NMT scores, `49.8355° N 24.0144° E`, `Ctrl+K`, `12 ms` | Tabular numerals (`font-variant-numeric: tabular-nums`) |
-
-### Fluid Scale (`clamp()`)
-
-- `--text-hero`: `clamp(2.35rem, 4.6vw, 4.35rem)` (`line-height: 1.04`, `-0.035em`)
-- `--text-h2`: `clamp(1.65rem, 2.7vw, 2.65rem)` (`line-height: 1.12`, `-0.025em`)
-- `--text-h3`: `clamp(1.2rem, 1.5vw, 1.55rem)` (`line-height: 1.24`, `-0.015em`)
-- `--text-body`: `1rem` (`16px`, `line-height: 1.6`)
-- `--text-mono`: `0.78rem` (`12.5px`, `letter-spacing: 0.06em`)
-
----
-
-## 3. Color & Surface Architecture (`src/styles/tokens.css`)
-
-| Token | Value | Contrast / Purpose |
+| Voice | Font Family | Role & Styling |
 |---|---|---|
-| `--surface-canvas` | `#F6F5F0` | Warm Architectural Limestone primary page canvas |
-| `--surface-card` | `#FFFFFF` | Pure crisp surface for cards, tables, modals |
-| `--surface-stone` | `#ECEAE2` | Subtle stone band for utility strips, filters, tabs |
-| `--surface-obsidian` | `#0E1026` | Solemn Obsidian band (`"Книга пам'яті"`, `"Політехніки – для перемоги"`) & deep footer |
-| `--border-hairline` | `#DFDDD3` / `#C5C2B4` | Swiss 12-col drafting grid lines (`1px solid`) |
-| `--ink-primary` | `#101324` | `> 16:1` WCAG AAA primary text on limestone/white |
-| `--ink-secondary` | `#484C63` | `> 7.2:1` WCAG AAA body copy and metadata |
-| `--ink-muted` | `#666A80` | `>= 4.8:1` WCAG AA captions and mono indices |
-| `--brand-indigo` | `#2E3192` / `#1B1E66` | LPNU Heritage Indigo crest, active borders, primary CTAs |
-| `--brand-cobalt` | `#2D5BFF` | Aalto-inspired dynamic accent for kinetic tags, highlights, active indicators |
-| `--brand-signal` | `#0076A8` | Interactive links and active focus accents |
-| `--brand-ochre` | `#C9922B` | Scholarly Drafting Ochre—rankings, `1816` heritage, institutional badges |
-| `--brand-coral` | `#D95338` | Live event & admissions deadline indicators only (strictly sparing) |
-| `[data-contrast="high"]` | `#000000` / `#FFFFFF` / `#FFE600` | Native WCAG AAA High-Contrast mode (`2px` crisp borders & focus rings) |
+| **Display & Architectural Numerals** | `Inter Tight Variable` (`500`–`600`) | Hero `<h1>` (`-0.03em`, `line-height: 1.05`), section `<h2>`, KPI numerals (`tabular-nums`, `weight: 500`), `text-wrap: balance` |
+| **Editorial Serif Accent** | `Cormorant Garamond` (`500` Italic) | Sparing Hero prestige italic accent (`«Львівська політехніка»`, *«з 1816 року»*) |
+| **UI & Editorial Body** | `Inter Tight Variable` (`400`–`600`) | Navigation, filter tabs, summaries (`1rem`, `line-height: 1.6`, `text-wrap: pretty`) |
+| **Keyboard Hints Only** | `IBM Plex Mono` (`500`) | Strictly `<kbd>Ctrl+K</kbd>` and `ESC` shortcut keys inside search |
 
 ---
 
-## 4. Grid, Geometry & Tap Targets
+## 3. Color & Tonal Rhythm (`src/styles/tokens.css`)
 
-- **Grid:** `max-width: 1440px` centered Swiss 12-column grid with exposed `1px` architectural hairlines.
-- **Radii:** Sharp architectural frames (`0px`–`4px`) for structural blocks, tables, and media vs `9999px` tactile pills strictly for Role Chips (`"Вступнику"`, `"Студенту"`, `"Працівнику"`, `"Випускнику"`), filter tabs, and `Ctrl+K` badges.
-- **Mobile (`390×844`):** `0px` horizontal overflow; all interactive controls `>= 44×44px` (target `48px`); `maximum-scale=1` strictly forbidden.
-
----
-
-## 5. Dynamic Motion Choreography (Awards-Grade Craft + WCAG)
-
-- **Master Curve:** `--ease-arch: cubic-bezier(0.22, 1, 0.36, 1)` (decisive architectural deceleration; zero cartoon overshoot).
-- **7 Purposeful Dynamic Interactions & Photography Rules:**
-  1. **Photography Art Direction:** Steady monumental Main Building photo in Hero (`>= 7:1` scrim contrast, zero distracting background image flashing); 16:9 editorial cards with masked hover zoom (`scale(1.04)` over `620ms` `--ease-arch`); zero text-highlight markers over faces.
-  2. **Scroll-Reveal Stagger (`IntersectionObserver`):** Subtle `16px` rise + fade (`is-visible`) on editorial cards and KPI count-up strip.
-  3. **Hairline Draw:** Section dividers animate `scaleX(0 -> 1)` along `--ease-arch`.
-  4. **Solid Architectural Spotlight Card:** Crisp solid card (`var(--surface-card)` + top indigo accent) with manual interactive tabs (`01 Вступ`, `02 Наука`, `03 THE #3`)—no translucent glass blur.
-  5. **Tactile Index Rows:** 17-institute table rows shift indigo accent rule + mono index on hover.
-  6. **Full-Width Architectural Curtain Mega-Menu:** Non-freezing grid overlay revealing multi-column hubs + direct parent links.
-  7. **`Ctrl+K` Instant Command Search & Pausable Gallery Ribbon:** Instant client/Meilisearch filtering + infinite partner marquee (`Tech Startup School`, `Tech Business School`, `SID City`, `ISO 9001:2015`, `Erasmus+`) with Pause/Resume toggle.
-- **Hard Guardrails:** Solemn Zone Restraint (zero playful motion on memorial sections) + `@media (prefers-reduced-motion: reduce)` disables all transitions and animations globally.
+| Token | Value | Purpose |
+|---|---|---|
+| `--surface-canvas` | `#F6F4EF` | Warm architectural stone canvas (Hero, Newsroom) |
+| `--surface-card` | `#FFFFFF` | Crisp architectural white surface (Institute Directory, Popovers) |
+| `--surface-stone` | `#ECE8DF` | Warm stone image fallback surface |
+| `--surface-navy` | `#0B132B` | Deep Midnight Navy dark section with ambient radial glow & grain |
+| `--surface-navy-elevated` | `#0F1A36` | Elevated Midnight Navy surface (Spotlight cards, Community block) |
+| `--surface-obsidian` | `#070D1E` | Deepest Midnight Navy footer surface |
+| `--ink-primary` | `#0B132B` | Deep Navy graphite ink (`> 16:1` AAA on stone/white) |
+| `--ink-secondary` | `#3E465C` | Body & description ink (`> 8.5:1`) |
+| `--ink-muted` | `#5B6378` | Timestamps & secondary labels (`>= 5.4:1`) |
+| `--brand-navy` | `#162F6A` | Primary Royal Navy CTA background & official SVG crest |
+| `--brand-brass` | `#C5A059` | Architectural Brass accent on dark Midnight Navy (`7.2:1` contrast) |
+| `--brand-brass-light` | `#9E7B34` | Brass hairlines, underlines, focus rings, and icons on light paper |
+| `--brand-brass-text` | `#7E6022` | Accessible dark brass text on light stone/white (`>= 5.2:1` WCAG AA) |
+| `[data-contrast="high"]` | `#000000` / `#FFFFFF` / `#FFE600` | Native WCAG AAA high-contrast mode + inverted white header emblem |
 
 ---
 
-## 6. Key Template Visual Blueprints
+## 4. Responsive, Motion & `A++` Scaling Guardrails
 
-- **Home (`/` & `/en`):** Full-bleed photographic Hero (`ETH Zurich` × `Stanford` × `MIT` with 3-slide Spotlight switcher, `Ctrl+K` bar, 4 role pills) + 4-cell KPI strip (`1816`, `17`, `32 651`, `#3`), Filterable University News Magazine Grid, Upcoming Events Calendar Strip, 4 Signature Institutional Highlights Bento, Interactive 17-institute Swiss Index, Admissions Anti-PDF table, Solemn Obsidian band, Pausable trust ribbon, Unified footer.
-- **Admissions (`/vstupnyku`):** Interactive `ProgramFinder` + `NmtCalculator` + HTML comparison tables + timeline + `FAQPage` schema.
-- **17 Institutes (`/[institute]`):** Unified editorial header, breadcrumbs, localized dean contacts, department grid, program list, news.
-- **Rankings (`/rankings`):** Sortable HTML tables with ochre rank badges and explicit `dateModified`.
-- **404 (`/404`):** Helpful architectural error screen with instant search trigger and top role links.
+- **Fixed Pixel Gutter (`clamp(16px, 3vw, 48px)`):** Prevents mobile overflow (`375px`) and gutter explosion under `A++`.
+- **Adaptive Header Collapse:** Desktop inline nav hands off to `"Меню"` drawer at `< 1560px` (`A++`) and `< 1280px` (`A+`).
+- **Tactile Choreography:** Hero staggered `heroEnter` (`cubic-bezier(0.22, 1, 0.36, 1)`), cursor-following `.spotlight-cell` radial brass glow on dark sections, sliding underline on institute tabs, and instant disable under `prefers-reduced-motion` / `[data-reduce-motion='true']` / `[data-contrast='high']`.

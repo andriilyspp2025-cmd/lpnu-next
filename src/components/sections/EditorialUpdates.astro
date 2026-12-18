@@ -1,0 +1,150 @@
+---
+import { getEvents, getHeritageLinks, getNews } from '@/lib/data/newsroom';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+const [leadStory, ...secondaryStories] = getNews(locale);
+const events = getEvents(locale);
+const heritageLinks = getHeritageLinks(locale);
+---
+
+<section class="bg-[var(--surface-canvas)] py-16 sm:py-24 reveal">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-16">
+    <div>
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[var(--border-hairline)] mb-8">
+        <div>
+          <h2 class="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-medium tracking-[-0.03em] text-[var(--ink-primary)] m-0">
+            {uk ? 'Новини та події' : 'University News & Highlights'}
+          </h2>
+          <p class="text-[1rem] text-[var(--ink-secondary)] mt-2 mb-0">
+            {uk ? 'Міжнародні проєкти, наукові новини та життя кампусу Львівської політехніки.' : 'Research achievements, international partnerships, and campus stories.'}
+          </p>
+        </div>
+        <a
+          href={uk ? '/news' : '/en/news'}
+          class="btn-sweep-secondary min-h-[44px] px-5 py-2 rounded-full inline-flex items-center gap-2 font-medium text-[0.9375rem] text-[var(--brand-navy)] border border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] bg-[var(--surface-card)] no-underline active:scale-[0.98] transition-all ease-editorial"
+        >
+          <span>{uk ? 'Усі новини' : 'All news'}</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10">
+        <article class="lg:col-span-7 group reveal-stagger" style="--stagger-idx: 0">
+          <a href={leadStory.href} class="block overflow-hidden aspect-[16/10] bg-[var(--surface-stone)] mb-5">
+            <img src={leadStory.image} alt={leadStory.alt} width="960" height="600" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+          </a>
+          <div class="flex items-center gap-4 text-[0.875rem] mb-3">
+            <span class="font-semibold text-[var(--brand-brass-text)]">{leadStory.badge}</span>
+            <span aria-hidden="true" class="w-px h-3.5 bg-[var(--border-strong)]"></span>
+            <time class="text-[var(--ink-muted)] tabular-nums">{leadStory.date}</time>
+          </div>
+          <h3 class="font-display text-[1.45rem] sm:text-[1.75rem] font-medium tracking-[-0.02em] leading-[1.2] text-[var(--ink-primary)] m-0">
+            <a href={leadStory.href} class="no-underline text-inherit group-hover:text-[var(--brand-navy)] group-hover:underline">
+              {leadStory.title}
+            </a>
+          </h3>
+          <p class="text-[1rem] text-[var(--ink-secondary)] leading-relaxed mt-3 mb-0">{leadStory.summary}</p>
+        </article>
+
+        <div class="lg:col-span-5 lg:border-l border-[var(--border-hairline)] lg:pl-8 divide-y divide-[var(--border-hairline)]">
+          {secondaryStories.map((item, idx) => (
+            <article class:list={['group reveal-stagger', idx === 0 ? 'pb-7' : 'pt-7']} style={`--stagger-idx: ${idx + 1}`}>
+              <a href={item.href} class="block overflow-hidden aspect-[16/9] bg-[var(--surface-stone)] mb-4">
+                <img src={item.image} alt={item.alt} width="720" height="405" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+              </a>
+              <div class="flex items-center gap-3 text-[0.8125rem] mb-2">
+                <span class="font-semibold text-[var(--brand-brass-text)]">{item.badge}</span>
+                <span aria-hidden="true" class="w-px h-3 bg-[var(--border-strong)]"></span>
+                <time class="text-[var(--ink-muted)] tabular-nums">{item.date}</time>
+              </div>
+              <h3 class="text-[1.125rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
+                <a href={item.href} class="no-underline text-inherit group-hover:text-[var(--brand-navy)] group-hover:underline">
+                  {item.title}
+                </a>
+              </h3>
+              <p class="text-[0.9375rem] text-[var(--ink-secondary)] leading-relaxed mt-2 mb-0">{item.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-12 border-t border-[var(--border-hairline)] grid lg:grid-cols-12 gap-10 items-stretch">
+      <div class="lg:col-span-7">
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <h3 class="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ink-primary)] m-0">
+            {uk ? 'Найближчі події' : 'Upcoming Events'}
+          </h3>
+          <a href={uk ? '/events' : '/en/events'} class="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline hover:underline">
+            <span>{uk ? 'Календар' : 'Calendar'}</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+          </a>
+        </div>
+        <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          {events.map((ev) => {
+            const isExt = ev.href.startsWith('http');
+            return (
+              <a
+                href={ev.href}
+                target={isExt ? '_blank' : undefined}
+                rel={isExt ? 'noopener noreferrer' : undefined}
+                class="flex items-center gap-5 py-4 no-underline group hover:bg-[var(--surface-card)] px-2 -mx-2 transition-colors"
+              >
+                <div class="w-16 shrink-0 border-r border-[var(--border-hairline)] pr-4 text-left">
+                  <div class="font-display text-2xl font-medium text-[var(--brand-navy)] leading-none tabular-nums">{ev.day}</div>
+                  <div class="text-[0.8125rem] font-medium text-[var(--ink-secondary)] mt-1">{ev.month}</div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)]">{ev.category}</span>
+                  <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] group-hover:underline leading-snug mt-0.5">{ev.title}</div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0">
+                  {isExt ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+                </svg>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 navy-atmosphere text-white flex flex-col justify-between">
+        <div class="relative z-10 aspect-[16/7] overflow-hidden bg-black/20">
+          <img src="/images/lpnu-assembly-hall.jpg" alt={uk ? 'Актова зала Головного корпусу Львівської політехніки' : 'Assembly Hall of Lviv Polytechnic'} width="1200" height="525" loading="lazy" class="w-full h-full object-cover opacity-90" />
+        </div>
+        <div class="relative z-10 p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="font-display text-xl font-medium text-white m-0 mb-2">
+              {uk ? 'Спільнота і пам’ять' : 'Community & Memory'}
+            </h3>
+            <p class="text-[0.9375rem] text-white/80 m-0 leading-relaxed">
+              {uk ? 'Історія спільноти, ветеранська підтримка та проєкти технологічного відновлення України.' : 'University resilience initiatives, veteran support, and innovation ecosystem.'}
+            </p>
+          </div>
+          <div class="grid gap-1 border-t border-white/15 pt-4">
+            {heritageLinks.map((item) => (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="flex items-center justify-between py-2 text-[0.9375rem] font-medium text-white no-underline hover:text-[var(--brand-brass)] transition-colors group"
+              >
+                <span>{item.label}</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">
+                  {item.external ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

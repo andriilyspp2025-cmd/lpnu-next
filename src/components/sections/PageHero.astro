@@ -1,0 +1,111 @@
+---
+interface HeroFact {
+  value: string;
+  label: string;
+}
+
+interface HeroAction {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Props {
+  variant?: 'stone' | 'navy';
+  eyebrow: string;
+  title: string;
+  italicAccent?: string;
+  lead: string;
+  facts?: HeroFact[];
+  actions?: HeroAction[];
+  heroEmblem?: {
+    src: string;
+    alt: string;
+    invertOnDark?: boolean;
+  };
+}
+
+const { variant = 'stone', eyebrow, title, italicAccent, lead, facts, actions, heroEmblem }: Props = Astro.props;
+const dark = variant === 'navy';
+---
+
+<section class:list={[
+  'border-b overflow-hidden',
+  dark ? 'navy-atmosphere text-white border-white/15' : 'bg-[var(--surface-canvas)] text-[var(--ink-primary)] border-[var(--border-hairline)]'
+]}>
+  <div class="relative z-10 max-w-[1440px] mx-auto px-[var(--gutter)] py-12 sm:py-16 lg:py-20">
+    <div class:list={[heroEmblem ? 'grid lg:grid-cols-12 gap-8 lg:gap-10 items-center' : '']}>
+      <div class:list={[heroEmblem ? 'lg:col-span-8 max-w-4xl' : 'max-w-4xl']}>
+      <div class:list={['text-[0.875rem] font-semibold tracking-wide mb-3', dark ? 'text-[var(--brand-brass)]' : 'text-[var(--brand-brass-text)]']}>
+        {eyebrow}
+      </div>
+      <h1 class:list={['font-display hanging-punct text-[clamp(2rem,3.8vw,3.4rem)] font-medium tracking-[-0.03em] leading-[1.06] m-0', dark ? 'text-white' : 'text-[var(--ink-primary)]']}>
+        {title}
+        {italicAccent && (
+          <span class:list={['font-editorial italic font-medium text-[1.12em] tracking-[-0.01em] block mt-1', dark ? 'text-[var(--brand-brass)]' : 'text-[var(--brand-navy)]']}>
+            {italicAccent}
+          </span>
+        )}
+      </h1>
+      <p class:list={['text-[1.0625rem] sm:text-[1.1875rem] leading-[1.6] max-w-[54ch] mt-5 mb-0', dark ? 'text-white/80' : 'text-[var(--ink-secondary)]']}>
+        {lead}
+      </p>
+
+      {actions && actions.length > 0 && (
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          {actions.map((act, idx) => (
+            <a
+              href={act.href}
+              target={act.external ? '_blank' : undefined}
+              rel={act.external ? 'noopener noreferrer' : undefined}
+              class:list={[
+                'min-h-[46px] px-6 py-2.5 rounded-full font-medium text-[0.9375rem] inline-flex items-center gap-2 no-underline active:scale-[0.98] transition-all ease-editorial',
+                idx === 0
+                  ? 'btn-sweep-primary bg-[var(--brand-navy)] text-white btn-primary'
+                  : dark
+                    ? 'border border-white/25 text-white hover:border-[var(--brand-brass)] hover:text-[var(--brand-brass)]'
+                    : 'btn-sweep-secondary border border-[var(--border-strong)] text-[var(--ink-primary)] hover:border-[var(--brand-brass-light)]'
+              ]}
+            >
+              <span>{act.label}</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                {act.external ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+              </svg>
+            </a>
+          ))}
+        </div>
+      )}
+      </div>
+
+      {heroEmblem && (
+        <div class="lg:col-span-4 flex justify-start sm:justify-center lg:justify-end items-center">
+          <img
+            src={heroEmblem.src}
+            alt={heroEmblem.alt}
+            width="272"
+            height="272"
+            class:list={[
+              'hero-emblem-svg w-[136px] h-[136px] sm:w-[190px] sm:h-[190px] lg:w-[240px] lg:h-[240px] xl:w-[272px] xl:h-[272px] object-contain select-none',
+              heroEmblem.invertOnDark && 'lpnu-hero-crest-invert'
+            ]}
+          />
+        </div>
+      )}
+    </div>
+
+    {facts && facts.length > 0 && (
+      <div class:list={['mt-10 pt-8 border-t grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6', dark ? 'border-white/15' : 'border-[var(--border-hairline)]']}>
+        {facts.map((f) => (
+          <div class="min-w-0">
+            <div class:list={['font-display text-[clamp(1.15rem,1.65vw,1.65rem)] font-medium tabular-nums leading-snug [overflow-wrap:anywhere]', dark ? 'text-white' : 'text-[var(--brand-navy)]']}>
+              {f.value}
+            </div>
+            <div class:list={['text-[0.875rem] mt-1', dark ? 'text-white/75' : 'text-[var(--ink-secondary)]']}>
+              {f.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

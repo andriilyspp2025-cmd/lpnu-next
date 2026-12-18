@@ -1,16 +1,12 @@
 ---
-import '@fontsource-variable/unbounded';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/700.css';
-import '@fontsource/ibm-plex-serif/500.css';
-import '@fontsource/ibm-plex-serif/600.css';
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/inter-tight';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/700.css';
 import '@/styles/global.css';
 
-import EcosystemBar from '@/components/layout/EcosystemBar.astro';
 import Header from '@/components/layout/Header.astro';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import Footer from '@/components/layout/Footer.astro';
@@ -29,14 +25,8 @@ interface Props {
 }
 
 const {
-  locale,
-  title,
-  description,
-  canonicalPath,
-  alternatePath,
-  ogImage = '/images/lpnu-main-building.jpg',
-  breadcrumbs,
-  noindex = false
+  locale, title, description, canonicalPath, alternatePath,
+  ogImage = '/images/lpnu-main-building.jpg', breadcrumbs, noindex = false
 } = Astro.props;
 
 const ui = getUi(locale);
@@ -44,54 +34,76 @@ const origin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://lpnu.ua';
 const canonicalUrl = `${origin}${canonicalPath}`;
 const ukUrl = `${origin}${locale === 'uk' ? canonicalPath : alternatePath}`;
 const enUrl = `${origin}${locale === 'en' ? canonicalPath : alternatePath}`;
-const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${origin}${ogImage}`;
+const ogImageUrl = `${origin}${ogImage}`;
 ---
 
 <!doctype html>
 <html lang={locale} dir="ltr">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="uk" href={ukUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={ukUrl} />
-
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={ui.siteName} />
-    <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
-    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-
+    <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
+    <meta name="theme-color" content="#0B132B" />
+    <ClientRouter />
     <script is:inline>
-      try {
-        const c = localStorage.getItem('lpnu-contrast');
-        const s = localStorage.getItem('lpnu-font-scale');
-        if (c === 'high') document.documentElement.setAttribute('data-contrast', 'high');
-        if (s === '125' || s === '150') document.documentElement.setAttribute('data-font-scale', s);
-      } catch {}
+      (() => {
+        const applyStoredA11y = () => {
+          try {
+            const raw = localStorage.getItem('lpnu-a11y-prefs');
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            const el = document.documentElement;
+            if (p.fontSizePct && p.fontSizePct !== 100) el.setAttribute('data-fontsize', String(p.fontSizePct));
+            else el.removeAttribute('data-fontsize');
+            if (p.contrast === 'high') el.setAttribute('data-contrast', 'high');
+            else el.removeAttribute('data-contrast');
+            if (p.motion === 'reduced') el.setAttribute('data-motion', 'reduced');
+            else el.removeAttribute('data-motion');
+            if (p.spacing) el.setAttribute('data-spacing', 'wide');
+            else el.removeAttribute('data-spacing');
+            if (p.ruler) el.setAttribute('data-ruler', 'on');
+            else el.removeAttribute('data-ruler');
+            if (p.simplify) el.setAttribute('data-simplify', 'on');
+            else el.removeAttribute('data-simplify');
+            if (p.palette && p.palette !== 'default') el.setAttribute('data-palette', p.palette);
+            else el.removeAttribute('data-palette');
+          } catch {}
+        };
+        applyStoredA11y();
+        if (!window.__lpnuA11ySwapBound) {
+          window.__lpnuA11ySwapBound = true;
+          document.addEventListener('astro:after-swap', applyStoredA11y);
+        }
+      })();
     </script>
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
-    <EcosystemBar locale={locale} alternatePath={alternatePath} />
-    <Header locale={locale} />
+    <Header locale={locale} alternatePath={alternatePath} />
     {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs locale={locale} items={breadcrumbs} />}
     <main id="main-content">
       <slot />
     </main>
     <Footer locale={locale} />
+    <div id="reading-ruler" aria-hidden="true"></div>
+    <script>
+      import { initPageEffects } from '@/lib/ui/motion';
+      initPageEffects();
+    </script>
   </body>
 </html>

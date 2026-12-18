@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import HeroFoundation from '@/components/sections/HeroFoundation.astro';
+import EditorialHero from '@/components/sections/EditorialHero.astro';
+import UniversityImpact from '@/components/sections/UniversityImpact.astro';
+import InstituteIndex from '@/components/islands/InstituteIndex.svelte';
+import EditorialUpdates from '@/components/sections/EditorialUpdates.astro';
 ---
 
 <BaseLayout
@@ -10,15 +13,8 @@ import HeroFoundation from '@/components/sections/HeroFoundation.astro';
   canonicalPath="/en"
   alternatePath="/"
 >
-  <HeroFoundation locale="en" />
-
-  <section class="max-w-[1440px] mx-auto px-[var(--gutter)] py-12">
-    <p class="font-mono-tech text-xs font-bold text-[var(--brand-indigo)] m-0 mb-2">PHASE 1 · FOUNDATION</p>
-    <h2 class="font-display text-2xl font-bold m-0 mb-3 text-[var(--ink-primary)]">
-      Architectural foundation & WCAG 2.1 AA shell ready
-    </h2>
-    <p class="text-[var(--ink-secondary)] max-w-2xl m-0">
-      Next milestones (Phases 2–3): typed CmsProvider data layer, all 17 institute routes, admissions explorer, university newsroom, and Meilisearch integration.
-    </p>
-  </section>
+  <EditorialHero locale="en" />
+  <UniversityImpact locale="en" />
+  <InstituteIndex client:load locale="en" />
+  <EditorialUpdates locale="en" />
 </BaseLayout>

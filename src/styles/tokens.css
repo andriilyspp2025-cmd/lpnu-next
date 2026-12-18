@@ -1,211 +1,284 @@
-/* ==========================================================================
-   lpnu-next Design Tokens — Neo-Academic Architectural Precision (1816 x 2026)
-   ========================================================================== */
-
 :root {
-  /* Surfaces */
-  --surface-canvas: #f6f5f0;
-  --surface-card: #ffffff;
-  --surface-stone: #eceae2;
-  --surface-stone-hover: #e2dfd4;
-  --surface-obsidian: #0e1026;
-  --surface-obsidian-elevated: #161938;
+  /* Surfaces — Warm Architectural Stone, Crisp White, Midnight Navy */
+  --surface-canvas: #F6F4EF;
+  --surface-card: #FFFFFF;
+  --surface-stone: #ECE8DF;
+  --surface-navy: #0B132B;
+  --surface-navy-elevated: #0F1A36;
+  --surface-obsidian: #070D1E;
 
   /* Ink */
-  --ink-primary: #101324;
-  --ink-secondary: #484c63;
-  --ink-muted: #666a80;
-  --ink-inverse: #f6f5f0;
-  --ink-inverse-muted: #b8bbd0;
+  --ink-primary: #0B132B;
+  --ink-secondary: #3E465C;
+  --ink-muted: #5B6378;
+  --ink-inverse: #F6F4EF;
+  --ink-inverse-muted: rgba(246, 244, 239, 0.78);
 
-  /* Brand Heritage & Dynamic Accents */
-  --brand-indigo: #2e3192;
-  --brand-indigo-deep: #1b1e66;
-  --brand-indigo-tint: rgba(46, 49, 146, 0.08);
-  --brand-cobalt: #2d5bff;
-  --brand-cobalt-tint: rgba(45, 91, 255, 0.1);
-  --brand-signal: #0076a8;
-  --brand-signal-hover: #005b82;
-  --brand-ochre: #c9922b;
-  --brand-ochre-tint: rgba(201, 146, 43, 0.14);
-  --brand-coral: #d95338;
-  --brand-coral-tint: rgba(217, 83, 56, 0.12);
+  /* Brand & Accents — Royal Navy CTA + Architectural Brass */
+  --brand-navy: #162F6A;
+  --brand-navy-deep: #0E204B;
+  --brand-navy-soft: #EEF1F8;
+  --brand-brass: #C5A059;
+  --brand-brass-light: #9E7B34;
+  --brand-brass-text: #7E6022;
 
-  /* Photographic Scrims & Soft Elevation */
-  --scrim-hero: linear-gradient(96deg, rgba(14, 16, 38, 0.92) 0%, rgba(14, 16, 38, 0.78) 48%, rgba(14, 16, 38, 0.34) 100%);
-  --scrim-card: linear-gradient(180deg, rgba(14, 16, 38, 0) 35%, rgba(14, 16, 38, 0.86) 100%);
-  --shadow-float: 0 20px 50px -16px rgba(14, 16, 38, 0.22);
+  /* Structural 1px Hairlines */
+  --border-hairline: rgba(11, 19, 43, 0.12);
+  --border-strong: rgba(11, 19, 43, 0.26);
+  --border-obsidian: rgba(246, 244, 239, 0.14);
 
-  /* Structural Hairlines */
-  --border-hairline: #dfddd3;
-  --border-strong: #c5c2b4;
-  --border-obsidian: rgba(246, 245, 240, 0.18);
+  /* Tinted Popover Depth */
+  --shadow-popover:
+    0 18px 44px -10px rgba(7, 13, 30, 0.24),
+    0 0 0 1px rgba(11, 19, 43, 0.12);
 
-  /* Typography Stacks (local @fontsource hooks + crisp fallbacks) */
-  --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  /* Typography */
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Fluid Type Scale */
-  --text-hero: clamp(2.25rem, 4.4vw, 4.2rem);
-  --text-h2: clamp(1.65rem, 2.6vw, 2.6rem);
-  --text-h3: clamp(1.2rem, 1.45vw, 1.5rem);
   --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-mono: 0.78rem;
+  --text-sm: 0.9375rem;
 
-  /* Layout & Geometry */
-  --container-max: 1440px;
-  --gutter: clamp(1rem, 2.5vw, 2.25rem);
-  --radius-none: 0px;
-  --radius-frame: 4px;
-  --radius-pill: 9999px;
-  --tap-min: 48px;
-
-  /* Architectural Motion */
-  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
-  --dur-med: 380ms;
-  --dur-slow: 620ms;
-
-  /* Focus Ring */
-  --focus-ring: 2px solid var(--brand-signal);
-  --focus-offset: 2px;
+  /* Fixed Pixel Gutter (Immune to root A++ rem inflation) */
+  --gutter: clamp(16px, 3vw, 48px);
 }
 
-/* Native WCAG AAA High-Contrast Mode */
-[data-contrast='high'] {
+/* Font-Size Steps (polytech-ai 112%–200%) */
+html[data-fontsize='112'] { font-size: 112%; }
+html[data-fontsize='125'] { font-size: 125%; }
+html[data-fontsize='150'] { font-size: 150%; }
+html[data-fontsize='175'] { font-size: 175%; }
+html[data-fontsize='200'] { font-size: 200%; }
+
+/* Wide Text Spacing */
+html[data-spacing='wide'] body {
+  letter-spacing: 0.045em;
+  word-spacing: 0.11em;
+}
+html[data-spacing='wide'] p {
+  line-height: 1.85;
+}
+
+/* Reading Ruler */
+#reading-ruler {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  z-index: 90;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--brand-brass) 16%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--brand-brass-light) 65%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-brass-light) 65%, transparent);
+  will-change: transform;
+}
+
+html[data-ruler='on'] #reading-ruler {
+  display: block;
+}
+
+/* Simplified Reading Mode */
+html[data-simplify='on'] .navy-atmosphere::before,
+html[data-simplify='on'] .spotlight-cell::before {
+  display: none !important;
+}
+html[data-simplify='on'] a {
+  text-decoration: underline;
+}
+
+/* Custom Color Palettes (polytech-ai WCAG AA) */
+html[data-palette='sepia'] {
+  --surface-canvas: #F4ECD8;
+  --surface-card: #EFE4C9;
+  --surface-stone: #E9DEC3;
+  --surface-navy: #33291D;
+  --surface-navy-elevated: #423526;
+  --surface-obsidian: #261E14;
+  --ink-primary: #33291D;
+  --ink-secondary: #54462F;
+  --ink-muted: #6E5D43;
+  --brand-navy: #7A4A12;
+  --brand-navy-deep: #5F380C;
+  --brand-navy-soft: #E5D7BA;
+  --brand-brass: #F2D28B;
+  --brand-brass-light: #8C5818;
+  --brand-brass-text: #6B3F0C;
+  --border-hairline: rgba(51, 41, 29, 0.16);
+  --border-strong: rgba(51, 41, 29, 0.34);
+}
+
+html[data-palette='cool'] {
+  --surface-canvas: #EDF2FA;
+  --surface-card: #FFFFFF;
+  --surface-stone: #DFE8F6;
+  --surface-navy: #14213D;
+  --surface-navy-elevated: #1B2C52;
+  --surface-obsidian: #0E172C;
+  --ink-primary: #14213D;
+  --ink-secondary: #3B4763;
+  --ink-muted: #54617F;
+  --brand-navy: #1D4ED8;
+  --brand-navy-deep: #1E40AF;
+  --brand-navy-soft: #DBEAFE;
+  --brand-brass: #60A5FA;
+  --brand-brass-light: #1D4ED8;
+  --brand-brass-text: #1E40AF;
+  --border-hairline: rgba(20, 33, 61, 0.14);
+  --border-strong: rgba(20, 33, 61, 0.30);
+}
+
+html[data-palette='gray'] {
+  --surface-canvas: #F2F2F2;
+  --surface-card: #FFFFFF;
+  --surface-stone: #E4E4E4;
+  --surface-navy: #1E1E1E;
+  --surface-navy-elevated: #2B2B2B;
+  --surface-obsidian: #121212;
+  --ink-primary: #141414;
+  --ink-secondary: #404040;
+  --ink-muted: #595959;
+  --brand-navy: #2B2B2B;
+  --brand-navy-deep: #141414;
+  --brand-navy-soft: #E0E0E0;
+  --brand-brass: #D4D4D4;
+  --brand-brass-light: #404040;
+  --brand-brass-text: #2B2B2B;
+  --border-hairline: rgba(20, 20, 20, 0.16);
+  --border-strong: rgba(20, 20, 20, 0.34);
+}
+html[data-palette='gray'] img {
+  filter: grayscale(100%);
+}
+
+html[data-palette='darkhc'] {
   --surface-canvas: #000000;
-  --surface-card: #0a0a0a;
-  --surface-stone: #141414;
-  --surface-stone-hover: #222222;
+  --surface-card: #08080A;
+  --surface-stone: #121216;
+  --surface-navy: #000000;
+  --surface-navy-elevated: #0A0A0D;
   --surface-obsidian: #000000;
-  --surface-obsidian-elevated: #111111;
-
-  --ink-primary: #ffffff;
-  --ink-secondary: #f2f2f2;
-  --ink-muted: #e5e5e5;
-  --ink-inverse: #ffffff;
-  --ink-inverse-muted: #e5e5e5;
-
-  --brand-indigo: #ffe600;
-  --brand-indigo-deep: #ffd000;
-  --brand-indigo-tint: rgba(255, 230, 0, 0.14);
-  --brand-cobalt: #ffe600;
-  --brand-cobalt-tint: rgba(255, 230, 0, 0.16);
-  --brand-signal: #ffe600;
-  --brand-signal-hover: #ffffff;
-  --brand-ochre: #ffe600;
-  --brand-ochre-tint: rgba(255, 230, 0, 0.18);
-  --brand-coral: #ffe600;
-  --brand-coral-tint: rgba(255, 230, 0, 0.18);
-  --scrim-hero: linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.86) 100%);
-  --scrim-card: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.95) 100%);
-  --shadow-float: none;
-
-  --border-hairline: #ffffff;
-  --border-strong: #ffe600;
-  --border-obsidian: #ffffff;
-  --focus-ring: 3px solid #ffe600;
+  --ink-primary: #FFFFFF;
+  --ink-secondary: #E4E4E7;
+  --ink-muted: #D4D4D8;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #E4E4E7;
+  --brand-navy: #FFD60A;
+  --brand-navy-deep: #E5C000;
+  --brand-navy-soft: #1C1C22;
+  --brand-brass: #FFD60A;
+  --brand-brass-light: #FFD60A;
+  --brand-brass-text: #FFD60A;
+  --border-hairline: rgba(255, 255, 255, 0.38);
+  --border-strong: rgba(255, 214, 10, 0.85);
+  --border-obsidian: rgba(255, 255, 255, 0.38);
+  --shadow-popover: 0 0 0 2px #FFD60A;
 }
 
-/* Accessible Font Scale Modes */
-html[data-font-scale='125'] {
-  font-size: 112.5%;
+/* Native High Contrast Mode — Always Wins Over Any Palette */
+html[data-contrast='high'] {
+  --surface-canvas: #000000;
+  --surface-card: #09090B;
+  --surface-stone: #121216;
+  --surface-navy: #000000;
+  --surface-navy-elevated: #09090B;
+  --surface-obsidian: #000000;
+
+  --ink-primary: #FFFFFF;
+  --ink-secondary: #E4E4E7;
+  --ink-muted: #D4D4D8;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #E4E4E7;
+
+  --brand-navy: #FFE600;
+  --brand-navy-deep: #E5CF00;
+  --brand-navy-soft: #1C1C22;
+  --brand-brass: #FFE600;
+  --brand-brass-light: #FFE600;
+  --brand-brass-text: #FFE600;
+
+  --border-hairline: rgba(255, 255, 255, 0.45);
+  --border-strong: rgba(255, 230, 0, 0.90);
+  --border-obsidian: rgba(255, 255, 255, 0.45);
+  --shadow-popover: 0 0 0 2px #FFE600;
 }
 
-html[data-font-scale='150'] {
-  font-size: 125%;
+html[data-contrast='high'] .lpnu-logo-light,
+html[data-palette='darkhc'] .lpnu-logo-light {
+  filter: brightness(0) invert(1);
 }
 
-/* Global Focus & Skip-Link Primitives */
+html[data-contrast='high'] a {
+  text-decoration: underline;
+}
+
+/* Crisp Focus Rings */
 :focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: 2px solid var(--brand-brass-light);
+  outline-offset: 3px;
+}
+html[data-contrast='high'] :focus-visible {
+  outline: 3px solid #FFE600;
+  outline-offset: 3px;
 }
 
+/* Accessible Skip Link */
 .skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0.75rem;
-  z-index: 1000;
-  background: var(--brand-indigo);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-weight: 700;
+  position: fixed;
+  top: -120px;
+  left: var(--gutter);
+  z-index: 100;
   padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-frame);
+  border-radius: 9999px;
+  background: var(--brand-navy);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
+  transition: top 160ms ease;
 }
+.skip-link:focus { top: 12px; }
+html[data-contrast='high'] .skip-link,
+html[data-palette='darkhc'] .skip-link { color: #000000; }
 
-[data-contrast='high'] .skip-link {
-  color: #000000;
-}
-
-.skip-link:focus {
-  left: 1rem;
-}
-
-/* Architectural Keyframe Primitives */
-@keyframes hairline-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Scroll-Reveal Utility Classes (IntersectionObserver) */
-.reveal {
+/* Scroll Reveal & Reduced Motion */
+.reveal,
+.reveal-stagger {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity var(--dur-slow) var(--ease-arch), transform var(--dur-slow) var(--ease-arch);
+  transform: translate3d(0, 16px, 0);
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-idx, 0) * 65ms);
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal-stagger.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-[data-contrast='high'] .reveal {
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='reduced'] .reveal,
+html[data-motion='reduced'] .reveal-stagger {
   opacity: 1;
   transform: none;
 }
 
-/* Respect User Motion Preferences Globally */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto !important; }
+  .reveal,
+  .reveal-stagger { opacity: 1; transform: none; transition: none; }
 }
