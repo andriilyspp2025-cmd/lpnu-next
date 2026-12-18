@@ -1,36 +1,5 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-
+import NotFoundView from '@/components/templates/NotFoundView.astro';
 Astro.response.status = 404;
 ---
-
-<BaseLayout
-  locale="uk"
-  title="Сторінку не знайдено (404) | Національний університет «Львівська політехніка»"
-  description="Запитувану сторінку не знайдено. Скористайтеся швидкими посиланнями або пошуком по порталу Львівської політехніки."
-  canonicalPath="/404"
-  alternatePath="/en"
-  noindex={true}
-  breadcrumbs={[{ label: 'Помилка 404' }]}
->
-  <section class="max-w-[1440px] mx-auto px-[var(--gutter)] py-16">
-    <div class="text-[0.875rem] font-semibold text-[var(--brand-brass-text)] mb-3">Помилка 404</div>
-    <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] m-0 mb-4 text-[var(--ink-primary)]">
-      Запитувану сторінку не знайдено
-    </h1>
-    <p class="text-[var(--ink-secondary)] max-w-xl m-0 mb-8">
-      Можливо, адреса змінилася або була введена з одруківкою. Скористайтеся головною сторінкою чи розділом для вступників.
-    </p>
-
-    <div class="flex flex-wrap gap-4">
-      <a href="/" class="btn-sweep-primary min-h-[48px] px-6 rounded-full bg-[var(--brand-navy)] text-white btn-primary font-medium text-[0.9375rem] no-underline inline-flex items-center gap-2 active:scale-[0.98] transition-all">
-        <span>На головну</span>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-      </a>
-      <a href="/vstupnyku" class="btn-sweep-secondary min-h-[48px] px-6 rounded-full border border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] font-medium text-[0.9375rem] no-underline inline-flex items-center gap-2 active:scale-[0.98] transition-all">
-        <span>Вступнику</span>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-      </a>
-    </div>
-  </section>
-</BaseLayout>
+<NotFoundView locale="uk" />

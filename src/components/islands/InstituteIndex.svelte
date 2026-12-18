@@ -4,10 +4,13 @@
 
   interface Props {
     locale: Locale;
+    showSearch?: boolean;
+    useDirectoryUrls?: boolean;
   }
 
-  let { locale }: Props = $props();
+  let { locale, showSearch = false, useDirectoryUrls = false }: Props = $props();
   let filter = $state<'all' | InstituteCategory>('all');
+  let query = $state('');
   let tabEls = $state<Record<string, HTMLButtonElement | null>>({});
   let barLeft = $state(0);
   let barWidth = $state(0);
@@ -21,9 +24,26 @@
     { id: 'social' as const, label: uk ? 'Економіка, право, освіта' : 'Economics & Society' }
   ]);
 
-  let visibleInstitutes = $derived(
-    filter === 'all' ? INSTITUTES : INSTITUTES.filter((item) => item.category === filter)
-  );
+  let visibleInstitutes = $derived.by(() => {
+    const q = query.trim().toLowerCase();
+    return INSTITUTES.filter((item) => {
+      if (filter !== 'all' && item.category !== filter) return false;
+      if (!q) return true;
+      return (
+        item.acronymUk.toLowerCase().includes(q) ||
+        item.acronymEn.toLowerCase().includes(q) ||
+        item.nameUk.toLowerCase().includes(q) ||
+        item.nameEn.toLowerCase().includes(q) ||
+        item.focusUk.toLowerCase().includes(q) ||
+        item.focusEn.toLowerCase().includes(q)
+      );
+    });
+  });
+
+  function instHref(slug: string): string {
+    const base = useDirectoryUrls ? `/institutes${slug}` : slug;
+    return uk ? base : `/en${base}`;
+  }
 
   function syncUnderline() {
     const el = tabEls[filter];
@@ -32,12 +52,7 @@
     barWidth = el.offsetWidth;
   }
 
-  $effect(() => {
-    filter;
-    uk;
-    requestAnimationFrame(syncUnderline);
-  });
-
+  $effect(() => { filter; uk; requestAnimationFrame(syncUnderline); });
   $effect(() => {
     window.addEventListener('resize', syncUnderline);
     return () => window.removeEventListener('resize', syncUnderline);
@@ -62,6 +77,18 @@
       </div>
     </div>
 
+    {#if showSearch}
+      <div class="mb-5">
+        <input
+          bind:value={query}
+          type="search"
+          placeholder={uk ? 'Пошук інституту за абревіатурою або напрямом…' : 'Filter institutes by acronym, name, or field…'}
+          aria-label={uk ? 'Пошук інституту' : 'Search institutes'}
+          class="w-full md:max-w-md min-h-[44px] px-4 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+        />
+      </div>
+    {/if}
+
     <div class="relative flex flex-nowrap overflow-x-auto gap-6 sm:gap-8 border-b border-[var(--border-hairline)] [scrollbar-width:none]" role="tablist" aria-label={uk ? 'Фільтр інститутів за напрямом' : 'Filter institutes by field'}>
       {#each categories as cat}
         <button
@@ -71,21 +98,15 @@
           aria-selected={filter === cat.id}
           onclick={() => (filter = cat.id)}
           class="min-h-[44px] py-3 whitespace-nowrap shrink-0 text-[0.9375rem] sm:text-[1rem] cursor-pointer transition-colors {filter === cat.id ? 'font-semibold text-[var(--brand-navy)]' : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'}"
-        >
-          {cat.label}
-        </button>
+        >{cat.label}</button>
       {/each}
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[var(--brand-brass-light)] transition-all duration-300 ease-editorial"
-        style={`width: ${barWidth}px; transform: translateX(${barLeft}px);`}
-      ></div>
+      <div aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[var(--brand-brass-light)] transition-all duration-300 ease-editorial" style={`width: ${barWidth}px; transform: translateX(${barLeft}px);`}></div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 border-x border-[var(--border-hairline)]">
       {#each visibleInstitutes as inst}
         <a
-          href={uk ? inst.slug : `/en${inst.slug}`}
+          href={instHref(inst.slug)}
           class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] lg:odd:border-r hover:bg-[var(--surface-canvas)] active:scale-[0.995] transition-all ease-editorial group"
         >
           <div class="grid sm:grid-cols-[88px_1fr] items-baseline gap-1 sm:gap-4 min-w-0">
@@ -96,36 +117,21 @@
               <h3 class="text-[1.0625rem] font-medium leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] m-0 transition-colors">
                 {uk ? inst.nameUk : inst.nameEn}
               </h3>
-              <p class="text-[0.875rem] text-[var(--ink-secondary)] mt-1 mb-0">
-                {uk ? inst.focusUk : inst.focusEn}
-              </p>
+              <p class="text-[0.875rem] text-[var(--ink-secondary)] mt-1 mb-0">{uk ? inst.focusUk : inst.focusEn}</p>
             </div>
           </div>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] group-hover:translate-x-1 transition-all ease-editorial">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] group-hover:translate-x-1 transition-all ease-editorial"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </a>
       {/each}
 
-      {#if filter === 'all'}
-        <a
-          href={uk ? '/vstupnyku' : '/en/vstupnyku'}
-          class="navy-atmosphere p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] hover:border-[var(--brand-brass)] text-white transition-colors group"
-        >
+      {#if filter === 'all' && !query.trim()}
+        <a href={uk ? '/admissions' : '/en/admissions'} class="navy-atmosphere p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] hover:border-[var(--brand-brass)] text-white transition-colors group">
           <div class="relative z-10">
-            <div class="text-[0.8125rem] font-medium text-[var(--brand-brass)] mb-1">
-              {uk ? 'Вступнику' : 'Admissions'}
-            </div>
-            <h3 class="text-[1.0625rem] font-semibold leading-snug text-white m-0">
-              {uk ? 'Не знаєте, що обрати? Підбір спеціальності' : 'Not sure which track fits? Program Finder'}
-            </h3>
-            <p class="text-[0.875rem] text-white/80 mt-1 mb-0">
-              {uk ? 'Порівняйте програми за предметами НМТ та балами.' : 'Compare degree tracks by exam requirements.'}
-            </p>
+            <div class="text-[0.8125rem] font-medium text-[var(--brand-brass)] mb-1">{uk ? 'Вступнику' : 'Admissions'}</div>
+            <h3 class="text-[1.0625rem] font-semibold leading-snug text-white m-0">{uk ? 'Не знаєте, що обрати? Підбір спеціальності' : 'Not sure which track fits? Program Finder'}</h3>
+            <p class="text-[0.875rem] text-white/80 mt-1 mb-0">{uk ? 'Порівняйте програми за предметами НМТ та балами.' : 'Compare degree tracks by exam requirements.'}</p>
           </div>
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="relative z-10 shrink-0 text-[var(--brand-brass)] transition-transform duration-300 group-hover:translate-x-1">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="relative z-10 shrink-0 text-[var(--brand-brass)] transition-transform duration-300 group-hover:translate-x-1"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </a>
       {/if}
     </div>

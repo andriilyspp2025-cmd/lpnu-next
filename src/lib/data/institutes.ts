@@ -1,3 +1,6 @@
+import { NEWS_ITEMS } from '@/data/news-full';
+import { PROGRAMS } from '@/data/programs';
+
 export type InstituteCategory = 'computing' | 'engineering' | 'sciences' | 'social';
 
 export interface InstituteItem {
@@ -78,7 +81,34 @@ export function buildSearchEntries(
   groups: { services: string; institutes: string; programs: string }
 ): SearchEntry[] {
   const uk = locale === 'uk';
+  const pre = uk ? '' : '/en';
+  const degLabel = (d: string) =>
+    d === 'bachelor' ? (uk ? 'Бакалавр' : 'Bachelor') : d === 'master' ? (uk ? 'Магістр' : 'Master') : 'PhD';
+
+  const pages: SearchEntry[] = [
+    { slug: '/institutes', u: 'Усі 17 інститутів', e: 'All 17 Institutes', du: 'Повний каталог інститутів, кафедр і деканатів', de: 'Directory of all 17 institutes, departments & offices' },
+    { slug: '/programs', u: 'Каталог освітніх програм', e: 'Degree Program Directory', du: 'Бакалаврат, магістратура, аспірантура (PhD)', de: 'Bachelor, Master, and Doctoral degree programs' },
+    { slug: '/admissions', u: 'Вступнику 2027 · Калькулятор НМТ', e: 'Admissions 2027 · NMT Calculator', du: 'Етапи вступу, правила прийому, калькулятор балу', de: 'Admission stages, rules, and competitive score calculator' },
+    { slug: '/students', u: 'Студенту · Розклад і ВНС', e: 'Students · Timetables & VNS', du: 'Особистий кабінет, стипендії, гуртожитки, самоврядування', de: 'Student cabinet, scholarships, dormitories & board' },
+    { slug: '/staff', u: 'Працівнику університету', e: 'Faculty & Staff', du: 'Нормативні документи, Вчена рада, підвищення кваліфікації', de: 'Governance, Academic Senate, and staff services' },
+    { slug: '/alumni', u: 'Випускнику та спільноті', e: 'Alumni Community', du: 'Асоціація випускників, верифікація дипломів, менторство', de: 'Alumni association, diploma verification & mentorship' },
+    { slug: '/about', u: 'Про Львівську політехніку', e: 'About Lviv Polytechnic', du: 'Історія від 1816 року, керівництво, стратегія та ISO 9001', de: 'Heritage since 1816, leadership, strategy & ISO 9001' },
+    { slug: '/rankings', u: 'Рейтинги університету (THE WUR, QS)', e: 'University Rankings (THE WUR, QS)', du: 'Позиції у світових та національних академічних рейтингах', de: 'International & national academic rankings' },
+    { slug: '/science', u: 'Наука і дослідження', e: 'Science & Research', du: 'Наукові школи, лабораторії, спецради, архів ENA', de: 'Research schools, labs, dissertation councils & ENA' },
+    { slug: '/projects', u: 'Проєкти, гранти та Tech Startup School', e: 'Projects, Grants & SID City', du: 'Horizon Europe, Erasmus+, інноваційна екосистема', de: 'Horizon Europe, Erasmus+, Tech Startup School & SID City' },
+    { slug: '/news', u: 'Новини університету', e: 'University Newsroom', du: 'Редакційні матеріали, міжнародні партнерства, кампус', de: 'Editorial coverage, alliances & campus updates' },
+    { slug: '/events', u: 'Календар подій', e: 'Events Calendar', du: 'Конференції, дні відкритих дверей, наукові семінари', de: 'Conferences, open days & academic seminars' },
+    { slug: '/memory', u: 'Книга пам’яті та стійкості', e: 'Memory Book & Resilience', du: '«Книга пам’яті» та «Політехніки – для перемоги»', de: 'In memoriam and university resilience initiatives' }
+  ].map((p) => ({
+    group: groups.services,
+    badge: uk ? 'Розділ' : 'Section',
+    title: uk ? p.u : p.e,
+    meta: uk ? p.du : p.de,
+    href: `${pre}${p.slug}`
+  }));
+
   return [
+    ...pages,
     ...CORE_SERVICES.map((s) => ({
       group: groups.services,
       badge: uk ? 'Сервіс' : 'Service',
@@ -92,15 +122,21 @@ export function buildSearchEntries(
       badge: uk ? inst.acronymUk : inst.acronymEn,
       title: uk ? inst.nameUk : inst.nameEn,
       meta: uk ? inst.focusUk : inst.focusEn,
-      href: uk ? inst.slug : `/en${inst.slug}`
+      href: `${pre}/institutes${inst.slug}`
     })),
-    ...FEATURED_PROGRAMS.map((p) => ({
+    ...PROGRAMS.map((p) => ({
       group: groups.programs,
-      badge: uk ? 'Програма' : 'Program',
+      badge: `${p.code} · ${degLabel(p.degree)}`,
       title: uk ? p.titleUk : p.titleEn,
-      meta: uk ? p.metaUk : p.metaEn,
-      href: p.href,
-      external: true
+      meta: uk ? p.summaryUk : p.summaryEn,
+      href: `${pre}/programs?q=${encodeURIComponent(p.code)}`
+    })),
+    ...NEWS_ITEMS.map((n) => ({
+      group: groups.services,
+      badge: uk ? n.badgeUk : n.badgeEn,
+      title: uk ? n.titleUk : n.titleEn,
+      meta: `${uk ? n.dateUk : n.dateEn} — ${uk ? n.summaryUk : n.summaryEn}`,
+      href: `${pre}/news/${n.slug}`
     }))
   ];
 }

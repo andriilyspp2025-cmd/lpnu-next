@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import NewsArchive from '@/components/islands/NewsArchive.svelte';
+---
+
+<BaseLayout
+  locale="en"
+  title="University News | Lviv Polytechnic"
+  description="Editorial coverage of international partnerships, scientific breakthroughs, academic governance, and student initiatives at Lviv Polytechnic."
+  canonicalPath="/en/news"
+  alternatePath="/news"
+  breadcrumbs={[{ label: 'News' }]}
+>
+  <PageHero
+    variant="stone"
+    eyebrow="University Newsroom"
+    title="News and"
+    italicAccent="editorial updates"
+    lead="Key academic milestones, European alliances, engineering research highlights, and campus stories."
+    actions={[{ label: 'Events Calendar', href: '/en/events' }]}
+  />
+  <NewsArchive client:load locale="en" />
+</BaseLayout>

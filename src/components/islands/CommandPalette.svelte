@@ -30,10 +30,10 @@
 
   let filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return allEntries.slice(0, 10);
-    return allEntries.filter(
-      (i) => i.title.toLowerCase().includes(q) || i.badge.toLowerCase().includes(q) || i.meta.toLowerCase().includes(q)
-    );
+    if (!q) return allEntries.slice(0, 12);
+    return allEntries
+      .filter((i) => i.title.toLowerCase().includes(q) || i.badge.toLowerCase().includes(q) || i.meta.toLowerCase().includes(q))
+      .slice(0, 24);
   });
 
   function openPalette() {

@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { RANKING_ENTRIES } from '@/data/pages';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+---
+
+<BaseLayout
+  locale={locale}
+  title={uk ? 'Рейтинги Львівської політехніки | НУ ЛП' : 'University Rankings | Lviv Polytechnic'}
+  description={uk ? 'Позиції Національного університету «Львівська політехніка» у світових рейтингах THE WUR 2027, QS World University Rankings, THE Impact та національних рейтингах України.' : 'Lviv Polytechnic positions in THE World University Rankings 2027, QS Rankings, THE Impact, and Ukrainian national standings.'}
+  canonicalPath={uk ? '/rankings' : '/en/rankings'}
+  alternatePath={uk ? '/en/rankings' : '/rankings'}
+  breadcrumbs={[{ label: uk ? 'Рейтинги' : 'Rankings' }]}
+>
+  <PageHero
+    variant="navy"
+    eyebrow={uk ? 'Міжнародне визнання' : 'Global Standings'}
+    title={uk ? 'Університет у рейтингах' : 'University Rankings'}
+    lead={uk ? 'Підтверджена академічна якість, наукова продуктивність і репутація серед роботодавців у глобальних та українських рейтингах.' : 'Verified research impact, academic standing, and employer reputation across global and national rankings.'}
+    facts={[
+      { value: '#3', label: uk ? 'В Україні (THE WUR 2027)' : 'In Ukraine (THE WUR 2027)' },
+      { value: '#2', label: uk ? 'Серед технічних ЗВО (QS)' : 'Technical HEIs (QS)' },
+      { value: '18.12.2026', label: uk ? 'Актуальність даних' : 'Date modified' }
+    ]}
+  />
+
+  <section class="bg-[var(--surface-card)] py-14 sm:py-20">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
+      <div class="overflow-x-auto border border-[var(--border-hairline)]">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-[var(--surface-canvas)] border-b border-[var(--border-hairline)] text-[0.8125rem] font-semibold text-[var(--ink-muted)]">
+            <tr>
+              <th class="p-4">{uk ? 'Рейтинг' : 'Ranking System'}</th>
+              <th class="p-4">{uk ? 'Рік' : 'Year'}</th>
+              <th class="p-4">{uk ? 'Позиція' : 'Rank'}</th>
+              <th class="p-4">{uk ? 'Діапазон / Охоплення' : 'Global Band'}</th>
+              <th class="p-4">{uk ? 'Коментар' : 'Summary'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-hairline)] text-[0.9375rem]">
+            {RANKING_ENTRIES.map((r) => (
+              <tr class="hover:bg-[var(--surface-canvas)] transition-colors">
+                <td class="p-4 font-semibold text-[var(--ink-primary)]">{uk ? r.systemUk : r.systemEn}</td>
+                <td class="p-4 tabular-nums text-[var(--ink-secondary)]">{r.year}</td>
+                <td class="p-4 font-semibold text-[var(--brand-brass-text)]">{r.rank}</td>
+                <td class="p-4 tabular-nums text-[var(--ink-primary)]">{uk ? r.scopeUk : r.scopeEn}</td>
+                <td class="p-4 text-[var(--ink-secondary)]">{uk ? r.noteUk : r.noteEn}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-8">
+        <a href={`${pre}/about`} class="text-[0.9375rem] font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline">
+          {uk ? '← Детальніше про університет' : '← Back to About Lviv Polytechnic'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

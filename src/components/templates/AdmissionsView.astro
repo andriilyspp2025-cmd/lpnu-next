@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import NmtCalculator from '@/components/islands/NmtCalculator.svelte';
+import type { Locale } from '@/lib/i18n/navigation';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const uk = locale === 'uk';
+const pre = uk ? '' : '/en';
+
+const steps = [
+  { num: '01', title: uk ? 'Вибір програми та розрахунок НМТ' : 'Choose a track & estimate NMT', desc: uk ? 'Перегляньте каталог спеціальностей і розрахуйте конкурсний бал нижче.' : 'Compare degree programs and estimate your competitive score below.' },
+  { num: '02', title: uk ? 'Подання електронної заяви (ЄДЕБО)' : 'Submit online application (EDBO)', desc: uk ? 'Реєстрація електронного кабінету на vstup.edbo.gov.ua у встановлені строки.' : 'Register your applicant cabinet at vstup.edbo.gov.ua during admissions windows.' },
+  { num: '03', title: uk ? 'Підтвердження вибору та зарахування' : 'Confirm offer & enroll', desc: uk ? 'Виконання вимог до зарахування через електронний кабінет або приймальну комісію.' : 'Complete enrollment confirmation online or with the Admissions Office.' }
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={uk ? 'Вступнику 2027 | Львівська політехніка' : 'Admissions 2027 | Lviv Polytechnic'}
+  description={uk ? 'Правила прийому 2027, інтерактивний калькулятор балу НМТ, підготовчі програми та контакти приймальної комісії НУ «Львівська політехніка».' : '2027 admissions rules, NMT competitive score calculator, Winter Admissions, and Admissions Office contacts.'}
+  canonicalPath={uk ? '/admissions' : '/en/admissions'}
+  alternatePath={uk ? '/en/admissions' : '/admissions'}
+  breadcrumbs={[{ label: uk ? 'Вступнику' : 'Admissions' }]}
+>
+  <PageHero
+    variant="navy"
+    eyebrow={uk ? 'Вступна кампанія 2027' : 'Admissions 2027'}
+    title={uk ? 'Вступнику' : 'Admissions'}
+    italicAccent={uk ? 'Львівської політехніки' : 'at Lviv Polytechnic'}
+    lead={uk ? 'Покроковий гід абітурієнта: 17 інститутів, понад 100 освітніх програм, інтерактивний калькулятор НМТ та прямі контакти приймальної комісії.' : 'Step-by-step admissions guide: 17 institutes, interactive score estimator, and direct Admissions Office support.'}
+    actions={[
+      { label: uk ? 'Каталог програм' : 'Browse Programs', href: `${pre}/programs` },
+      { label: uk ? 'Портал вступу (vstup.lpnu.ua)' : 'Official Admissions Portal', href: 'https://vstup.lpnu.ua', external: true }
+    ]}
+    facts={[
+      { value: '17', label: uk ? 'Навчально-наукових інститутів' : 'Academic institutes' },
+      { value: '130+', label: uk ? 'Поріг бюджетних заяв (орієнтир)' : 'Baseline competitive score' },
+      { value: 'entrance@lpnu.ua', label: uk ? 'Приймальна комісія' : 'Admissions Office' }
+    ]}
+  />
+
+  <section class="bg-[var(--surface-canvas)] py-14 sm:py-20 space-y-14">
+    <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-12">
+      <div class="grid md:grid-cols-3 gap-px bg-[var(--border-hairline)] border border-[var(--border-hairline)]">
+        {steps.map((s) => (
+          <div class="bg-[var(--surface-card)] p-6 sm:p-8">
+            <div class="font-display text-sm font-semibold text-[var(--brand-brass-text)] tabular-nums mb-3">{s.num}</div>
+            <h2 class="font-display text-lg font-medium text-[var(--ink-primary)] m-0 mb-2">{s.title}</h2>
+            <p class="text-[0.9375rem] text-[var(--ink-secondary)] m-0 leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <NmtCalculator client:load locale={locale} />
+
+      <div id="winter" class="navy-atmosphere text-white p-8 sm:p-10 grid lg:grid-cols-12 gap-6 items-center">
+        <div class="relative z-10 lg:col-span-8">
+          <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass)] mb-2">{uk ? 'Підготовка до НМТ та конкурси' : 'Winter Preparation Tracks'}</div>
+          <h2 class="font-display text-2xl font-medium text-white m-0 mb-2">
+            {uk ? '«Зимовий вступ» і Nulp Open 2027' : 'Winter Admissions & Nulp Open 2027'}
+          </h2>
+          <p class="text-[0.9375rem] text-white/80 m-0 max-w-2xl">
+            {uk ? 'Підготовчі курси з математики, фізики та української мови, дні відкритих дверей і консультації приймальної комісії: м. Львів, вул. С. Бандери, 12 (Головний корпус, ауд. 114).' : 'Preparation courses, campus open days, and Admissions Office guidance at 12 Stepana Bandery St., Room 114.'}
+          </p>
+        </div>
+        <div class="relative z-10 lg:col-span-4 flex lg:justify-end">
+          <a href={`${pre}/events`} class="px-6 py-3 rounded-full border border-white/25 hover:border-[var(--brand-brass)] text-white hover:text-[var(--brand-brass)] font-medium no-underline transition-colors">
+            {uk ? 'Календар вступника →' : 'Admissions Calendar →'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
