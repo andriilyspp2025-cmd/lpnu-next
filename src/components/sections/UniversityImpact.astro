@@ -13,24 +13,30 @@ const pre = uk ? '' : '/en';
 const kpis = [
   {
     value: '1816',
+    countTo: 1816,
     label: uk ? 'Рік заснування' : 'Year Founded',
     note: uk ? 'Найстаріший технічний університет України' : 'Oldest technical university in Ukraine',
     href: `${pre}/lvivska-politekhnika`
   },
   {
     value: '17',
+    countTo: 17,
     label: uk ? 'Інститутів у структурі' : 'Academic Institutes',
     note: uk ? 'Від ІТ і архітектури до енергетики та права' : 'From computing & architecture to energy & law',
     href: '#institutes'
   },
   {
     value: '32 651',
+    countTo: 32651,
+    countFormat: 'space',
     label: uk ? 'Здобувач освіти' : 'Enrolled Students',
     note: uk ? 'Бакалаврат, магістратура та аспірантура' : 'Bachelor, Master, and Doctoral tracks',
     href: `${pre}/lvivska-politekhnika#stats`
   },
   {
     value: '#3',
+    countTo: 3,
+    countPrefix: '#',
     label: uk ? 'В Україні за THE WUR' : 'In Ukraine (THE WUR)',
     note: uk ? 'Лідерство у рейтингах Times Higher Education та QS' : 'Leading Times Higher Education & QS standings',
     href: `${pre}/rankings`
@@ -52,7 +58,12 @@ const kpis = [
           ]}
         >
           <div class="flex items-start justify-between gap-3">
-            <span class="font-display font-medium tabular-nums text-[clamp(2.75rem,4.8vw,4.5rem)] tracking-[-0.035em] text-white group-hover:text-[var(--brand-brass)] leading-none transition-colors duration-300">
+            <span
+              data-count-to={item.countTo}
+              data-count-format={item.countFormat}
+              data-count-prefix={item.countPrefix}
+              class="font-display font-medium tabular-nums text-[clamp(2.75rem,4.8vw,4.5rem)] tracking-[-0.035em] text-white group-hover:text-[var(--brand-brass)] leading-none transition-colors duration-300"
+            >
               {item.value}
             </span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/45 group-hover:text-[var(--brand-brass)] group-hover:translate-x-1 transition-all duration-300 ease-editorial shrink-0 mt-1.5">

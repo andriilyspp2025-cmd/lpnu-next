@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/inter-tight';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
@@ -57,15 +58,37 @@ const ogImageUrl = `${origin}${ogImage}`;
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
     <meta name="theme-color" content="#0B132B" />
+    <ClientRouter />
     <script is:inline>
-      try {
-        const c = localStorage.getItem('lpnu-contrast');
-        const s = localStorage.getItem('lpnu-font-scale');
-        const m = localStorage.getItem('lpnu-reduce-motion');
-        if (c === 'high') document.documentElement.setAttribute('data-contrast', 'high');
-        if (s === '125' || s === '150') document.documentElement.setAttribute('data-font-scale', s);
-        if (m === 'true') document.documentElement.setAttribute('data-reduce-motion', 'true');
-      } catch {}
+      (() => {
+        const applyStoredA11y = () => {
+          try {
+            const raw = localStorage.getItem('lpnu-a11y-prefs');
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            const el = document.documentElement;
+            if (p.fontSizePct && p.fontSizePct !== 100) el.setAttribute('data-fontsize', String(p.fontSizePct));
+            else el.removeAttribute('data-fontsize');
+            if (p.contrast === 'high') el.setAttribute('data-contrast', 'high');
+            else el.removeAttribute('data-contrast');
+            if (p.motion === 'reduced') el.setAttribute('data-motion', 'reduced');
+            else el.removeAttribute('data-motion');
+            if (p.spacing) el.setAttribute('data-spacing', 'wide');
+            else el.removeAttribute('data-spacing');
+            if (p.ruler) el.setAttribute('data-ruler', 'on');
+            else el.removeAttribute('data-ruler');
+            if (p.simplify) el.setAttribute('data-simplify', 'on');
+            else el.removeAttribute('data-simplify');
+            if (p.palette && p.palette !== 'default') el.setAttribute('data-palette', p.palette);
+            else el.removeAttribute('data-palette');
+          } catch {}
+        };
+        applyStoredA11y();
+        if (!window.__lpnuA11ySwapBound) {
+          window.__lpnuA11ySwapBound = true;
+          document.addEventListener('astro:after-swap', applyStoredA11y);
+        }
+      })();
     </script>
     <slot name="head" />
   </head>
@@ -77,58 +100,10 @@ const ogImageUrl = `${origin}${ogImage}`;
       <slot />
     </main>
     <Footer locale={locale} />
-    <script is:inline>
-      (() => {
-        const reduced =
-          document.documentElement.getAttribute('data-reduce-motion') === 'true' ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const nodes = document.querySelectorAll('.reveal');
-        if (reduced || !('IntersectionObserver' in window)) {
-          nodes.forEach((el) => el.classList.add('is-visible'));
-        } else if (nodes.length) {
-          const obs = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
-            });
-          }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-          nodes.forEach((el) => obs.observe(el));
-        }
-
-        const heroImg = document.querySelector('[data-hero-parallax]');
-        if (!reduced && heroImg) {
-          let raf = 0;
-          const update = () => {
-            raf = 0;
-            const y = Math.min(window.scrollY, 640);
-            const scale = 1.02 + y * 0.00012;
-            heroImg.style.transform = `translate3d(0, ${(y * 0.05).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-          };
-          window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-        }
-
-        if (!reduced) {
-          document.querySelectorAll('[data-spotlight-group]').forEach((group) => {
-            const cells = group.querySelectorAll('.spotlight-cell');
-            if (!cells.length) return;
-            let raf = 0;
-            let lx = 0;
-            let ly = 0;
-            const paint = () => {
-              raf = 0;
-              cells.forEach((cell) => {
-                const r = cell.getBoundingClientRect();
-                cell.style.setProperty('--mx', `${(lx - r.left).toFixed(1)}px`);
-                cell.style.setProperty('--my', `${(ly - r.top).toFixed(1)}px`);
-              });
-            };
-            group.addEventListener('pointermove', (e) => {
-              lx = e.clientX;
-              ly = e.clientY;
-              if (!raf) raf = requestAnimationFrame(paint);
-            }, { passive: true });
-          });
-        }
-      })();
+    <div id="reading-ruler" aria-hidden="true"></div>
+    <script>
+      import { initPageEffects } from '@/lib/ui/motion';
+      initPageEffects();
     </script>
   </body>
 </html>

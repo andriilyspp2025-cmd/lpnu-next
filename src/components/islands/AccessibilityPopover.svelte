@@ -1,140 +1,155 @@
 <script lang="ts">
-  interface Props {
-    regionLabel: string;
-    buttonLabel: string;
-    menuTitle: string;
-    contrastLabel: string;
-    reduceMotionLabel: string;
-    fontScaleLabel: string;
-    fontReset: string;
-    font125: string;
-    font150: string;
-    closeLabel: string;
-  }
+  import {
+    FONT_SIZES, type A11yPrefs, type FontSizePct, type PaletteId,
+    defaultA11yPrefs, getA11yCopy, hasActiveA11yPrefs, loadA11yPrefs,
+    resetA11yPrefs, revealTransition, saveA11yPrefs
+  } from '@/lib/a11y/prefs';
+  import type { Locale } from '@/lib/i18n/navigation';
 
-  let {
-    regionLabel, buttonLabel, menuTitle, contrastLabel, reduceMotionLabel,
-    fontScaleLabel, fontReset, font125, font150, closeLabel
-  }: Props = $props();
-
+  let { locale }: { locale: Locale } = $props();
   let open = $state(false);
-  let highContrast = $state(false);
-  let reduceMotion = $state(false);
-  let fontScale = $state<'100' | '125' | '150'>('100');
+  let resetArmed = $state(false);
+  let prefs = $state<A11yPrefs>(defaultA11yPrefs());
   let wrapper: HTMLDivElement | null = $state(null);
-
-  function syncAttr(attr: string, storageKey: string, val: string | null) {
-    try {
-      if (val) {
-        document.documentElement.setAttribute(attr, val);
-        localStorage.setItem(storageKey, val);
-      } else {
-        document.documentElement.removeAttribute(attr);
-        localStorage.removeItem(storageKey);
-      }
-    } catch {}
-  }
+  let copy = $derived(getA11yCopy(locale));
+  let isModified = $derived(hasActiveA11yPrefs(prefs));
 
   $effect(() => {
-    try {
-      highContrast = document.documentElement.getAttribute('data-contrast') === 'high';
-      reduceMotion = document.documentElement.getAttribute('data-reduce-motion') === 'true';
-      const s = document.documentElement.getAttribute('data-font-scale');
-      if (s === '125' || s === '150') fontScale = s;
-    } catch {}
+    prefs = loadA11yPrefs();
+    const sync = () => { prefs = loadA11yPrefs(); };
+    window.addEventListener('lpnu-a11y-changed', sync);
+    return () => window.removeEventListener('lpnu-a11y-changed', sync);
   });
 
   $effect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open = false; };
-    const onPointer = (e: MouseEvent) => { if (wrapper && !wrapper.contains(e.target as Node)) open = false; };
+    const onClick = (e: MouseEvent) => { if (wrapper && !wrapper.contains(e.target as Node)) open = false; };
     window.addEventListener('keydown', onKey);
-    document.addEventListener('click', onPointer);
+    document.addEventListener('click', onClick);
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.removeEventListener('click', onPointer);
+      document.removeEventListener('click', onClick);
     };
   });
 
-  function toggleContrast() {
-    highContrast = !highContrast;
-    syncAttr('data-contrast', 'lpnu-contrast', highContrast ? 'high' : null);
+  function updatePrefs(next: A11yPrefs, ev: MouseEvent | null = null, withReveal = false) {
+    const commit = () => { prefs = next; saveA11yPrefs(next); };
+    if (withReveal) revealTransition(ev, commit);
+    else commit();
   }
 
-  function toggleReduceMotion() {
-    reduceMotion = !reduceMotion;
-    syncAttr('data-reduce-motion', 'lpnu-reduce-motion', reduceMotion ? 'true' : null);
+  function isSwitchOn(key: 'contrast' | 'motion' | 'spacing' | 'ruler' | 'simplify'): boolean {
+    if (key === 'contrast') return prefs.contrast === 'high';
+    if (key === 'motion') return prefs.motion === 'reduced';
+    return prefs[key];
   }
 
-  function setScale(next: '100' | '125' | '150') {
-    fontScale = next;
-    syncAttr('data-font-scale', 'lpnu-font-scale', next === '100' ? null : next);
+  function toggleSwitch(key: 'contrast' | 'motion' | 'spacing' | 'ruler' | 'simplify', ev: MouseEvent) {
+    const next = { ...prefs };
+    if (key === 'contrast') next.contrast = prefs.contrast === 'high' ? 'default' : 'high';
+    else if (key === 'motion') next.motion = prefs.motion === 'reduced' ? 'full' : 'reduced';
+    else next[key] = !prefs[key];
+    updatePrefs(next, ev, key === 'contrast');
+  }
+
+  function handleReset(ev: MouseEvent) {
+    if (!resetArmed) {
+      resetArmed = true;
+      setTimeout(() => { resetArmed = false; }, 4500);
+      return;
+    }
+    resetArmed = false;
+    revealTransition(ev, () => { prefs = resetA11yPrefs(); });
   }
 </script>
 
-<div bind:this={wrapper} class="relative inline-flex" role="region" aria-label={regionLabel}>
+<div bind:this={wrapper} class="relative inline-flex" role="region" aria-label={copy.regionLabel}>
   <button
     type="button"
     onclick={() => (open = !open)}
     aria-expanded={open}
     aria-controls="lpnu-a11y-popover"
-    aria-label={buttonLabel}
-    title={buttonLabel}
-    class="min-w-[44px] min-h-[44px] rounded-lg inline-flex items-center justify-center border border-[var(--border-hairline)] bg-[var(--surface-stone)]/60 hover:bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] transition-colors ease-editorial cursor-pointer"
+    aria-label={copy.buttonLabel}
+    title={copy.buttonLabel}
+    class="relative min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center border border-transparent hover:border-[var(--brand-brass-light)] bg-[color-mix(in_srgb,var(--ink-primary)_5%,transparent)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] active:scale-[0.98] transition-all ease-editorial cursor-pointer"
   >
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
       <circle cx="12" cy="5.5" r="2" />
       <path d="M5 9.5h14M12 9.5v5.5m0 0-3.5 5m3.5-5 3.5 5" />
     </svg>
+    {#if isModified}<span aria-hidden="true" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[var(--brand-brass-light)]"></span>{/if}
   </button>
 
   {#if open}
-    <div id="lpnu-a11y-popover" class="fixed sm:absolute right-4 sm:right-0 top-[72px] sm:top-[calc(100%+10px)] w-[min(22rem,calc(100vw-2rem))] z-50 bg-[var(--surface-card)] border border-[var(--border-strong)] p-4 shadow-popover">
-      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-hairline)]">
-        <span class="text-[0.875rem] font-semibold text-[var(--ink-primary)]">{menuTitle}</span>
-        <button type="button" onclick={() => (open = false)} aria-label={closeLabel} class="w-9 h-9 inline-flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--surface-canvas)] hover:text-[var(--ink-primary)] cursor-pointer">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M3 3l10 10M13 3 3 13" />
-          </svg>
+    <div id="lpnu-a11y-popover" class="panel-enter fixed sm:absolute right-4 sm:right-0 top-[76px] sm:top-[calc(100%+10px)] w-[min(25rem,calc(100vw-2rem))] max-h-[80dvh] overflow-y-auto z-50 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-hairline)] p-4 sm:p-5 shadow-popover">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[var(--border-hairline)]">
+        <span class="font-display text-[1rem] font-semibold text-[var(--ink-primary)]">{copy.title}</span>
+        <button type="button" onclick={() => (open = false)} aria-label={copy.closeLabel} class="w-9 h-9 rounded-full inline-flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--surface-stone)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
         </button>
       </div>
 
-      <div class="space-y-2.5">
-        <button
-          type="button"
-          onclick={toggleContrast}
-          aria-pressed={highContrast}
-          class="w-full min-h-[44px] px-3.5 flex items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-navy)] aria-pressed:text-white aria-pressed:border-[var(--brand-navy)] cursor-pointer transition-colors"
-        >
-          <span>{contrastLabel}</span>
-          <span class="w-3 h-3 border border-current shrink-0 {highContrast ? 'bg-current' : 'bg-transparent'}" aria-hidden="true"></span>
-        </button>
-
-        <button
-          type="button"
-          onclick={toggleReduceMotion}
-          aria-pressed={reduceMotion}
-          class="w-full min-h-[44px] px-3.5 flex items-center justify-between gap-2 border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-navy)] aria-pressed:text-white aria-pressed:border-[var(--brand-navy)] cursor-pointer transition-colors"
-        >
-          <span>{reduceMotionLabel}</span>
-          <span class="w-3 h-3 border border-current shrink-0 {reduceMotion ? 'bg-current' : 'bg-transparent'}" aria-hidden="true"></span>
-        </button>
-
-        <div class="pt-1.5">
-          <div class="text-[0.8125rem] font-medium text-[var(--ink-secondary)] mb-2">{fontScaleLabel}</div>
-          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label={fontScaleLabel}>
-            {#each [['100', fontReset], ['125', font125], ['150', font150]] as [val, label]}
+      <div class="space-y-4">
+        <div>
+          <div class="text-[0.8125rem] font-semibold text-[var(--ink-muted)] mb-2">{copy.fontSizeTitle}</div>
+          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label={copy.fontSizeTitle}>
+            {#each FONT_SIZES as pct}
               <button
                 type="button"
-                onclick={() => setScale(val as '100' | '125' | '150')}
-                aria-pressed={fontScale === val}
-                class="min-h-[44px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.9375rem] font-semibold text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-navy)] aria-pressed:text-white aria-pressed:border-[var(--brand-navy)] cursor-pointer transition-colors"
+                onclick={() => updatePrefs({ ...prefs, fontSizePct: pct as FontSizePct })}
+                aria-pressed={prefs.fontSizePct === pct}
+                class="min-h-[40px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] text-[0.875rem] font-medium tabular-nums text-[var(--ink-primary)] hover:border-[var(--brand-brass-light)] aria-pressed:bg-[var(--brand-navy)] aria-pressed:text-white aria-pressed:border-[var(--brand-navy)] cursor-pointer transition-colors"
+              >{pct}%</button>
+            {/each}
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border-hairline)]">
+          <div class="text-[0.8125rem] font-semibold text-[var(--ink-muted)] mb-2">{copy.readingTitle}</div>
+          <div class="space-y-1.5">
+            {#each copy.switches as item}
+              {@const checked = isSwitchOn(item.key)}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={checked}
+                onclick={(e) => toggleSwitch(item.key, e)}
+                class="w-full min-h-[44px] px-3 rounded-lg flex items-center justify-between gap-3 border border-[var(--border-hairline)] bg-[var(--surface-canvas)] hover:border-[var(--brand-brass-light)] text-[0.9375rem] font-medium text-[var(--ink-primary)] text-left cursor-pointer transition-colors"
               >
-                {label}
+                <span>{item.label}</span>
+                <span aria-hidden="true" class="w-10 h-5 rounded-full p-0.5 shrink-0 transition-colors duration-200 {checked ? 'bg-[var(--brand-navy)]' : 'bg-[var(--ink-muted)]'}">
+                  <span class="block w-4 h-4 rounded-full bg-[var(--surface-card)] transition-transform duration-200 ease-editorial {checked ? 'translate-x-5' : 'translate-x-0'}"></span>
+                </span>
               </button>
             {/each}
           </div>
         </div>
+
+        <div class="pt-3 border-t border-[var(--border-hairline)]">
+          <div class="text-[0.8125rem] font-semibold text-[var(--ink-muted)] mb-2">{copy.paletteTitle}</div>
+          <div class="grid grid-cols-2 gap-1.5" role="group" aria-label={copy.paletteTitle}>
+            {#each copy.palettes as pal}
+              <button
+                type="button"
+                onclick={(e) => updatePrefs({ ...prefs, palette: pal.id as PaletteId }, e, true)}
+                aria-pressed={prefs.palette === pal.id}
+                class="min-h-[40px] px-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] hover:border-[var(--brand-brass-light)] text-[0.8125rem] font-medium text-[var(--ink-primary)] aria-pressed:bg-[var(--brand-navy)] aria-pressed:text-white aria-pressed:border-[var(--brand-navy)] inline-flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <span aria-hidden="true" class="w-4 h-4 rounded-sm shrink-0 border border-black/15" style={`background: linear-gradient(135deg, ${pal.bg} 55%, ${pal.accent} 55%);`}></span>
+                <span class="truncate">{pal.label}</span>
+              </button>
+            {/each}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick={handleReset}
+          class="w-full min-h-[42px] px-3 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] text-[0.875rem] font-medium cursor-pointer transition-colors {resetArmed ? 'bg-[var(--brand-navy)] text-white btn-primary' : 'bg-[var(--surface-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'}"
+        >
+          {resetArmed ? copy.resetConfirm : copy.resetIdle}
+        </button>
       </div>
     </div>
   {/if}

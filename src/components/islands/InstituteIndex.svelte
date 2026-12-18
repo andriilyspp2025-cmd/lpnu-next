@@ -86,7 +86,7 @@
       {#each visibleInstitutes as inst}
         <a
           href={uk ? inst.slug : `/en${inst.slug}`}
-          class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] lg:odd:border-r hover:bg-[var(--surface-canvas)] transition-colors group"
+          class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] lg:odd:border-r hover:bg-[var(--surface-canvas)] active:scale-[0.995] transition-all ease-editorial group"
         >
           <div class="grid sm:grid-cols-[88px_1fr] items-baseline gap-1 sm:gap-4 min-w-0">
             <span class="font-display text-[0.875rem] font-semibold tracking-wide text-[var(--brand-brass-text)] shrink-0">

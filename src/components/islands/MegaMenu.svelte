@@ -72,7 +72,7 @@
       aria-expanded={mobileOpen}
       aria-controls="lpnu-mobile-drawer"
       aria-label={mobileOpen ? menuCloseLabel : menuOpenLabel}
-      class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-stone)]/60 hover:bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 transition-colors"
+      class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 rounded-full border border-transparent hover:border-[var(--brand-brass-light)] bg-[color-mix(in_srgb,var(--ink-primary)_5%,transparent)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-all ease-editorial"
     >
       <span class="hidden sm:inline">{mobileOpen ? menuCloseLabel : menuOpenLabel}</span>
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -86,7 +86,7 @@
   {/if}
 
   {#if mode === 'desktop' && activeGroup}
-    <div class="absolute left-0 right-0 top-full z-50 bg-[var(--surface-card)] border-y border-[var(--border-strong)] shadow-popover">
+    <div class="panel-enter absolute left-0 right-0 top-full z-50 bg-[var(--surface-card)] border-y border-[var(--border-strong)] shadow-popover">
       <div class="max-w-[1440px] mx-auto px-[var(--gutter)] py-8 grid grid-cols-[320px_1fr] gap-12">
         <div class="pr-8 border-r border-[var(--border-hairline)]">
           <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-2">{sectionLabel}</div>
@@ -115,7 +115,7 @@
   {/if}
 
   {#if mode === 'mobile' && mobileOpen}
-    <div id="lpnu-mobile-drawer" class="absolute inset-x-0 top-full max-h-[calc(100vh-80px)] overflow-y-auto z-50 bg-[var(--surface-card)] border-b border-[var(--border-strong)] px-[var(--gutter)] py-4 shadow-popover">
+    <div id="lpnu-mobile-drawer" class="panel-enter absolute inset-x-0 top-full max-h-[calc(100vh-80px)] overflow-y-auto z-50 bg-[var(--surface-card)] border-b border-[var(--border-strong)] px-[var(--gutter)] py-4 shadow-popover">
       <div class="divide-y divide-[var(--border-hairline)]">
         {#each groups as group}
           <div class="py-1">

@@ -44,10 +44,10 @@ const copy = {
         {copy.leadStart}<em class="font-editorial italic font-medium text-[1.18em] text-[var(--ink-primary)]">{copy.leadAccent}</em>
       </p>
 
-      <div class="hero-stagger-3 mt-8 flex flex-wrap items-center gap-6">
+      <div class="hero-stagger-3 mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
         <a
           href={copy.primaryHref}
-          class="min-h-[48px] px-7 py-3.5 bg-[var(--brand-navy)] hover:bg-[var(--brand-navy-deep)] text-white btn-primary font-medium text-[1rem] inline-flex items-center gap-3 no-underline transition-colors ease-editorial group"
+          class="btn-sweep-primary min-h-[50px] px-7 py-3.5 rounded-full bg-[var(--brand-navy)] text-white btn-primary font-medium text-[1rem] inline-flex items-center gap-3 no-underline active:scale-[0.98] transition-all ease-editorial group"
         >
           <span>{copy.primaryCta}</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-300 ease-editorial group-hover:translate-x-1">
@@ -58,10 +58,10 @@ const copy = {
           href={copy.secondaryHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="min-h-[44px] py-1 border-b border-[var(--brand-brass-light)] hover:border-[var(--ink-primary)] text-[var(--ink-primary)] hover:text-[var(--brand-brass-text)] font-medium text-[1rem] inline-flex items-center gap-2 no-underline transition-colors ease-editorial"
+          class="btn-sweep-secondary min-h-[50px] px-6 py-3.5 rounded-full border border-[var(--border-strong)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] font-medium text-[1rem] inline-flex items-center gap-2.5 no-underline active:scale-[0.98] transition-all ease-editorial group"
         >
           <span>{copy.secondaryCta}</span>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
             <path d="M5 11 11 5M6 5h5v5" />
           </svg>
         </a>

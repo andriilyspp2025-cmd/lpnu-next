@@ -71,7 +71,7 @@
   type="button"
   onclick={openPalette}
   aria-label={ariaLabel}
-  class="min-w-[44px] min-h-[44px] px-3 sm:px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-stone)]/60 hover:bg-[var(--surface-card)] hover:border-[var(--brand-brass-light)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] inline-flex items-center justify-center gap-2 text-[0.9375rem] font-medium cursor-pointer transition-colors ease-editorial"
+  class="min-w-[44px] min-h-[44px] px-3 sm:px-3.5 rounded-full border border-transparent hover:border-[var(--brand-brass-light)] bg-[color-mix(in_srgb,var(--ink-primary)_5%,transparent)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] hover:text-[var(--brand-navy)] inline-flex items-center justify-center gap-2 text-[0.9375rem] font-medium cursor-pointer active:scale-[0.98] transition-all ease-editorial"
 >
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
     <circle cx="11" cy="11" r="7" />
@@ -85,7 +85,7 @@
   oncancel={(e) => { e.preventDefault(); closePalette(); }}
   onclick={(e) => { if (e.target === dialogEl) closePalette(); }}
   aria-label={ariaLabel}
-  class="w-[min(680px,calc(100vw-2rem))] m-auto mt-[10vh] p-0 bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--border-strong)] shadow-popover backdrop:bg-[rgba(18,14,56,0.52)] backdrop:backdrop-blur-[3px]"
+  class="panel-enter rounded-xl w-[min(680px,calc(100vw-2rem))] m-auto mt-[10vh] p-0 bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--border-strong)] shadow-popover backdrop:bg-[rgba(18,14,56,0.52)] backdrop:backdrop-blur-[3px]"
 >
   <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-hairline)]">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--brand-navy)] shrink-0" aria-hidden="true">
