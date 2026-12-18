@@ -1,39 +1,41 @@
 :root {
-  /* Surfaces — Architectural Paper, Crisp White, Deep University Indigo */
+  /* Surfaces — Warm Architectural Stone, Crisp White, Midnight Navy */
   --surface-canvas: #F6F4EF;
   --surface-card: #FFFFFF;
-  --surface-stone: #EBE8E0;
-  --surface-royal: #1C1654;
-  --surface-obsidian: #120E38;
+  --surface-stone: #ECE8DF;
+  --surface-navy: #0B132B;
+  --surface-navy-elevated: #0F1A36;
+  --surface-obsidian: #070D1E;
 
   /* Ink */
-  --ink-primary: #14151F;
-  --ink-secondary: #434659;
-  --ink-muted: #5F647A;
+  --ink-primary: #0B132B;
+  --ink-secondary: #3E465C;
+  --ink-muted: #5B6378;
   --ink-inverse: #F6F4EF;
   --ink-inverse-muted: rgba(246, 244, 239, 0.78);
 
-  /* Brand Identity — Polytechnic Royal Indigo + Electric Cyan Pulse */
-  --brand-indigo: #312783;
-  --brand-indigo-deep: #241C6A;
-  --brand-indigo-soft: #ECEBF6;
-  --brand-cyan: #0095D9;
-  --brand-cyan-text: #006E9F;
-  --brand-cyan-bright: #4CC3FF;
+  /* Brand & Accents — Royal Navy CTA + Architectural Brass */
+  --brand-navy: #162F6A;
+  --brand-navy-deep: #0E204B;
+  --brand-navy-soft: #EEF1F8;
+  --brand-brass: #C5A059;
+  --brand-brass-light: #9E7B34;
+  --brand-brass-text: #7E6022;
 
   /* Structural 1px Hairlines */
-  --border-hairline: rgba(20, 21, 31, 0.13);
-  --border-strong: rgba(20, 21, 31, 0.28);
-  --border-obsidian: rgba(246, 244, 239, 0.16);
+  --border-hairline: rgba(11, 19, 43, 0.12);
+  --border-strong: rgba(11, 19, 43, 0.26);
+  --border-obsidian: rgba(246, 244, 239, 0.14);
 
-  /* Restrained Tinted Popover Depth */
+  /* Tinted Popover Depth */
   --shadow-popover:
-    0 12px 32px -8px rgba(18, 14, 56, 0.22),
-    0 0 0 1px rgba(20, 21, 31, 0.12);
+    0 16px 40px -10px rgba(7, 13, 30, 0.24),
+    0 0 0 1px rgba(11, 19, 43, 0.12);
 
-  /* Unified Typography */
-  --font-display: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Unified Engineering + Editorial Serif Typography */
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   --text-body: 1rem;
@@ -48,7 +50,8 @@ html[data-contrast='high'] {
   --surface-canvas: #000000;
   --surface-card: #09090B;
   --surface-stone: #121216;
-  --surface-royal: #000000;
+  --surface-navy: #000000;
+  --surface-navy-elevated: #09090B;
   --surface-obsidian: #000000;
 
   --ink-primary: #FFFFFF;
@@ -57,12 +60,12 @@ html[data-contrast='high'] {
   --ink-inverse: #FFFFFF;
   --ink-inverse-muted: #E4E4E7;
 
-  --brand-indigo: #FFE600;
-  --brand-indigo-deep: #E5CF00;
-  --brand-indigo-soft: #1C1C22;
-  --brand-cyan: #FFE600;
-  --brand-cyan-text: #FFE600;
-  --brand-cyan-bright: #FFE600;
+  --brand-navy: #FFE600;
+  --brand-navy-deep: #E5CF00;
+  --brand-navy-soft: #1C1C22;
+  --brand-brass: #FFE600;
+  --brand-brass-light: #FFE600;
+  --brand-brass-text: #FFE600;
 
   --border-hairline: rgba(255, 255, 255, 0.45);
   --border-strong: rgba(255, 230, 0, 0.90);
@@ -84,7 +87,7 @@ html[data-font-scale='150'] {
 
 /* Crisp Focus Rings */
 :focus-visible {
-  outline: 2px solid var(--brand-cyan);
+  outline: 2px solid var(--brand-brass-light);
   outline-offset: 3px;
 }
 
@@ -100,11 +103,11 @@ html[data-contrast='high'] :focus-visible {
   left: var(--gutter);
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background: var(--brand-indigo);
+  background: var(--brand-navy);
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   transition: top 160ms ease;
 }
@@ -122,8 +125,8 @@ html[data-contrast='high'] .skip-link {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
   transition:
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {

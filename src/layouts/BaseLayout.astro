@@ -1,8 +1,8 @@
 ---
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource-variable/inter-tight';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@/styles/global.css';
 
@@ -56,7 +56,7 @@ const ogImageUrl = `${origin}${ogImage}`;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
-    <meta name="theme-color" content="#312783" />
+    <meta name="theme-color" content="#0B132B" />
     <script is:inline>
       try {
         const c = localStorage.getItem('lpnu-contrast');
@@ -101,9 +101,32 @@ const ogImageUrl = `${origin}${ogImage}`;
             raf = 0;
             const y = Math.min(window.scrollY, 640);
             const scale = 1.02 + y * 0.00012;
-            heroImg.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+            heroImg.style.transform = `translate3d(0, ${(y * 0.05).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
           };
           window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        }
+
+        if (!reduced) {
+          document.querySelectorAll('[data-spotlight-group]').forEach((group) => {
+            const cells = group.querySelectorAll('.spotlight-cell');
+            if (!cells.length) return;
+            let raf = 0;
+            let lx = 0;
+            let ly = 0;
+            const paint = () => {
+              raf = 0;
+              cells.forEach((cell) => {
+                const r = cell.getBoundingClientRect();
+                cell.style.setProperty('--mx', `${(lx - r.left).toFixed(1)}px`);
+                cell.style.setProperty('--my', `${(ly - r.top).toFixed(1)}px`);
+              });
+            };
+            group.addEventListener('pointermove', (e) => {
+              lx = e.clientX;
+              ly = e.clientY;
+              if (!raf) raf = requestAnimationFrame(paint);
+            }, { passive: true });
+          });
         }
       })();
     </script>

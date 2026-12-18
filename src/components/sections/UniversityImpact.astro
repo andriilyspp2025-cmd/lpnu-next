@@ -38,29 +38,29 @@ const kpis = [
 ];
 ---
 
-<section class="bg-[var(--surface-royal)] text-white reveal">
-  <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
+<section data-spotlight-group class="navy-atmosphere text-white reveal">
+  <div class="relative z-10 max-w-[1440px] mx-auto px-[var(--gutter)]">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-white/15">
       {kpis.map((item, idx) => (
         <a
           href={item.href}
           class:list={[
-            'group py-8 sm:py-10 px-0 sm:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-6 no-underline border-t-2 border-transparent hover:border-[var(--brand-cyan-bright)] hover:bg-white/[0.03] transition-all ease-editorial',
-            idx > 0 && 'border-b sm:border-b-0',
+            'spotlight-cell group py-9 sm:py-11 px-0 sm:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-7 no-underline border-t-2 border-transparent hover:border-[var(--brand-brass)] transition-colors duration-300 ease-editorial',
+            idx > 0 && 'border-b border-white/15 sm:border-b-0',
             idx % 2 === 1 && 'sm:border-l sm:border-white/15',
             idx > 0 && 'lg:border-l lg:border-white/15'
           ]}
         >
           <div class="flex items-start justify-between gap-3">
-            <span class="font-display tabular-nums text-[clamp(2.5rem,4.5vw,4.15rem)] font-bold tracking-[-0.04em] text-white group-hover:text-[var(--brand-cyan-bright)] leading-none transition-colors">
+            <span class="font-display font-medium tabular-nums text-[clamp(2.75rem,4.8vw,4.5rem)] tracking-[-0.035em] text-white group-hover:text-[var(--brand-brass)] leading-none transition-colors duration-300">
               {item.value}
             </span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/50 group-hover:text-[var(--brand-cyan-bright)] group-hover:translate-x-1 transition-all shrink-0 mt-1">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/45 group-hover:text-[var(--brand-brass)] group-hover:translate-x-1 transition-all duration-300 ease-editorial shrink-0 mt-1.5">
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg>
           </div>
           <div>
-            <div class="text-[1rem] font-semibold text-white">{item.label}</div>
+            <div class="text-[1rem] font-medium text-white">{item.label}</div>
             <div class="text-[0.875rem] text-white/75 mt-1 leading-snug">{item.note}</div>
           </div>
         </a>
@@ -68,7 +68,7 @@ const kpis = [
     </div>
 
     <div class="py-10 sm:py-12">
-      <h2 class="font-display text-lg font-bold tracking-[-0.02em] text-white/90 m-0 mb-6">
+      <h2 class="font-display text-lg font-medium tracking-[-0.02em] text-white/90 m-0 mb-6">
         {uk ? 'Цифрові сервіси університету' : 'Digital University Ecosystem'}
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-white/15">
@@ -78,15 +78,15 @@ const kpis = [
             target={service.external ? '_blank' : undefined}
             rel={service.external ? 'noopener noreferrer' : undefined}
             class:list={[
-              'group py-5 sm:px-5 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-3 no-underline hover:bg-white/[0.04] transition-colors border-b border-white/15 lg:border-b-0',
+              'spotlight-cell group py-6 sm:px-5 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-4 no-underline border-t-2 border-transparent hover:border-[var(--brand-brass)] transition-colors duration-300 ease-editorial border-b border-white/15 lg:border-b-0',
               idx > 0 && 'lg:border-l lg:border-white/15'
             ]}
           >
             <div class="flex items-start justify-between gap-2">
-              <h3 class="font-display text-[0.9375rem] font-semibold text-white group-hover:text-[var(--brand-cyan-bright)] m-0 transition-colors">
+              <h3 class="font-display text-[0.9375rem] font-medium text-white group-hover:text-[var(--brand-brass)] m-0 transition-colors duration-300">
                 {uk ? service.titleUk : service.titleEn}
               </h3>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/50 group-hover:text-[var(--brand-cyan-bright)] shrink-0 mt-0.5 transition-colors">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-white/45 group-hover:text-[var(--brand-brass)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 ease-editorial shrink-0 mt-0.5">
                 <path d="M5 11 11 5M6 5h5v5" />
               </svg>
             </div>

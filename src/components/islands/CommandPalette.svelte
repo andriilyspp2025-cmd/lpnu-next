@@ -71,7 +71,7 @@
   type="button"
   onclick={openPalette}
   aria-label={ariaLabel}
-  class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-cyan)] inline-flex items-center justify-center gap-2 text-[0.9375rem] font-medium cursor-pointer transition-colors"
+  class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--brand-brass-light)] inline-flex items-center justify-center gap-2 text-[0.9375rem] font-medium cursor-pointer transition-colors"
 >
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
     <circle cx="11" cy="11" r="7" />
@@ -91,7 +91,7 @@
   class="w-[min(680px,calc(100vw-2rem))] m-auto mt-[10vh] p-0 bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--border-strong)] shadow-popover backdrop:bg-[rgba(18,14,56,0.52)] backdrop:backdrop-blur-[3px]"
 >
   <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-hairline)]">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--brand-indigo)] shrink-0" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--brand-navy)] shrink-0" aria-hidden="true">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>
@@ -107,7 +107,7 @@
       type="button"
       onclick={closePalette}
       aria-label={closeLabel}
-      class="min-h-[36px] px-2.5 border border-[var(--border-hairline)] kbd-mono text-[0.75rem] text-[var(--ink-secondary)] hover:border-[var(--brand-cyan)] cursor-pointer"
+      class="min-h-[36px] px-2.5 border border-[var(--border-hairline)] kbd-mono text-[0.75rem] text-[var(--ink-secondary)] hover:border-[var(--brand-brass-light)] cursor-pointer"
     >
       ESC
     </button>
@@ -127,16 +127,16 @@
         >
           <div class="min-w-0">
             <div class="flex items-baseline gap-3">
-              <span class="text-[0.8125rem] font-bold tracking-wide text-[var(--brand-cyan-text)] shrink-0">
+              <span class="text-[0.8125rem] font-semibold tracking-wide text-[var(--brand-brass-text)] shrink-0">
                 {entry.badge}
               </span>
-              <span class="text-[0.9375rem] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] truncate">
+              <span class="text-[0.9375rem] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] truncate">
                 {entry.title}
               </span>
             </div>
             <div class="text-[0.875rem] text-[var(--ink-secondary)] truncate mt-0.5">{entry.meta}</div>
           </div>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-cyan-text)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
             {#if entry.external}
               <path d="M5 11 11 5M6 5h5v5" />
             {:else}

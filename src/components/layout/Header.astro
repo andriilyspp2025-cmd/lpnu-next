@@ -29,7 +29,7 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
         height="40"
         class="h-[30px] sm:h-[42px] w-auto shrink-0 lpnu-logo-light transition-transform duration-300 ease-editorial group-hover:scale-[1.03]"
       />
-      <span class="font-display text-[0.75rem] sm:text-[1rem] font-bold tracking-[-0.02em] leading-[1.1] text-[var(--ink-primary)] max-w-[82px] sm:max-w-none sm:whitespace-nowrap">
+      <span class="font-display text-[0.75rem] sm:text-[1rem] font-semibold tracking-[-0.02em] leading-[1.1] text-[var(--ink-primary)] max-w-[82px] sm:max-w-none sm:whitespace-nowrap">
         {ui.shortBrand}
       </span>
     </a>
@@ -66,7 +66,7 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
         href={locale === 'uk' ? enHref : ukHref}
         hreflang={locale === 'uk' ? 'en' : 'uk'}
         aria-label={ui.langSwitchLabel}
-        class="md:hidden min-w-[44px] min-h-[44px] px-2 inline-flex items-center justify-center border border-[var(--border-strong)] bg-[var(--surface-card)] text-[0.8125rem] font-semibold text-[var(--ink-primary)] no-underline hover:border-[var(--brand-cyan)]"
+        class="md:hidden min-w-[44px] min-h-[44px] px-2 inline-flex items-center justify-center border border-[var(--border-strong)] bg-[var(--surface-card)] text-[0.8125rem] font-semibold text-[var(--ink-primary)] no-underline hover:border-[var(--brand-brass-light)]"
       >
         {locale === 'uk' ? 'EN' : 'UK'}
       </a>
@@ -83,7 +83,7 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
           class:list={[
             'px-2.5 min-h-[42px] inline-flex items-center text-[0.8125rem] font-semibold no-underline transition-colors border-b-2',
             locale === 'uk'
-              ? 'border-[var(--brand-cyan)] text-[var(--brand-indigo)] bg-[var(--brand-indigo-soft)]'
+              ? 'border-[var(--brand-brass-light)] text-[var(--brand-navy)] bg-[var(--brand-navy-soft)]'
               : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           ]}
         >
@@ -97,7 +97,7 @@ const logoSrc = locale === 'uk' ? '/images/nulp-logo-ukr.svg' : '/images/nulp-lo
           class:list={[
             'px-2.5 min-h-[42px] inline-flex items-center text-[0.8125rem] font-semibold no-underline transition-colors border-b-2',
             locale === 'en'
-              ? 'border-[var(--brand-cyan)] text-[var(--brand-indigo)] bg-[var(--brand-indigo-soft)]'
+              ? 'border-[var(--brand-brass-light)] text-[var(--brand-navy)] bg-[var(--brand-navy-soft)]'
               : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           ]}
         >

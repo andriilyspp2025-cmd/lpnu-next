@@ -2,24 +2,26 @@
 @import './tokens.css';
 
 @theme {
-  --font-display: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   --color-canvas: var(--surface-canvas);
   --color-card: var(--surface-card);
   --color-stone: var(--surface-stone);
-  --color-royal: var(--surface-royal);
+  --color-navy: var(--surface-navy);
+  --color-navy-elevated: var(--surface-navy-elevated);
   --color-obsidian: var(--surface-obsidian);
   --color-ink: var(--ink-primary);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
-  --color-indigo-brand: var(--brand-indigo);
-  --color-indigo-deep: var(--brand-indigo-deep);
-  --color-indigo-soft: var(--brand-indigo-soft);
-  --color-cyan-brand: var(--brand-cyan);
-  --color-cyan-text: var(--brand-cyan-text);
-  --color-cyan-bright: var(--brand-cyan-bright);
+  --color-navy-brand: var(--brand-navy);
+  --color-navy-deep: var(--brand-navy-deep);
+  --color-navy-soft: var(--brand-navy-soft);
+  --color-brass: var(--brand-brass);
+  --color-brass-light: var(--brand-brass-light);
+  --color-brass-text: var(--brand-brass-text);
   --color-hairline: var(--border-hairline);
   --color-strong: var(--border-strong);
 }
@@ -39,11 +41,11 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    caret-color: var(--brand-cyan);
+    caret-color: var(--brand-brass-light);
   }
 
   ::selection {
-    background: rgba(0, 149, 217, 0.22);
+    background: rgba(197, 160, 89, 0.28);
     color: var(--ink-primary);
   }
 
@@ -57,12 +59,16 @@
 
   a {
     text-underline-offset: 0.22em;
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 1px;
   }
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
 .tabular-nums {
@@ -85,7 +91,7 @@
   box-shadow: var(--shadow-popover);
 }
 
-/* Animated cyan bottom hairline on links & nav items */
+/* Animated brass bottom hairline on links & nav items */
 .link-underline {
   position: relative;
 }
@@ -96,17 +102,120 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
-  background-color: var(--brand-cyan);
+  height: 1.5px;
+  background-color: var(--brand-brass-light);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link-underline:hover::after,
 .link-underline:focus-visible::after,
 .link-underline[aria-expanded='true']::after {
   transform: scaleX(1);
+}
+
+/* Staggered Hero Choreography (60fps GPU-only) */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPhotoEnter {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-stagger-1 { animation: heroEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 40ms; }
+.hero-stagger-2 { animation: heroEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 140ms; }
+.hero-stagger-3 { animation: heroEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 240ms; }
+.hero-stagger-4 { animation: heroEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 320ms; }
+.hero-photo-enter { animation: heroPhotoEnter 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Dark Midnight Navy Atmospheric Depth & Micro-Grain */
+.navy-atmosphere {
+  position: relative;
+  background-color: var(--surface-navy);
+  background-image:
+    radial-gradient(ellipse 76% 54% at 50% 0%, rgba(197, 160, 89, 0.085) 0%, rgba(22, 47, 106, 0.24) 42%, rgba(11, 19, 43, 0) 76%),
+    linear-gradient(180deg, var(--surface-navy-elevated) 0%, var(--surface-navy) 100%);
+}
+
+.navy-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cursor-Following Brass-Cool Spotlight on Dark Grid Cells */
+.spotlight-cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(197, 160, 89, 0.14),
+    rgba(130, 165, 235, 0.05) 45%,
+    transparent 74%
+  );
+  transition: opacity 280ms ease;
+}
+
+.spotlight-cell:hover::before {
+  opacity: 1;
+}
+
+html[data-contrast='high'] .navy-atmosphere {
+  background-image: none;
+  background-color: #000000;
+}
+
+html[data-contrast='high'] .navy-atmosphere::before,
+html[data-contrast='high'] .spotlight-cell::before,
+html[data-reduce-motion='true'] .spotlight-cell::before {
+  display: none;
+}
+
+html[data-reduce-motion='true'] [class*='hero-stagger-'],
+html[data-reduce-motion='true'] .hero-photo-enter {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='hero-stagger-'],
+  .hero-photo-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .spotlight-cell::before {
+    display: none;
+  }
 }
 
 /* Adaptive A+ / A++ Header Overflow Protection */

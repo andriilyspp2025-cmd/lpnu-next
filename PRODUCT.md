@@ -37,7 +37,7 @@ Institutional academic and engineering portal grounded in authentic university i
 ## Brand Commitments
 
 - **Official SVG Emblems:** `public/images/nulp-logo-ukr.svg`, `public/images/nulp-logo-eng.svg`, and inverse white variants (`-white.svg`) from `lpnu.ua`.
-- **Official Colors:** Royal Polytechnic Indigo (`#312783` / `#1C1654`), Electric Polytechnic Cyan (`#0095D9`), Warm Architectural Paper (`#F6F4EF`), Deep Graphite (`#14151F`).
+- **Official Colors:** Midnight Navy (`#0B132B` / `#0F1A36`), Royal Navy (`#162F6A`), Architectural Brass (`#C5A059` / `#9E7B34`), Warm Architectural Stone (`#F6F4EF`).
 - **Verbatim Ukrainian Entities:** `Національний університет «Львівська політехніка»`, `Вступнику`, `Студенту`, `Працівнику`, `Випускнику`, `Книга пам'яті`, `Політехніки – для перемоги`, `Зимовий вступ`, `З ректорського столу`, `Tech Startup School`, `SID City`.
 
 ## Evidence on Hand

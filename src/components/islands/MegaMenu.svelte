@@ -55,7 +55,7 @@
             type="button"
             onclick={() => toggleDesktop(group.id)}
             aria-expanded={activeId === group.id}
-            class="link-underline min-h-[44px] px-3 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] aria-expanded:text-[var(--brand-indigo)] cursor-pointer inline-flex items-center gap-1.5 transition-colors ease-editorial"
+            class="link-underline min-h-[44px] px-3 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-[var(--ink-primary)] hover:text-[var(--brand-navy)] aria-expanded:text-[var(--brand-navy)] cursor-pointer inline-flex items-center gap-1.5 transition-colors ease-editorial"
           >
             <span>{group.label}</span>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="transition-transform duration-200 {activeId === group.id ? 'rotate-180' : ''}">
@@ -72,7 +72,7 @@
       aria-expanded={mobileOpen}
       aria-controls="lpnu-mobile-drawer"
       aria-label={mobileOpen ? menuCloseLabel : menuOpenLabel}
-      class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 hover:border-[var(--brand-cyan)]"
+      class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3.5 border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 hover:border-[var(--brand-brass-light)]"
     >
       <span class="hidden sm:inline">{mobileOpen ? menuCloseLabel : menuOpenLabel}</span>
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -89,12 +89,12 @@
     <div class="absolute left-0 right-0 top-full z-50 bg-[var(--surface-card)] border-y border-[var(--border-strong)] shadow-popover">
       <div class="max-w-[1440px] mx-auto px-[var(--gutter)] py-8 grid grid-cols-[320px_1fr] gap-12">
         <div class="pr-8 border-r border-[var(--border-hairline)]">
-          <div class="text-[0.8125rem] font-semibold text-[var(--brand-cyan-text)] mb-2">{sectionLabel}</div>
-          <a href={activeGroup.hubHref} onclick={closeAll} class="font-display text-lg font-bold text-[var(--ink-primary)] no-underline hover:text-[var(--brand-indigo)] block mb-2.5">
+          <div class="text-[0.8125rem] font-semibold text-[var(--brand-brass-text)] mb-2">{sectionLabel}</div>
+          <a href={activeGroup.hubHref} onclick={closeAll} class="font-display text-lg font-semibold text-[var(--ink-primary)] no-underline hover:text-[var(--brand-navy)] block mb-2.5">
             {activeGroup.label}
           </a>
           <p class="text-[0.9375rem] text-[var(--ink-secondary)] leading-relaxed m-0 mb-5">{activeGroup.description}</p>
-          <a href={activeGroup.hubHref} onclick={closeAll} class="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--brand-indigo)] no-underline border-b-2 border-[var(--brand-cyan)] pb-0.5">
+          <a href={activeGroup.hubHref} onclick={closeAll} class="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--brand-navy)] no-underline border-b border-[var(--brand-brass-light)] pb-0.5">
             <span>{hubAction}</span>
             {@render linkArrow(false)}
           </a>
@@ -103,7 +103,7 @@
         <ul class="grid grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-1 list-none m-0 p-0 content-start">
           {#each activeGroup.items as item}
             <li>
-              <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onclick={closeAll} class="flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 border-b border-[var(--border-hairline)] hover:border-[var(--brand-cyan)] no-underline text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] transition-colors">
+              <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onclick={closeAll} class="flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 border-b border-[var(--border-hairline)] hover:border-[var(--brand-brass-light)] no-underline text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-navy)] transition-colors">
                 <span>{item.label}</span>
                 {@render linkArrow(item.external)}
               </a>
@@ -138,7 +138,7 @@
               <ul class="list-none m-0 pl-3 pb-3 space-y-1">
                 {#each group.items as item}
                   <li>
-                    <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onclick={closeAll} class="flex items-center justify-between min-h-[44px] py-2 text-[0.9375rem] text-[var(--ink-secondary)] no-underline hover:text-[var(--brand-indigo)]">
+                    <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onclick={closeAll} class="flex items-center justify-between min-h-[44px] py-2 text-[0.9375rem] text-[var(--ink-secondary)] no-underline hover:text-[var(--brand-navy)]">
                       <span>{item.label}</span>
                       {@render linkArrow(item.external)}
                     </a>

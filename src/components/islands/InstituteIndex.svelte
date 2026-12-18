@@ -48,7 +48,7 @@
   <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
       <div>
-        <h2 class="font-display text-[clamp(1.75rem,3vw,2.65rem)] font-bold tracking-[-0.03em] text-[var(--ink-primary)] m-0">
+        <h2 class="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-medium tracking-[-0.03em] text-[var(--ink-primary)] m-0">
           {uk ? 'Навчально-наукові інститути' : 'Academic and Research Institutes'}
         </h2>
         <p class="text-[1rem] text-[var(--ink-secondary)] mt-2 mb-0 max-w-2xl">
@@ -57,7 +57,7 @@
             : 'Seventeen academic and research institutes uniting fundamental education with engineering practice and science.'}
         </p>
       </div>
-      <div class="text-[0.9375rem] font-semibold text-[var(--ink-muted)] tabular-nums">
+      <div class="text-[0.9375rem] font-medium text-[var(--ink-muted)] tabular-nums">
         {visibleInstitutes.length} / {INSTITUTES.length}
       </div>
     </div>
@@ -70,14 +70,14 @@
           role="tab"
           aria-selected={filter === cat.id}
           onclick={() => (filter = cat.id)}
-          class="min-h-[44px] py-3 whitespace-nowrap shrink-0 text-[0.9375rem] sm:text-[1rem] cursor-pointer transition-colors {filter === cat.id ? 'font-bold text-[var(--brand-indigo)]' : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'}"
+          class="min-h-[44px] py-3 whitespace-nowrap shrink-0 text-[0.9375rem] sm:text-[1rem] cursor-pointer transition-colors {filter === cat.id ? 'font-semibold text-[var(--brand-navy)]' : 'font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'}"
         >
           {cat.label}
         </button>
       {/each}
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute bottom-0 left-0 h-[2.5px] bg-[var(--brand-cyan)] transition-all duration-300 ease-editorial"
+        class="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[var(--brand-brass-light)] transition-all duration-300 ease-editorial"
         style={`width: ${barWidth}px; transform: translateX(${barLeft}px);`}
       ></div>
     </div>
@@ -89,11 +89,11 @@
           class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] lg:odd:border-r hover:bg-[var(--surface-canvas)] transition-colors group"
         >
           <div class="grid sm:grid-cols-[88px_1fr] items-baseline gap-1 sm:gap-4 min-w-0">
-            <span class="font-display text-[0.875rem] font-bold tracking-wide text-[var(--brand-cyan-text)] shrink-0">
+            <span class="font-display text-[0.875rem] font-semibold tracking-wide text-[var(--brand-brass-text)] shrink-0">
               {uk ? inst.acronymUk : inst.acronymEn}
             </span>
             <div class="min-w-0">
-              <h3 class="text-[1.0625rem] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] m-0 transition-colors">
+              <h3 class="text-[1.0625rem] font-medium leading-snug text-[var(--ink-primary)] group-hover:text-[var(--brand-navy)] m-0 transition-colors">
                 {uk ? inst.nameUk : inst.nameEn}
               </h3>
               <p class="text-[0.875rem] text-[var(--ink-secondary)] mt-1 mb-0">
@@ -101,7 +101,7 @@
               </p>
             </div>
           </div>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--brand-cyan-text)] group-hover:translate-x-1 transition-all ease-editorial">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--brand-brass-text)] group-hover:translate-x-1 transition-all ease-editorial">
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>
@@ -110,20 +110,20 @@
       {#if filter === 'all'}
         <a
           href={uk ? '/vstupnyku' : '/en/vstupnyku'}
-          class="p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] bg-[var(--surface-royal)] hover:bg-[var(--brand-indigo)] text-white btn-primary transition-colors group"
+          class="navy-atmosphere p-6 flex items-center justify-between gap-4 no-underline border-b border-[var(--border-hairline)] hover:border-[var(--brand-brass)] text-white transition-colors group"
         >
-          <div>
-            <div class="text-[0.8125rem] font-semibold text-[var(--brand-cyan-bright)] mb-1">
+          <div class="relative z-10">
+            <div class="text-[0.8125rem] font-medium text-[var(--brand-brass)] mb-1">
               {uk ? 'Вступнику' : 'Admissions'}
             </div>
-            <h3 class="text-[1.0625rem] font-bold leading-snug m-0">
+            <h3 class="text-[1.0625rem] font-semibold leading-snug text-white m-0">
               {uk ? 'Не знаєте, що обрати? Підбір спеціальності' : 'Not sure which track fits? Program Finder'}
             </h3>
-            <p class="text-[0.875rem] opacity-80 mt-1 mb-0">
+            <p class="text-[0.875rem] text-white/80 mt-1 mb-0">
               {uk ? 'Порівняйте програми за предметами НМТ та балами.' : 'Compare degree tracks by exam requirements.'}
             </p>
           </div>
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="relative z-10 shrink-0 text-[var(--brand-brass)] transition-transform duration-300 group-hover:translate-x-1">
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>

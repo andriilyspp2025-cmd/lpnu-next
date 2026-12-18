@@ -17,7 +17,7 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
       <div>
         <div class="flex items-center gap-4 mb-5">
           <img src={whiteLogoSrc} alt="" width="60" height="57" class="h-14 w-auto shrink-0" />
-          <h2 class="font-display text-sm sm:text-base font-bold text-[var(--ink-inverse)] leading-snug m-0">
+          <h2 class="font-display text-sm sm:text-base font-semibold text-[var(--ink-inverse)] leading-snug m-0">
             {ui.siteName}
           </h2>
         </div>
@@ -29,7 +29,7 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
       </div>
 
       <div>
-        <h2 class="font-display text-sm font-bold text-[var(--ink-inverse)] m-0 mb-4">{ui.ngosTitle}</h2>
+        <h2 class="font-display text-sm font-semibold text-[var(--ink-inverse)] m-0 mb-4">{ui.ngosTitle}</h2>
         <ul class="list-none m-0 p-0 grid gap-1.5">
           {ui.ngos.map((item) => (
             <li>
@@ -37,7 +37,7 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="text-sm text-[var(--ink-inverse-muted)] hover:text-[var(--brand-cyan-bright)] no-underline hover:underline inline-flex items-center gap-1.5 py-0.5 transition-colors"
+                class="text-sm text-[var(--ink-inverse-muted)] hover:text-[var(--brand-brass)] no-underline hover:underline inline-flex items-center gap-1.5 py-0.5 transition-colors"
               >
                 <span>{item.label}</span>
                 {item.external && (
@@ -52,7 +52,7 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
       </div>
 
       <div>
-        <h2 class="font-display text-sm font-bold text-[var(--ink-inverse)] m-0 mb-4">{ui.contactsTitle}</h2>
+        <h2 class="font-display text-sm font-semibold text-[var(--ink-inverse)] m-0 mb-4">{ui.contactsTitle}</h2>
         <ul class="list-none m-0 p-0 grid gap-1.5">
           {ui.contacts.map((item) => (
             <li>
@@ -60,7 +60,7 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="text-sm text-[var(--ink-inverse-muted)] hover:text-[var(--brand-cyan-bright)] no-underline hover:underline inline-flex items-center gap-1.5 py-0.5 transition-colors"
+                class="text-sm text-[var(--ink-inverse-muted)] hover:text-[var(--brand-brass)] no-underline hover:underline inline-flex items-center gap-1.5 py-0.5 transition-colors"
               >
                 <span>{item.label}</span>
                 {item.external && (
@@ -77,7 +77,7 @@ const whiteLogoSrc = locale === 'uk' ? '/images/nulp-logo-ukr-white.svg' : '/ima
 
     <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-inverse-muted)]">
       <span>{ui.copyright}</span>
-      <a href="/images/CREDITS.md" class="text-[var(--ink-inverse)] no-underline hover:text-[var(--brand-cyan-bright)] hover:underline">{ui.photoCredit}</a>
+      <a href="/images/CREDITS.md" class="text-[var(--ink-inverse)] no-underline hover:text-[var(--brand-brass)] hover:underline">{ui.photoCredit}</a>
     </div>
   </div>
 </footer>
