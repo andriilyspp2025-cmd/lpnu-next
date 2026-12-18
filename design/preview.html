@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Дизайн-прототип | Національний університет «Львівська політехніка» — lpnu-next</title>
-  <meta name="description" content="Інтерактивний візуальний прототип нової дизайн-системи lpnu-next: Neo-Academic Architectural Precision (1816 x 2026).">
+  <title>Дизайн-прототип v2 | Національний університет «Львівська політехніка» — lpnu-next</title>
+  <meta name="description" content="Інтерактивний прототип нової дизайн-системи lpnu-next: ETH Zurich, Stanford, Aalto, Georgia Tech, UCU та MIT синтез.">
   <link rel="stylesheet" href="../src/styles/tokens.css">
   <style>
-    /* Base Reset & Swiss Editorial Layout */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -20,873 +19,286 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.05em;
-    }
-
+    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+    .mono { font-family: var(--font-mono); font-size: var(--text-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
     .serif { font-family: var(--font-serif); }
-
     a { color: inherit; }
 
-    .hairline-rule {
-      height: 1px;
-      background: var(--border-hairline);
-      transform-origin: left center;
-      animation: hairline-draw var(--dur-slow) var(--ease-arch) both;
-    }
-
-    /* Top Ecosystem & Accessibility Utility Bar */
-    .utility-bar {
-      background: var(--surface-stone);
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: var(--text-small);
-    }
-    .utility-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-height: 44px;
-      padding-block: 0.35rem;
-    }
-    .eco-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.25rem 1rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .eco-links a {
-      text-decoration: none;
-      color: var(--ink-secondary);
-      padding-block: 0.45rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: color var(--dur-fast) var(--ease-arch);
-    }
+    /* Top Utility & WCAG Bar */
+    .utility-bar { background: var(--surface-stone); border-bottom: 1px solid var(--border-hairline); font-size: var(--text-small); }
+    .utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding-block: 0.35rem; }
+    .eco-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+    .eco-links a { text-decoration: none; color: var(--ink-secondary); padding-block: 0.4rem; display: inline-flex; align-items: center; gap: 0.3rem; transition: color var(--dur-fast) var(--ease-arch); }
     .eco-links a:hover { color: var(--brand-indigo); text-decoration: underline; }
-
-    .a11y-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
+    .a11y-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .util-btn {
-      min-height: 36px;
-      min-width: 36px;
-      padding: 0.35rem 0.75rem;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-card);
-      color: var(--ink-primary);
-      font-family: var(--font-display);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      border-radius: var(--radius-frame);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
-    }
-    .util-btn[aria-pressed='true'] {
-      background: var(--brand-indigo);
-      color: #ffffff;
-      border-color: var(--brand-indigo);
-    }
-    [data-contrast='high'] .util-btn[aria-pressed='true'] { color: #000000; }
-
-    .lang-pill {
-      display: inline-flex;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-frame);
-      overflow: hidden;
-      background: var(--surface-card);
-    }
-    .lang-pill span, .lang-pill a {
-      padding: 0.35rem 0.65rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .lang-pill .active {
-      background: var(--brand-indigo);
-      color: #ffffff;
-    }
-    [data-contrast='high'] .lang-pill .active { color: #000000; }
-
-    /* Sticky Header & Architectural Curtain Mega-Menu */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface-card);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-height: 76px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none;
-      min-height: var(--tap-min);
-    }
-    .brand-crest {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      background: var(--brand-indigo);
-      border-radius: var(--radius-frame);
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-    }
-    [data-contrast='high'] .brand-crest { color: #000000; }
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .brand-title strong {
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .brand-title span {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-    }
-
-    .nav-list {
-      display: none;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      align-items: center;
-      gap: 0.25rem;
-    }
-    @media (min-width: 1024px) {
-      .nav-list { display: flex; }
-      .mobile-menu-btn { display: none !important; }
-    }
-    .nav-trigger {
-      min-height: var(--tap-min);
-      padding: 0.5rem 0.85rem;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-primary);
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      border-radius: var(--radius-frame);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
-    }
-    .nav-trigger:hover, .nav-trigger[aria-expanded='true'] {
-      background: var(--brand-indigo-tint);
-      color: var(--brand-indigo);
-      border-color: var(--border-hairline);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .search-trigger {
-      min-height: var(--tap-min);
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-canvas);
-      color: var(--ink-primary);
-      border-radius: var(--radius-pill);
-      font-family: var(--font-display);
-      font-size: 0.875rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      cursor: pointer;
-      transition: border-color var(--dur-fast), background var(--dur-fast);
-    }
-    .search-trigger:hover { border-color: var(--brand-indigo); background: var(--surface-card); }
-    .kbd-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-pill);
-      background: var(--surface-card);
-      color: var(--ink-secondary);
-    }
-    .mobile-menu-btn {
-      min-height: var(--tap-min);
-      min-width: var(--tap-min);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-card);
-      color: var(--ink-primary);
-      border-radius: var(--radius-frame);
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 0.75rem;
-    }
-
-    /* Full-Width MegaMenu Curtain */
-    .mega-curtain {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 100%;
-      background: var(--surface-card);
-      border-bottom: 2px solid var(--brand-indigo);
-      box-shadow: 0 24px 48px -18px rgba(16, 19, 36, 0.18);
-      padding-block: 2rem;
-      z-index: 95;
-      animation: reveal-up var(--dur-fast) var(--ease-arch) both;
-    }
-    .mega-curtain[hidden] { display: none; }
-    .mega-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    @media (min-width: 900px) {
-      .mega-grid { grid-template-columns: 300px 1fr; gap: 2.5rem; }
-    }
-    .mega-hub {
-      border-right: 1px solid var(--border-hairline);
-      padding-right: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .mega-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.5rem 1.5rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .mega-links a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 44px;
-      padding: 0.45rem 0.6rem;
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-hairline);
-      font-weight: 500;
-      transition: color var(--dur-fast), padding-left var(--dur-fast);
-    }
-    .mega-links a:hover { color: var(--brand-indigo); padding-left: 0.9rem; }
-
-    /* Mobile Drawer */
-    .mobile-drawer {
-      background: var(--surface-card);
-      border-bottom: 2px solid var(--brand-indigo);
-      padding: 1rem var(--gutter) 1.5rem;
-    }
-    .mobile-drawer[hidden] { display: none; }
-    .mobile-drawer-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.5rem;
-    }
-    .mobile-drawer-list a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: var(--tap-min);
-      padding: 0.65rem 0.9rem;
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-frame);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* Hero Section — Asymmetrical Swiss Grid */
-    .hero-section {
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--surface-canvas);
-      padding-block: clamp(2rem, 4.5vw, 4rem) 0;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.25rem;
-      align-items: stretch;
-      padding-bottom: clamp(2rem, 4vw, 3.25rem);
-    }
-    @media (min-width: 1024px) {
-      .hero-grid { grid-template-columns: 1.18fr 0.82fr; gap: 3rem; }
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--brand-indigo);
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 24px;
-      height: 2px;
-      background: var(--brand-ochre);
-      display: inline-block;
-    }
-    .hero-h1 {
-      font-size: var(--text-hero);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
-      font-weight: 800;
-      margin: 0 0 1.25rem;
-      animation: reveal-up var(--dur-slow) var(--ease-arch) both;
-    }
-    .hero-lead {
-      font-size: 1.125rem;
-      color: var(--ink-secondary);
-      max-width: 58ch;
-      margin: 0 0 1.75rem;
-    }
-
-    .hero-search-form {
-      display: flex;
-      gap: 0.5rem;
-      max-width: 600px;
-      margin-bottom: 1.5rem;
-    }
-    .hero-search-btn-input {
-      flex: 1;
-      min-height: 52px;
-      padding: 0 1.1rem;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-frame);
-      background: var(--surface-card);
-      color: var(--ink-secondary);
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: border-color var(--dur-fast);
-    }
-    .hero-search-btn-input:hover { border-color: var(--brand-indigo); }
-    .btn-primary {
-      min-height: 52px;
-      padding: 0 1.35rem;
-      border: 1px solid var(--brand-indigo);
-      border-radius: var(--radius-frame);
-      background: var(--brand-indigo);
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: background var(--dur-fast), transform var(--dur-fast);
-    }
-    .btn-primary:hover { background: var(--brand-indigo-deep); }
-    [data-contrast='high'] .btn-primary { color: #000000; }
-
-    .role-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-    }
-    .role-pill {
-      min-height: var(--tap-min);
-      padding: 0.55rem 1.1rem;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-card);
-      border-radius: var(--radius-pill);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
-    }
-    .role-pill:hover {
-      background: var(--brand-indigo);
-      border-color: var(--brand-indigo);
-      color: #ffffff;
-    }
-    [data-contrast='high'] .role-pill:hover { color: #000000; }
-
-    /* Architectural Blueprint Frame */
-    .blueprint-frame {
-      background: var(--surface-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-frame);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-    .blueprint-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--surface-stone);
-    }
-    .blueprint-canvas {
-      padding: 1.5rem 1.25rem;
-      display: grid;
-      gap: 1rem;
-      background-image:
-        linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: -1px -1px;
-    }
-    .blueprint-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      color: var(--brand-indigo);
-    }
-    .blueprint-caption {
-      background: var(--surface-card);
-      border: 1px solid var(--border-hairline);
-      padding: 0.9rem 1rem;
-    }
-    .blueprint-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--border-hairline);
-    }
-    @media (min-width: 600px) {
-      .blueprint-tabs { grid-template-columns: repeat(4, 1fr); }
-    }
-    .bp-tab {
-      min-height: var(--tap-min);
-      padding: 0.55rem 0.65rem;
-      border: none;
-      border-right: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--surface-card);
-      color: var(--ink-secondary);
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      transition: background var(--dur-fast), color var(--dur-fast);
-    }
-    .bp-tab[aria-selected='true'] {
-      background: var(--brand-indigo);
-      color: #ffffff;
-    }
-    [data-contrast='high'] .bp-tab[aria-selected='true'] { color: #000000; }
-
-    /* Hero KPI Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--border-hairline);
-      background: var(--surface-card);
-    }
-    @media (min-width: 900px) {
-      .kpi-strip { grid-template-columns: repeat(4, 1fr); }
-    }
-    .kpi-cell {
-      padding: 1.35rem 1.25rem;
-      border-right: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .kpi-value {
-      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: var(--brand-indigo);
-      margin-bottom: 0.25rem;
-    }
-    .kpi-label {
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-      font-weight: 500;
-    }
-
-    /* Section Shell */
-    .section {
-      padding-block: clamp(2.75rem, 5vw, 4.75rem);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .section-h2 {
-      font-size: var(--text-h2);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      font-weight: 800;
-      margin: 0.35rem 0 0;
-    }
-
-    /* 17-Institute Swiss Index */
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .filter-tab {
-      min-height: var(--tap-min);
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-pill);
-      background: var(--surface-card);
-      color: var(--ink-primary);
-      font-family: var(--font-display);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
+      min-height: 36px; min-width: 36px; padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border-strong); background: var(--surface-card); color: var(--ink-primary);
+      font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600;
+      border-radius: var(--radius-frame); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
       transition: all var(--dur-fast) var(--ease-arch);
     }
-    .filter-tab[aria-pressed='true'] {
-      background: var(--brand-indigo);
-      border-color: var(--brand-indigo);
-      color: #ffffff;
+    .util-btn[aria-pressed='true'] { background: var(--brand-indigo); color: #ffffff; border-color: var(--brand-indigo); }
+    [data-contrast='high'] .util-btn[aria-pressed='true'] { color: #000000; }
+    .lang-pill { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-frame); overflow: hidden; background: var(--surface-card); }
+    .lang-pill span, .lang-pill a { padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700; text-decoration: none; }
+    .lang-pill .active { background: var(--brand-indigo); color: #ffffff; }
+    [data-contrast='high'] .lang-pill .active { color: #000000; }
+
+    /* Sticky Header & Curtain Mega-Menu */
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-hairline); }
+    [data-contrast='high'] .site-header { background: var(--surface-card); backdrop-filter: none; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; min-height: var(--tap-min); }
+    .brand-crest { width: 44px; height: 44px; flex-shrink: 0; background: var(--brand-indigo); border-radius: var(--radius-frame); display: grid; place-items: center; color: #ffffff; }
+    [data-contrast='high'] .brand-crest { color: #000000; }
+    .brand-title { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title strong { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-title span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.06em; }
+    .nav-list { display: none; list-style: none; margin: 0; padding: 0; align-items: center; gap: 0.25rem; }
+    @media (min-width: 1024px) { .nav-list { display: flex; } .mobile-menu-btn { display: none !important; } }
+    .nav-trigger {
+      min-height: var(--tap-min); padding: 0.5rem 0.85rem; border: 1px solid transparent; background: transparent;
+      color: var(--ink-primary); font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600;
+      border-radius: var(--radius-frame); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
     }
+    .nav-trigger:hover, .nav-trigger[aria-expanded='true'] { background: var(--brand-indigo-tint); color: var(--brand-indigo); border-color: var(--border-hairline); }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .search-trigger {
+      min-height: var(--tap-min); padding: 0.5rem 1rem; border: 1px solid var(--border-strong); background: var(--surface-canvas);
+      color: var(--ink-primary); border-radius: var(--radius-pill); font-family: var(--font-display); font-size: 0.875rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; transition: border-color var(--dur-fast), background var(--dur-fast);
+    }
+    .search-trigger:hover { border-color: var(--brand-indigo); background: var(--surface-card); }
+    .kbd-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.15rem 0.45rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface-card); color: var(--ink-secondary); }
+    .mobile-menu-btn { min-height: var(--tap-min); min-width: var(--tap-min); border: 1px solid var(--border-strong); background: var(--surface-card); color: var(--ink-primary); border-radius: var(--radius-frame); font-weight: 700; cursor: pointer; padding: 0 0.75rem; }
+
+    .mega-curtain { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface-card); border-bottom: 2px solid var(--brand-indigo); box-shadow: var(--shadow-float); padding-block: 2rem; z-index: 95; animation: reveal-up var(--dur-fast) var(--ease-arch) both; }
+    .mega-curtain[hidden] { display: none; }
+    .mega-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 900px) { .mega-grid { grid-template-columns: 300px 1fr; gap: 2.5rem; } }
+    .mega-hub { border-right: 1px solid var(--border-hairline); padding-right: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .mega-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .mega-links a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0.45rem 0.6rem; text-decoration: none; border-bottom: 1px solid var(--border-hairline); font-weight: 500; transition: color var(--dur-fast), padding-left var(--dur-fast); }
+    .mega-links a:hover { color: var(--brand-indigo); padding-left: 0.9rem; }
+
+    .mobile-drawer { background: var(--surface-card); border-bottom: 2px solid var(--brand-indigo); padding: 1rem var(--gutter) 1.5rem; }
+    .mobile-drawer[hidden] { display: none; }
+    .mobile-drawer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+    .mobile-drawer-list a { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap-min); padding: 0.65rem 0.9rem; border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); text-decoration: none; font-weight: 600; }
+
+    /* Full-Bleed Photographic Hero (ETH Zurich x Stanford x MIT) */
+    .hero-wrap { position: relative; background: var(--surface-obsidian); color: #ffffff; overflow: hidden; border-bottom: 1px solid var(--border-hairline); }
+    .hero-bg-layer { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg-img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; transition: opacity var(--dur-slow) var(--ease-arch), transform 7s ease-out; transform: scale(1.02); }
+    .hero-scrim { position: absolute; inset: 0; background: var(--scrim-hero); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4.5vw, 3.75rem); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem; align-items: end; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 3rem; } }
+
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.65rem; color: #f6f5f0; opacity: 0.9; font-weight: 700; margin-bottom: 1rem; }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--brand-ochre); display: inline-block; }
+    .hero-h1 { font-size: var(--text-hero); line-height: 1.03; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 1.2rem; color: #ffffff; }
+    .hero-lead { font-size: 1.125rem; color: rgba(246, 245, 240, 0.88); max-width: 56ch; margin: 0 0 1.85rem; }
+
+    .hero-search-form { display: flex; gap: 0.5rem; max-width: 600px; margin-bottom: 1.5rem; }
+    .hero-search-btn-input {
+      flex: 1; min-height: 54px; padding: 0 1.15rem; border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-frame); background: rgba(255, 255, 255, 0.96); color: var(--ink-secondary);
+      font-family: var(--font-display); font-size: 0.95rem; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-float);
+      transition: border-color var(--dur-fast), background var(--dur-fast);
+    }
+    [data-contrast='high'] .hero-search-btn-input { background: #000000; color: #ffffff; border-color: #ffe600; }
+    .hero-search-btn-input:hover { border-color: var(--brand-cobalt); background: #ffffff; }
+    .btn-primary {
+      min-height: 54px; padding: 0 1.4rem; border: 1px solid var(--brand-cobalt); border-radius: var(--radius-frame);
+      background: var(--brand-cobalt); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      transition: background var(--dur-fast), transform var(--dur-fast);
+    }
+    .btn-primary:hover { background: var(--brand-indigo); border-color: var(--brand-indigo); }
+    [data-contrast='high'] .btn-primary { background: #ffe600; color: #000000; border-color: #ffe600; }
+
+    .role-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .role-pill {
+      min-height: var(--tap-min); padding: 0.5rem 1.1rem; border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(14, 16, 38, 0.58); color: #ffffff; border-radius: var(--radius-pill);
+      text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;
+      transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+    }
+    .role-pill:hover { background: #ffffff; color: #101324; border-color: #ffffff; }
+    [data-contrast='high'] .role-pill { background: #000000; border-color: #ffe600; color: #ffe600; }
+
+    /* Hero Spotlight Switcher (MIT-inspired discovery without clutter) */
+    .spotlight-card {
+      background: rgba(14, 16, 38, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-frame);
+      padding: 1.35rem;
+      backdrop-filter: blur(8px);
+      display: grid;
+      gap: 0.9rem;
+    }
+    [data-contrast='high'] .spotlight-card { background: #000000; border: 2px solid #ffe600; backdrop-filter: none; }
+    .spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .spotlight-badge { font-family: var(--font-mono); font-size: 0.72rem; color: #ffd98e; font-weight: 700; letter-spacing: 0.06em; }
+    .spotlight-title { margin: 0; font-size: 1.2rem; line-height: 1.25; color: #ffffff; font-weight: 700; }
+    .spotlight-desc { margin: 0; font-size: 0.9rem; color: rgba(246, 245, 240, 0.84); }
+    .spotlight-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; padding-top: 0.25rem; }
+    .sp-tab {
+      min-height: 44px; padding: 0.45rem 0.5rem; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.82);
+      border-radius: var(--radius-frame); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-align: left; cursor: pointer; position: relative; overflow: hidden;
+      transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .sp-tab[aria-selected='true'] { background: #ffffff; color: #101324; border-color: #ffffff; }
+    [data-contrast='high'] .sp-tab[aria-selected='true'] { background: #ffe600; color: #000000; border-color: #ffe600; }
+
+    /* KPI Strip */
+    .kpi-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, 1fr); background: var(--surface-card); color: var(--ink-primary); border-top: 1px solid var(--border-hairline); }
+    @media (min-width: 900px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-cell { padding: 1.35rem 1.25rem; border-right: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+    .kpi-value { font-size: clamp(1.75rem, 2.8vw, 2.45rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--brand-indigo); margin-bottom: 0.25rem; }
+    .kpi-label { font-size: 0.875rem; color: var(--ink-secondary); font-weight: 500; }
+
+    /* Sections & Common Typography */
+    .section { padding-block: clamp(2.75rem, 5vw, 4.75rem); border-bottom: 1px solid var(--border-hairline); }
+    .section-stone { background: var(--surface-stone); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .section-eyebrow { color: var(--brand-indigo); font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .section-eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--brand-ochre); display: inline-block; }
+    .section-h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800; margin: 0.35rem 0 0; }
+
+    /* Filter Pills */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filter-tab {
+      min-height: var(--tap-min); padding: 0.5rem 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+      background: var(--surface-card); color: var(--ink-primary); font-family: var(--font-display); font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; transition: all var(--dur-fast) var(--ease-arch);
+    }
+    .filter-tab[aria-pressed='true'] { background: var(--brand-indigo); border-color: var(--brand-indigo); color: #ffffff; }
     [data-contrast='high'] .filter-tab[aria-pressed='true'] { color: #000000; }
 
-    .institute-index {
-      display: grid;
-      grid-template-columns: 1fr;
-      border-top: 1px solid var(--border-strong);
-      background: var(--surface-card);
+    /* University News Magazine Grid (Stanford x Aalto) */
+    .news-magazine { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 1024px) { .news-magazine { grid-template-columns: 1.18fr 0.82fr; } }
+    .news-card {
+      background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-frame);
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color var(--dur-fast) var(--ease-arch), transform var(--dur-med) var(--ease-arch);
     }
-    @media (min-width: 900px) {
-      .institute-index { grid-template-columns: repeat(2, 1fr); }
+    .news-card:hover { border-color: var(--brand-indigo); transform: translateY(-2px); }
+    .news-card[hidden] { display: none; }
+    .news-media { overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface-stone); }
+    .news-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-slow) var(--ease-arch); }
+    .news-card:hover .news-media img { transform: scale(1.04); }
+    .news-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; justify-content: space-between; }
+    .news-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--ink-muted); }
+    .cat-tag { padding: 0.18rem 0.55rem; background: var(--brand-cobalt-tint); color: var(--brand-indigo); border-radius: var(--radius-frame); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+    .news-title { margin: 0; font-size: var(--text-h3); line-height: 1.25; font-weight: 700; }
+    .news-title a { text-decoration: none; }
+    .news-title a:hover { color: var(--brand-indigo); text-decoration: underline; }
+    .news-subgrid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+    @media (min-width: 768px) { .news-subgrid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Upcoming Events Calendar Strip */
+    .events-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .events-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .events-grid { grid-template-columns: repeat(4, 1fr); } }
+    .event-card {
+      background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-frame);
+      padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      text-decoration: none; transition: border-color var(--dur-fast) var(--ease-arch), transform var(--dur-fast) var(--ease-arch);
     }
+    .event-card:hover { border-color: var(--brand-indigo); transform: translateY(-2px); }
+    .event-date-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    .event-stamp { border-left: 3px solid var(--brand-indigo); padding-left: 0.65rem; line-height: 1.1; }
+    .event-stamp strong { display: block; font-size: 1.45rem; font-weight: 800; color: var(--brand-indigo); }
+    .event-stamp span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+    .live-dot { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--brand-coral); font-weight: 700; }
+    .live-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-coral); }
+
+    /* 4 Signature Institutional Highlights Bento */
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 900px) { .bento-grid { grid-template-columns: repeat(4, 1fr); } }
+    .bento-card {
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; min-height: 240px;
+      text-decoration: none; transition: transform var(--dur-med) var(--ease-arch), border-color var(--dur-fast);
+    }
+    .bento-card:hover { transform: translateY(-3px); border-color: var(--brand-indigo); }
+    .bento-indigo { background: var(--brand-indigo); color: #ffffff; border-color: var(--brand-indigo); }
+    [data-contrast='high'] .bento-indigo { background: var(--surface-card); color: var(--ink-primary); border-color: #ffe600; }
+    .bento-card-light { background: var(--surface-card); color: var(--ink-primary); }
+    .bento-photo { position: relative; overflow: hidden; padding: 0; border-color: var(--border-strong); color: #ffffff; }
+    .bento-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-arch); }
+    .bento-photo:hover img { transform: scale(1.05); }
+    .bento-photo-inner { position: relative; z-index: 2; padding: 1.5rem; height: 100%; background: var(--scrim-card); display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* 17-Institute Swiss Index */
+    .institute-index { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border-strong); background: var(--surface-card); }
+    @media (min-width: 900px) { .institute-index { grid-template-columns: repeat(2, 1fr); } }
     .inst-row {
-      display: grid;
-      grid-template-columns: 76px 1fr auto;
-      align-items: center;
-      gap: 1rem;
-      min-height: 68px;
-      padding: 0.9rem 1.15rem;
-      border-bottom: 1px solid var(--border-hairline);
-      border-right: 1px solid var(--border-hairline);
-      text-decoration: none;
-      transition: background var(--dur-fast) var(--ease-arch), padding-left var(--dur-fast) var(--ease-arch);
+      display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 1rem;
+      min-height: 64px; padding: 0.85rem 1.15rem; border-bottom: 1px solid var(--border-hairline); border-right: 1px solid var(--border-hairline);
+      text-decoration: none; transition: background var(--dur-fast) var(--ease-arch), padding-left var(--dur-fast) var(--ease-arch);
     }
-    .inst-row:hover {
-      background: var(--brand-indigo-tint);
-      padding-left: 1.5rem;
-    }
+    .inst-row:hover { background: var(--brand-indigo-tint); padding-left: 1.5rem; }
     .inst-row[hidden] { display: none; }
-    .inst-code {
-      color: var(--brand-indigo);
-      font-weight: 700;
-    }
+    .inst-code { color: var(--brand-indigo); font-weight: 700; }
     .inst-name { font-weight: 600; font-size: 0.95rem; }
     .inst-slug { color: var(--ink-muted); }
 
-    /* Anti-PDF Admissions HTML Table */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-frame);
-    }
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      text-align: left;
-    }
-    table.data-table th {
-      background: var(--surface-stone);
-      padding: 0.9rem 1rem;
-      font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border-strong);
-    }
-    table.data-table td {
-      padding: 1rem;
-      border-bottom: 1px solid var(--border-hairline);
-      vertical-align: top;
-    }
-    .ochre-tag {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      background: var(--brand-ochre-tint);
-      color: var(--ink-primary);
-      border: 1px solid var(--brand-ochre);
-      border-radius: var(--radius-frame);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
+    /* Anti-PDF Admissions Table */
+    .table-wrap { overflow-x: auto; background: var(--surface-card); border: 1px solid var(--border-strong); border-radius: var(--radius-frame); }
+    table.data-table { width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; }
+    table.data-table th { background: var(--surface-stone); padding: 0.9rem 1rem; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border-strong); }
+    table.data-table td { padding: 0.95rem 1rem; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
+    .ochre-tag { display: inline-block; padding: 0.2rem 0.55rem; background: var(--brand-ochre-tint); color: var(--ink-primary); border: 1px solid var(--brand-ochre); border-radius: var(--radius-frame); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
 
-    /* Solemn Obsidian Memorial & Institutional Band (Zero Playful Motion) */
-    .solemn-band {
-      background: var(--surface-obsidian);
-      color: var(--ink-inverse);
-      padding-block: clamp(3rem, 5vw, 4.75rem);
-      border-bottom: 1px solid var(--border-obsidian);
-    }
-    .solemn-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    @media (min-width: 900px) {
-      .solemn-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .solemn-card {
-      border: 1px solid var(--border-obsidian);
-      background: var(--surface-obsidian-elevated);
-      padding: 1.75rem;
-      border-radius: var(--radius-frame);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .solemn-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      margin: 0;
-      font-weight: 600;
-      color: var(--ink-inverse);
-    }
+    /* Solemn Obsidian Band (Zero Playful Motion) */
+    .solemn-band { background: var(--surface-obsidian); color: var(--ink-inverse); padding-block: clamp(3rem, 5vw, 4.75rem); border-bottom: 1px solid var(--border-obsidian); }
+    .solemn-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 900px) { .solemn-grid { grid-template-columns: repeat(3, 1fr); } }
+    .solemn-card { border: 1px solid var(--border-obsidian); background: var(--surface-obsidian-elevated); padding: 1.75rem; border-radius: var(--radius-frame); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .solemn-card h3 { font-family: var(--font-serif); font-size: 1.45rem; margin: 0; font-weight: 600; color: var(--ink-inverse); }
     .solemn-card p { color: var(--ink-inverse-muted); margin: 0; }
-    .solemn-link {
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      min-height: var(--tap-min);
-      display: inline-flex;
-      align-items: center;
-    }
+    .solemn-link { color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; min-height: var(--tap-min); display: inline-flex; align-items: center; }
 
-    /* Editorial News & Events Grid */
-    .editorial-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    @media (min-width: 900px) {
-      .editorial-grid { grid-template-columns: 1.35fr 1fr; }
-    }
-    .card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-frame);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      transition: border-color var(--dur-fast) var(--ease-arch);
-    }
-    .card:hover { border-color: var(--brand-indigo); }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      color: var(--ink-muted);
-    }
-    .card h3 {
-      font-size: var(--text-h3);
-      line-height: 1.28;
-      margin: 0;
-    }
-    .card h3 a { text-decoration: none; }
-    .card h3 a:hover { color: var(--brand-indigo); text-decoration: underline; }
-
-    /* Pausable Trust & Innovation Ribbon */
-    .ribbon-section {
-      background: var(--surface-stone);
-      border-bottom: 1px solid var(--border-hairline);
-      padding-block: 1.5rem;
-      overflow: hidden;
-    }
-    .ribbon-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
+    /* Pausable Trust Ribbon & Footer */
+    .ribbon-section { background: var(--surface-stone); border-bottom: 1px solid var(--border-hairline); padding-block: 1.5rem; overflow: hidden; }
+    .ribbon-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
     .ribbon-viewport { overflow: hidden; width: 100%; }
-    .ribbon-track {
-      display: flex;
-      gap: 1rem;
-      width: max-content;
-      animation: ticker-scroll 34s linear infinite;
-    }
-    .ribbon-track.paused, .ribbon-viewport:hover .ribbon-track {
-      animation-play-state: paused;
-    }
-    .ribbon-item {
-      padding: 0.65rem 1.15rem;
-      background: var(--surface-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-frame);
-      font-weight: 700;
-      font-size: 0.875rem;
-      white-space: nowrap;
-    }
+    .ribbon-track { display: flex; gap: 1rem; width: max-content; animation: ticker-scroll 34s linear infinite; }
+    .ribbon-track.paused, .ribbon-viewport:hover .ribbon-track { animation-play-state: paused; }
+    .ribbon-item { padding: 0.65rem 1.15rem; background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); font-weight: 700; font-size: 0.875rem; white-space: nowrap; }
 
-    /* Unified Architectural Footer */
-    .site-footer {
-      background: var(--surface-obsidian);
-      color: var(--ink-inverse);
-      padding-block: 3.5rem 2rem;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border-obsidian);
-    }
-    @media (min-width: 900px) {
-      .footer-grid { grid-template-columns: 1.1fr 1fr 1.1fr; }
-    }
-    .footer-h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-inverse-muted);
-      margin: 0 0 1rem;
-    }
-    .footer-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.35rem;
-    }
-    .footer-list a {
-      color: var(--ink-inverse);
-      text-decoration: none;
-      font-size: 0.92rem;
-      padding-block: 0.2rem;
-      display: inline-block;
-    }
+    .site-footer { background: var(--surface-obsidian); color: var(--ink-inverse); padding-block: 3.5rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-obsidian); }
+    @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1.1fr; } }
+    .footer-h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-inverse-muted); margin: 0 0 1rem; }
+    .footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+    .footer-list a { color: var(--ink-inverse); text-decoration: none; font-size: 0.92rem; padding-block: 0.2rem; display: inline-block; }
     .footer-list a:hover { text-decoration: underline; }
-    .footer-bottom {
-      padding-top: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--ink-inverse-muted);
-    }
+    .footer-bottom { padding-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--ink-inverse-muted); }
 
     /* Ctrl+K Instant Search Modal */
-    dialog.search-dialog {
-      width: min(760px, 94vw);
-      max-height: 82vh;
-      margin: 8vh auto auto;
-      padding: 0;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-frame);
-      background: var(--surface-card);
-      color: var(--ink-primary);
-      box-shadow: 0 32px 64px -16px rgba(16, 19, 36, 0.35);
-    }
-    dialog.search-dialog::backdrop { background: rgba(14, 16, 38, 0.62); }
-    .dialog-top {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.9rem 1.1rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .dialog-input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--ink-primary);
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      min-height: 44px;
-    }
-    .dialog-results {
-      padding: 1rem 1.1rem;
-      max-height: 55vh;
-      overflow-y: auto;
-      display: grid;
-      gap: 0.5rem;
-    }
-    .result-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.75rem 0.9rem;
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-frame);
-      text-decoration: none;
-    }
+    dialog.search-dialog { width: min(780px, 94vw); max-height: 82vh; margin: 8vh auto auto; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-frame); background: var(--surface-card); color: var(--ink-primary); box-shadow: 0 32px 64px -16px rgba(14, 16, 38, 0.38); }
+    dialog.search-dialog::backdrop { background: rgba(14, 16, 38, 0.64); }
+    .dialog-top { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border-hairline); }
+    .dialog-input { flex: 1; border: none; outline: none; background: transparent; color: var(--ink-primary); font-family: var(--font-display); font-size: 1.05rem; min-height: 44px; }
+    .dialog-facets { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem 1.1rem; border-bottom: 1px solid var(--border-hairline); background: var(--surface-stone); }
+    .dialog-results { padding: 1rem 1.1rem; max-height: 52vh; overflow-y: auto; display: grid; gap: 0.5rem; }
+    .result-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.9rem; border: 1px solid var(--border-hairline); border-radius: var(--radius-frame); text-decoration: none; }
     .result-row:hover { border-color: var(--brand-indigo); background: var(--brand-indigo-tint); }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
 
-  <!-- Global Ecosystem & WCAG Accessibility Bar -->
+  <!-- Ecosystem & Accessibility Bar -->
   <div class="utility-bar">
     <div class="container utility-inner">
       <nav aria-label="Екосистема сервісів Львівської політехніки">
@@ -911,7 +323,7 @@
     </div>
   </div>
 
-  <!-- Sticky Architectural Header & Curtain Mega-Menu -->
+  <!-- Sticky Architectural Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -951,29 +363,35 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <ul class="mobile-drawer-list">
+        <li><a href="#news">Новини університету <span>→</span></a></li>
+        <li><a href="#events">Незабаром у Політехніці <span>→</span></a></li>
         <li><a href="#institutes">Інститути (17) <span>→</span></a></li>
         <li><a href="#admissions">Вступнику <span>→</span></a></li>
-        <li><a href="#solemn">З ректорського столу / Книга пам'яті <span>→</span></a></li>
-        <li><a href="#news">Новини та події <span>→</span></a></li>
+        <li><a href="#solemn">Книга пам'яті / З ректорського столу <span>→</span></a></li>
       </ul>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero-section" id="top">
-      <div class="container">
+    <!-- Full-Bleed Photographic Hero -->
+    <section class="hero-wrap" id="top">
+      <div class="hero-bg-layer">
+        <img id="hero-bg-img" class="hero-bg-img" src="./assets/hero-campus.jpg" width="1600" height="900" fetchpriority="high" alt="Головний корпус Національного університету «Львівська політехніка» у Львові на заході сонця">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow mono">ЗАСНОВАНО 1816 · ЛЬВІВ · 49.8355° N 24.0144° E</div>
+            <div class="hero-eyebrow mono">ЗАСНОВАНО 1816 · ЛЬВІВ · 49.8355° N 24.0144° E</div>
             <h1 class="hero-h1">Національний університет «Львівська політехніка»</h1>
             <p class="hero-lead">
-              Провідний інженерно-технічний та класичний університет України: 17 навчально-наукових інститутів, сучасні дослідження та прозорі сервіси для вступників, студентів і партнерів.
+              Інженерна школа світового рівня у серці Львова: 17 інститутів, 32 651 студент, відкриті наукові лабораторії та безбар’єрні цифрові сервіси.
             </p>
 
             <div class="hero-search-form">
               <button type="button" class="hero-search-btn-input" id="hero-search-trigger">
-                <span>Пошук програм, інститутів, розкладу, новин...</span>
+                <span>Пошук програм, інститутів, новин, розкладу...</span>
                 <span class="kbd-badge">Ctrl+K</span>
               </button>
               <button type="button" class="btn-primary" id="hero-search-go">Знайти</button>
@@ -987,79 +405,259 @@
             </div>
           </div>
 
-          <!-- Architectural Blueprint Interactive Showcase -->
-          <div class="blueprint-frame">
-            <div class="blueprint-head">
-              <span class="mono">АРХІТЕКТУРНИЙ КОНТУР · ВУЛ. С. БАНДЕРИ, 12</span>
-              <span class="ochre-tag" id="bp-badge">01 / СПАДЩИНА</span>
+          <!-- Interactive Spotlight Switcher -->
+          <aside class="spotlight-card" aria-label="Ключові акценти тижня">
+            <div class="spotlight-top">
+              <span class="spotlight-badge" id="sp-badge">01 / ВСТУП 2026–2027</span>
+              <button type="button" class="util-btn" id="sp-pause" aria-pressed="false" style="min-height:32px; padding:0.2rem 0.55rem; font-size:0.72rem;">Пауза</button>
             </div>
-            <div class="blueprint-canvas">
-              <svg class="blueprint-svg" viewBox="0 0 420 180" fill="none" aria-hidden="true">
-                <line x1="20" y1="158" x2="400" y2="158" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="40" y1="158" x2="40" y2="54" stroke="currentColor" stroke-width="1.2"/>
-                <line x1="380" y1="158" x2="380" y2="54" stroke="currentColor" stroke-width="1.2"/>
-                <polygon points="110,54 210,18 310,54" stroke="currentColor" stroke-width="1.5" fill="rgba(46,49,146,0.06)"/>
-                <rect x="40" y="54" width="340" height="104" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M90 158v-48a20 20 0 0 1 40 0v48M150 158v-48a20 20 0 0 1 40 0v48M230 158v-48a20 20 0 0 1 40 0v48M290 158v-48a20 20 0 0 1 40 0v48" stroke="currentColor" stroke-width="1.3"/>
-                <line x1="20" y1="168" x2="400" y2="168" stroke="#b8862b" stroke-width="1" stroke-dasharray="4 4"/>
-              </svg>
-              <div class="blueprint-caption">
-                <strong id="bp-title">Головний корпус та кампус</strong>
-                <p id="bp-desc" style="margin:0.35rem 0 0; color:var(--ink-secondary); font-size:0.9rem;">
-                  Неоренесансна архітектурна точність Юліана Захарієвича, поєднана з цифровою швидкістю нового покоління.
-                </p>
-              </div>
+            <h2 class="spotlight-title" id="sp-title">Зимовий вступ та відкритий підбір спеціальностей</h2>
+            <p class="spotlight-desc" id="sp-desc">Порівнюйте умови прийому, предмети НМТ та вартість контракту у чистому HTML без завантаження PDF.</p>
+            <a id="sp-link" href="#admissions" style="color:#ffd98e; font-weight:700; text-decoration:underline; text-underline-offset:4px; font-size:0.9rem;">Перейти до програм вступу →</a>
+            <div class="spotlight-tabs" role="tablist" aria-label="Перемикач акцентів">
+              <button type="button" class="sp-tab" role="tab" aria-selected="true" data-sp="0">01 Вступ</button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="1">02 Наука</button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="2">03 THE #3</button>
             </div>
-            <div class="blueprint-tabs" role="tablist" aria-label="Ключові акценти університету">
-              <button type="button" class="bp-tab" role="tab" aria-selected="true" data-bp="0">01 Головний корпус</button>
-              <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp="1">02 Зимовий вступ</button>
-              <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp="2">03 THE WUR #3</button>
-              <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp="3">04 Tech Startup</button>
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
 
       <!-- KPI Strip -->
       <div class="kpi-strip">
-        <div class="container" style="display:contents;">
-          <div class="kpi-cell">
-            <div class="kpi-value">1816</div>
-            <div class="kpi-label">Рік заснування університету</div>
+        <div class="kpi-cell">
+          <div class="kpi-value" data-count="1816">1816</div>
+          <div class="kpi-label">Рік заснування університету</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-value" data-count="17">17</div>
+          <div class="kpi-label">Навчально-наукових інститутів</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-value" data-count="32651">32 651</div>
+          <div class="kpi-label">Здобувачів освіти (01.01.2026)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-value">#3 в Україні</div>
+          <div class="kpi-label">Times Higher Education WUR 2027</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- University News Magazine Section (Full Parity + Visual Polish) -->
+    <section class="section reveal" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">МЕДІАЦЕНТР · АКТУАЛЬНЕ ЖИТТЯ УНІВЕРСИТЕТУ</span>
+            <h2 class="section-h2">Новини університету</h2>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value">17</div>
-            <div class="kpi-label">Навчально-наукових інститутів</div>
+          <a href="#news" class="btn-primary" style="min-height:48px;">Усі новини університету →</a>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Фільтр новин за категорією">
+          <button type="button" class="filter-tab news-filter" data-ncat="all" aria-pressed="true">Усі новини</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="science" aria-pressed="false">Наука та Інновації</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="students" aria-pressed="false">Студентство</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="education" aria-pressed="false">Освіта і Вступ</button>
+          <button type="button" class="filter-tab news-filter" data-ncat="world" aria-pressed="false">Міжнародна співпраця</button>
+        </div>
+
+        <div class="news-magazine" id="news-top-grid">
+          <article class="news-card" data-ncat="science">
+            <div class="news-media">
+              <img src="./assets/news-robotics.jpg" width="1600" height="900" loading="lazy" alt="Студенти-інженери Львівської політехніки тестують автономний роботизований прототип у сонячній лабораторії">
+            </div>
+            <div class="news-body">
+              <div>
+                <div class="news-meta mono"><span class="cat-tag">НАУКА ТА ІННОВАЦІЇ</span><span>17 ГРУД 2026</span></div>
+                <h3 class="news-title" style="margin-top:0.65rem; font-size:1.5rem;">
+                  <a href="#news">Від атомної енергетики до автономної робототехніки: студенти Львівської політехніки перемогли в конкурсі проєктів</a>
+                </h3>
+                <p style="color:var(--ink-secondary); margin:0.65rem 0 0;">Міждисциплінарні команди ІКНІ, ІКТА та ІЕСК представили прототипи систем моніторингу інфраструктури та рішення для реабілітації підлітків.</p>
+              </div>
+              <span class="mono" style="color:var(--brand-indigo); font-weight:700;">Читати репортаж →</span>
+            </div>
+          </article>
+
+          <div style="display:grid; gap:1.5rem;">
+            <article class="news-card" data-ncat="education">
+              <div class="news-media">
+                <img src="./assets/news-architecture.jpg" width="1600" height="900" loading="lazy" alt="Архітектурна студія з дерев'яними креслярськими столами та білими макетами в історичному корпусі університету">
+              </div>
+              <div class="news-body">
+                <div class="news-meta mono"><span class="cat-tag">ОСВІТА І ВСТУП</span><span>15 ГРУД 2026</span></div>
+                <h3 class="news-title"><a href="#news">Архітектурна школа ІАРД відкрила оновлену майстерню відбудови міст</a></h3>
+              </div>
+            </article>
+
+            <article class="news-card" data-ncat="students">
+              <div class="news-media">
+                <img src="./assets/news-campus-life.jpg" width="1600" height="900" loading="lazy" alt="Студенти університету з нотатниками спілкуються на кам'яних сходах перед колонами корпусу у сонячному світлі">
+              </div>
+              <div class="news-body">
+                <div class="news-meta mono"><span class="cat-tag">СТУДЕНТСТВО</span><span>12 ГРУД 2026</span></div>
+                <h3 class="news-title"><a href="#news">Колегія студентів та Tech Startup School запустили зимову програму менторства</a></h3>
+              </div>
+            </article>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value">32 651</div>
-            <div class="kpi-label">Здобувачів освіти (01.01.2026)</div>
+        </div>
+
+        <div class="news-subgrid">
+          <article class="news-card" data-ncat="world">
+            <div class="news-body">
+              <div class="news-meta mono"><span class="cat-tag">МІЖНАРОДНА СПІВПРАЦЯ</span><span>10 ГРУД 2026</span></div>
+              <h3 class="news-title"><a href="#news">Нові академічні обміни Erasmus+ з університетами Німеччини, Польщі та Фінляндії</a></h3>
+              <span class="mono" style="color:var(--brand-indigo);">Детальніше →</span>
+            </div>
+          </article>
+          <article class="news-card" data-ncat="education">
+            <div class="news-body">
+              <div class="news-meta mono"><span class="cat-tag">ОСВІТА І ВСТУП</span><span>08 ГРУД 2026</span></div>
+              <h3 class="news-title"><a href="#admissions">Графік підготовчих курсів до НМТ-2027 та Зимового вступу</a></h3>
+              <span class="mono" style="color:var(--brand-indigo);">Детальніше →</span>
+            </div>
+          </article>
+          <article class="news-card" data-ncat="science">
+            <div class="news-body">
+              <div class="news-meta mono"><span class="cat-tag">НАУКА ТА ІННОВАЦІЇ</span><span>05 ГРУД 2026</span></div>
+              <h3 class="news-title"><a href="#highlights">Підсумки державної атестації наукових напрямів університету (категорії А і Б)</a></h3>
+              <span class="mono" style="color:var(--brand-indigo);">Детальніше →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Calendar Strip -->
+    <section class="section section-stone reveal" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">АФІША ПОДІЙ · КАЛЕНДАР КАМПУСУ</span>
+            <h2 class="section-h2">Незабаром у Львівській політехніці</h2>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-value">#3 в Україні</div>
-            <div class="kpi-label">Times Higher Education WUR 2027</div>
+          <span class="mono">ОФЛАЙН + ОНЛАЙН ТРАНСЛЯЦІЇ</span>
+        </div>
+
+        <div class="events-grid">
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>19</strong><span>ГРУД 2026</span></div>
+              <span class="live-dot">ВІДКРИТО</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">День відкритих дверей ІКНІ та ІКТА</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">11:00 · 5-й н.к. + YouTube Live</p>
+            </div>
+          </a>
+
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>24</strong><span>ГРУД 2026</span></div>
+              <span class="ochre-tag">ЕКСКУРСІЯ</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">Політехніка екскурсійна: Головний корпус</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">14:00 · Актова зала, вул. Бандери, 12</p>
+            </div>
+          </a>
+
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>14</strong><span>СІЧ 2027</span></div>
+              <span class="live-dot">ДЕДЛАЙН</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">Старт Зимового вступу на підготовчі курси</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">10:00 · Приймальна комісія</p>
+            </div>
+          </a>
+
+          <a href="#events" class="event-card">
+            <div class="event-date-row">
+              <div class="event-stamp"><strong>28</strong><span>СІЧ 2027</span></div>
+              <span class="ochre-tag">НАУКА</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.4rem; font-size:1.05rem;">Зимовий Demo Day стартапів у SID City</h3>
+              <p class="mono" style="margin:0; color:var(--ink-muted);">15:30 · Tech Startup School</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Signature Institutional Highlights Bento -->
+    <section class="section reveal" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow mono">КЛЮЧОВІ НАПРЯМИ УНІВЕРСИТЕТУ</span>
+            <h2 class="section-h2">Звіти, досягнення та рейтинги</h2>
           </div>
+        </div>
+
+        <div class="bento-grid">
+          <a href="#solemn" class="bento-card bento-indigo">
+            <span class="mono" style="opacity:0.85;">01 / ПРОЗОРІСТЬ</span>
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.35rem;">Звіт ректора</h3>
+              <p style="margin:0; opacity:0.9; font-size:0.92rem;">Річні підсумки, фінансова відкритість та Стратегія розвитку до 2030 року.</p>
+            </div>
+            <span class="mono">Ознайомитись →</span>
+          </a>
+
+          <a href="#institutes" class="bento-card bento-card-light">
+            <span class="mono" style="color:var(--brand-indigo);">02 / ПІДРОЗДІЛИ</span>
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.35rem;">Інститути – досягнення</h3>
+              <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Наукові школи, лабораторії та міжнародні грантові перемоги 17 інститутів.</p>
+            </div>
+            <span class="mono" style="color:var(--brand-indigo);">Усі 17 інститутів →</span>
+          </a>
+
+          <a href="#events" class="bento-card bento-photo">
+            <img src="./assets/hero-campus.jpg" width="1600" height="900" loading="lazy" alt="Фасад Головного корпусу Львівської політехніки для екскурсійної програми">
+            <div class="bento-photo-inner">
+              <span class="mono">03 / СПАДЩИНА</span>
+              <div>
+                <h3 style="margin:0 0 0.4rem; font-size:1.35rem;">Політехніка екскурсійна</h3>
+                <p style="margin:0; opacity:0.9; font-size:0.9rem;">Архітектурні маршрути Актовою залою та залою Захарієвича.</p>
+              </div>
+              <span class="mono">Замовити екскурсію →</span>
+            </div>
+          </a>
+
+          <a href="#highlights" class="bento-card bento-card-light">
+            <span class="ochre-tag">04 / THE WUR #3</span>
+            <div>
+              <h3 style="margin:0 0 0.5rem; font-size:1.35rem;">Львівська політехніка у рейтингах</h3>
+              <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Times Higher Education WUR 2027 (№3 в Україні), QS World & Europe, Scopus.</p>
+            </div>
+            <span class="mono" style="color:var(--brand-indigo);">HTML-таблиці рейтингів →</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- 17-Institute Swiss Index -->
-    <section class="section" id="institutes">
+    <section class="section reveal" id="institutes">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="mono">СТРУКТУРА УНІВЕРСИТЕТУ · 100% КАНОНІЧНИХ URL</span>
+            <span class="section-eyebrow mono">СТРУКТУРА · 100% КАНОНІЧНИХ URL</span>
             <h2 class="section-h2">Навчально-наукові інститути</h2>
           </div>
           <span class="mono">17 ПІДРОЗДІЛІВ · /ikni … /miok</span>
         </div>
 
         <div class="filter-tabs" role="group" aria-label="Фільтр інститутів за напрямом">
-          <button type="button" class="filter-tab" data-cat="all" aria-pressed="true">Усі · 17</button>
-          <button type="button" class="filter-tab" data-cat="it" aria-pressed="false">IT та Електроніка</button>
-          <button type="button" class="filter-tab" data-cat="eng" aria-pressed="false">Інженерія та Енергетика</button>
-          <button type="button" class="filter-tab" data-cat="arch" aria-pressed="false">Архітектура та Будівництво</button>
-          <button type="button" class="filter-tab" data-cat="biz" aria-pressed="false">Бізнес, Право та Гуманітаристика</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="all" aria-pressed="true">Усі · 17</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="it" aria-pressed="false">IT та Електроніка</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="eng" aria-pressed="false">Інженерія та Енергетика</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="arch" aria-pressed="false">Архітектура та Будівництво</button>
+          <button type="button" class="filter-tab inst-filter" data-cat="biz" aria-pressed="false">Бізнес, Право та Гуманітаристика</button>
         </div>
 
         <div class="institute-index" id="institute-index"></div>
@@ -1067,14 +665,14 @@
     </section>
 
     <!-- Anti-PDF Admissions Showcase -->
-    <section class="section" id="admissions">
+    <section class="section section-stone reveal" id="admissions">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="mono">ВСТУПНИКУ · СТРУКТУРОВАНІ ДАНІ ЗАМІСТЬ PDF-ПАСТКИ</span>
+            <span class="section-eyebrow mono">ВСТУПНИКУ · СТРУКТУРОВАНІ ДАНІ ЗАМІСТЬ PDF-ПАСТКИ</span>
             <h2 class="section-h2">Ключові освітні програми та умови вступу</h2>
           </div>
-          <a href="https://vstup.lpnu.ua" target="_blank" rel="noopener noreferrer" class="btn-primary">Портал приймальної комісії ↗</a>
+          <a href="https://vstup.lpnu.ua" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:48px;">Портал приймальної комісії ↗</a>
         </div>
 
         <div class="table-wrap">
@@ -1085,52 +683,22 @@
                 <th>Освітня програма</th>
                 <th>Інститут</th>
                 <th>Предмети НМТ</th>
-                <th>Форма / Вартість</th>
+                <th>Форма / Статус</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><span class="ochre-tag">F2</span></td>
-                <td><strong>Інженерія програмного забезпечення</strong></td>
-                <td>ІКНІ (<span class="mono">/ikni</span>)</td>
-                <td>Укр. мова, Математика, Історія, Іноземна / Фізика</td>
-                <td>Денна · Бюджет / Контракт</td>
-              </tr>
-              <tr>
-                <td><span class="ochre-tag">F3</span></td>
-                <td><strong>Комп'ютерні науки та штучний інтелект</strong></td>
-                <td>ІКНІ (<span class="mono">/ikni</span>)</td>
-                <td>Укр. мова, Математика, Історія, Іноземна / Фізика</td>
-                <td>Денна · Бюджет / Контракт</td>
-              </tr>
-              <tr>
-                <td><span class="ochre-tag">F7</span></td>
-                <td><strong>Комп'ютерна інженерія та кібербезпека</strong></td>
-                <td>ІКТА (<span class="mono">/ikta</span>)</td>
-                <td>Укр. мова, Математика, Історія, Фізика / Іноземна</td>
-                <td>Денна · Бюджет / Контракт</td>
-              </tr>
-              <tr>
-                <td><span class="ochre-tag">G19</span></td>
-                <td><strong>Архітектура та містобудування</strong></td>
-                <td>ІАРД (<span class="mono">/iard</span>)</td>
-                <td>Укр. мова, Математика, Історія + Творчий конкурс</td>
-                <td>Денна · Бюджет / Контракт</td>
-              </tr>
-              <tr>
-                <td><span class="ochre-tag">C1</span></td>
-                <td><strong>Економіка та міжнародний бізнес</strong></td>
-                <td>ІНЕМ (<span class="mono">/inem</span>)</td>
-                <td>Укр. мова, Математика, Історія, Іноземна мова</td>
-                <td>Денна / Заочна · Бюджет / Контракт</td>
-              </tr>
+              <tr><td><span class="ochre-tag">F2</span></td><td><strong>Інженерія програмного забезпечення</strong></td><td>ІКНІ (<span class="mono">/ikni</span>)</td><td>Укр. мова, Математика, Історія, Іноземна / Фізика</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">F3</span></td><td><strong>Комп'ютерні науки та штучний інтелект</strong></td><td>ІКНІ (<span class="mono">/ikni</span>)</td><td>Укр. мова, Математика, Історія, Іноземна / Фізика</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">F7</span></td><td><strong>Комп’ютерна інженерія та кібербезпека</strong></td><td>ІКТА (<span class="mono">/ikta</span>)</td><td>Укр. мова, Математика, Історія, Фізика / Іноземна</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">G19</span></td><td><strong>Архітектура та містобудування</strong></td><td>ІАРД (<span class="mono">/iard</span>)</td><td>Укр. мова, Математика, Історія + Творчий конкурс</td><td>Денна · Бюджет / Контракт</td></tr>
+              <tr><td><span class="ochre-tag">C1</span></td><td><strong>Економіка та міжнародний бізнес</strong></td><td>ІНЕМ (<span class="mono">/inem</span>)</td><td>Укр. мова, Математика, Історія, Іноземна мова</td><td>Денна / Заочна · Бюджет / Контракт</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- Dignified Solemn Obsidian Band -->
+    <!-- Dignified Solemn Obsidian Band (Zero Playful Motion) -->
     <section class="solemn-band" id="solemn" aria-label="Пам'ять, служіння та офіційна позиція університету">
       <div class="container">
         <div class="solemn-grid">
@@ -1160,45 +728,6 @@
             <p>Офіційні звернення ректора, стратегія розвитку 2030, щорічні звіти та ключові рішення Вченої ради.</p>
             <a class="solemn-link" href="#solemn">Читати звернення →</a>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Editorial News & Events Grid -->
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="mono">ПОДІЇ ТА ЖИТТЯ УНІВЕРСИТЕТУ</span>
-            <h2 class="section-h2">Новини та анонси</h2>
-          </div>
-          <span class="mono">100% ПЕРЕКЛАД У /en</span>
-        </div>
-
-        <div class="editorial-grid">
-          <article class="card">
-            <div>
-              <div class="card-meta mono"><span>ГОЛОВНА ПОДІЯ</span><span>17.12.2026</span></div>
-              <h3 style="margin-top:0.75rem;"><a href="#news">Студенти Львівської політехніки перемогли в обласному конкурсі наукових і соціальних проєктів</a></h3>
-              <p style="color:var(--ink-secondary); margin:0.75rem 0 0;">Від атомної енергетики до ментальної стійкості підлітків: міждисциплінарні команди представили прикладні рішення для громад.</p>
-            </div>
-            <span class="mono" style="color:var(--brand-indigo);">Читати матеріал →</span>
-          </article>
-
-          <div style="display:grid; gap:1rem;">
-            <article class="card">
-              <div class="card-meta mono"><span>РЕЙТИНГИ</span><span>ОНОВЛЕНО 2026</span></div>
-              <h3><a href="#news">Львівська політехніка у світових рейтингах THE WUR 2027 та QS</a></h3>
-            </article>
-            <article class="card">
-              <div class="card-meta mono"><span>ВСТУП</span><span>2026–2027</span></div>
-              <h3><a href="#admissions">Зимовий вступ та підготовчі курси: відкрито реєстрацію</a></h3>
-            </article>
-            <article class="card">
-              <div class="card-meta mono"><span>ПОДІЯ</span><span>24.12.2026 · 14:00</span></div>
-              <h3><a href="#news">Політехніка екскурсійна: відкрита екскурсія Головним корпусом</a></h3>
-            </article>
-          </div>
         </div>
       </div>
     </section>
@@ -1277,7 +806,7 @@
 
       <div class="footer-bottom">
         <span>© Національний університет «Львівська політехніка», 1816–2026</span>
-        <span class="mono">lpnu-next · Design Preview (Neo-Academic Architectural Precision)</span>
+        <span class="mono">lpnu-next · Design Preview v2 (Living Editorial)</span>
       </div>
     </div>
   </footer>
@@ -1286,9 +815,16 @@
   <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="dialog-top">
       <label for="search-input" id="search-dialog-title" class="mono" style="color:var(--brand-indigo); font-weight:700;">ПОШУК</label>
-      <input type="search" id="search-input" class="dialog-input" placeholder="Введіть: комп'ютерні науки, ІКНІ, вступ, архітектура..." autocomplete="off">
-      <span class="mono" id="search-timing" style="color:var(--ink-muted);">0 мс</span>
+      <input type="search" id="search-input" class="dialog-input" placeholder="Введіть: комп'ютерні науки, ІКНІ, вступ, екскурсія..." autocomplete="off">
+      <span class="mono" id="search-timing" style="color:var(--ink-muted);">1 мс</span>
       <button type="button" class="util-btn" id="close-search-btn" aria-label="Закрити пошук">Esc</button>
+    </div>
+    <div class="dialog-facets" role="group" aria-label="Тип результатів">
+      <button type="button" class="util-btn search-facet" data-sfacet="all" aria-pressed="true">Усі</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Програма" aria-pressed="false">Програми</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Інститут" aria-pressed="false">Інститути</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Новина" aria-pressed="false">Новини</button>
+      <button type="button" class="util-btn search-facet" data-sfacet="Подія" aria-pressed="false">Події</button>
     </div>
     <div class="dialog-results" id="search-results" role="region" aria-live="polite"></div>
   </dialog>
@@ -1321,9 +857,13 @@
       { title: "F3 Комп'ютерні науки та штучний інтелект (ІКНІ)", type: 'Програма', url: '#admissions', meta: 'НМТ · Бюджет/Контракт' },
       { title: 'F7 Комп’ютерна інженерія та кібербезпека (ІКТА)', type: 'Програма', url: '#admissions', meta: 'НМТ · Бюджет/Контракт' },
       { title: 'G19 Архітектура та містобудування (ІАРД)', type: 'Програма', url: '#admissions', meta: 'Творчий конкурс' },
-      { title: 'Вступнику — умови прийому, вартість та FAQ', type: 'Хаб', url: '#admissions', meta: '/vstupnyku' },
-      { title: "Книга пам'яті та Політехніки – для перемоги", type: 'Меморіал', url: '#solemn', meta: 'Спільнота' },
-      { title: 'Львівська політехніка у рейтингах THE WUR 2027 (#3 в Україні)', type: 'Рейтинги', url: '#news', meta: '/rankings' }
+      { title: 'C1 Економіка та міжнародний бізнес (ІНЕМ)', type: 'Програма', url: '#admissions', meta: 'НМТ · Денна / Заочна' },
+      { title: 'Студенти Львівської політехніки перемогли в конкурсі проєктів', type: 'Новина', url: '#news', meta: '17 груд. 2026 · Наука' },
+      { title: 'Архітектурна школа ІАРД відкрила майстерню відбудови міст', type: 'Новина', url: '#news', meta: '15 груд. 2026 · Освіта' },
+      { title: 'Львівська політехніка у рейтингах THE WUR 2027 (#3 в Україні)', type: 'Новина', url: '#highlights', meta: '/rankings' },
+      { title: 'День відкритих дверей ІКНІ та ІКТА (19 груд. 2026)', type: 'Подія', url: '#events', meta: '11:00 · 5-й н.к.' },
+      { title: 'Політехніка екскурсійна: Головний корпус (24 груд. 2026)', type: 'Подія', url: '#events', meta: '14:00 · Актова зала' },
+      { title: "Книга пам'яті та Політехніки – для перемоги", type: 'Подія', url: '#solemn', meta: 'Меморіал та спільнота' }
     ];
 
     // 2. Render & Filter 17 Institutes
@@ -1340,24 +880,36 @@
     }
     renderInstitutes('all');
 
-    document.querySelectorAll('.filter-tab').forEach(btn => {
+    document.querySelectorAll('.inst-filter').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-tab').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        document.querySelectorAll('.inst-filter').forEach(b => b.setAttribute('aria-pressed', 'false'));
         btn.setAttribute('aria-pressed', 'true');
         renderInstitutes(btn.dataset.cat);
       });
     });
 
-    // 3. Accessibility Controls (Contrast & Font Scale)
+    // 3. Filter University News Magazine
+    document.querySelectorAll('.news-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-filter').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const cat = btn.dataset.ncat;
+        document.querySelectorAll('#news .news-card').forEach(card => {
+          card.hidden = cat !== 'all' && card.dataset.ncat !== cat;
+        });
+      });
+    });
+
+    // 4. Accessibility Controls
     const contrastBtn = document.getElementById('contrast-toggle');
     contrastBtn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-contrast') === 'high' ? 'normal' : 'high';
-      if (next === 'high') {
-        document.documentElement.setAttribute('data-contrast', 'high');
-        contrastBtn.setAttribute('aria-pressed', 'true');
-      } else {
+      const high = document.documentElement.getAttribute('data-contrast') === 'high';
+      if (high) {
         document.documentElement.removeAttribute('data-contrast');
         contrastBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        document.documentElement.setAttribute('data-contrast', 'high');
+        contrastBtn.setAttribute('aria-pressed', 'true');
       }
     });
 
@@ -1371,45 +923,22 @@
       });
     });
 
-    // 4. MegaMenu Curtain
+    // 5. Non-Freezing Curtain MegaMenu
     const MEGA_DATA = {
-      polytechnica: {
-        title: 'Політехніка',
-        desc: 'Історія з 1816 року, Стратегія 2030, Вчена рада, публічна інформація та система якості ISO 9001:2015.',
-        links: ['Про Університет', 'Ректор та Керівництво', 'Стратегія 2030', 'Історія Університету', 'Публічна інформація', 'Академічна доброчесність']
-      },
-      institutes: {
-        title: 'Інститути (17 підрозділів)',
-        desc: 'Єдиний навігаційний індекс усіх 17 навчально-наукових інститутів зі збереженням канонічних адрес.',
-        links: ['ІКНІ — Комп’ютерні науки', 'ІКТА — Автоматика та метрологія', 'ІКТЕ — Телекомунікації', 'ІАРД — Архітектура та дизайн', 'ІНЕМ — Економіка і менеджмент', 'Усі 17 інститутів →']
-      },
-      osvita: {
-        title: 'Освіта',
-        desc: 'Освітні програми, графіки навчального процесу, розклад занять, Центр підвищення кваліфікації фахівців.',
-        links: ['Каталог освітніх програм (HTTPS)', 'Мікрокваліфікації', 'Аспірантура та докторантура', 'Центр підвищення кваліфікації фахівців', 'Графіки та розклад занять', 'Міжнародний офіс']
-      },
-      nauka: {
-        title: 'Наука',
-        desc: 'Наукові підрозділи, каталоги розробок та обладнання, спецради, Науково-технічна бібліотека та ENA.',
-        links: ['Наукові підрозділи', 'Каталог наукових розробок', 'Спеціалізовані вчені ради', 'Каталог дисертацій', 'Науково-технічна бібліотека', 'Електронний архів ENA']
-      },
-      projects: {
-        title: 'Проєкти',
-        desc: 'Активні міжнародні гранти, програми Erasmus+, інфраструктурні та інноваційні ініціативи університету.',
-        links: ['Активні проєкти', 'Проєктний офіс', 'Офіс інфраструктурних проєктів', 'Erasmus+ (Open4UA, PROMENT, OPTIMA)']
-      }
+      polytechnica: { title: 'Політехніка', desc: 'Історія з 1816 року, Стратегія 2030, Вчена рада, публічна інформація та ISO 9001:2015.', links: ['Про Університет', 'Ректор та Керівництво', 'Стратегія 2030', 'Історія Університету', 'Публічна інформація', 'Академічна доброчесність'] },
+      institutes: { title: 'Інститути (17 підрозділів)', desc: 'Єдиний навігаційний індекс усіх 17 навчально-наукових інститутів зі збереженням канонічних адрес.', links: ['ІКНІ — Комп’ютерні науки', 'ІКТА — Автоматика та метрологія', 'ІКТЕ — Телекомунікації', 'ІАРД — Архітектура та дизайн', 'ІНЕМ — Економіка і менеджмент', 'Усі 17 інститутів →'] },
+      osvita: { title: 'Освіта', desc: 'Освітні програми, графіки навчального процесу, розклад занять, Центр підвищення кваліфікації фахівців.', links: ['Каталог освітніх програм (HTTPS)', 'Мікрокваліфікації', 'Аспірантура та докторантура', 'Центр підвищення кваліфікації фахівців', 'Графіки та розклад занять', 'Міжнародний офіс'] },
+      nauka: { title: 'Наука', desc: 'Наукові підрозділи, каталоги розробок, спецради, Науково-технічна бібліотека та ENA.', links: ['Наукові підрозділи', 'Каталог наукових розробок', 'Спеціалізовані вчені ради', 'Каталог дисертацій', 'Науково-технічна бібліотека', 'Електронний архів ENA'] },
+      projects: { title: 'Проєкти', desc: 'Активні міжнародні гранти, програми Erasmus+, інфраструктурні та інноваційні ініціативи університету.', links: ['Активні проєкти', 'Проєктний офіс', 'Офіс інфраструктурних проєктів', 'Erasmus+ (Open4UA, PROMENT, OPTIMA)'] }
     };
-
     const curtain = document.getElementById('mega-curtain');
     const megaContent = document.getElementById('mega-content');
     let activeMega = null;
-
     function closeMega() {
       activeMega = null;
       curtain.hidden = true;
       document.querySelectorAll('[data-mega]').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
-
     document.querySelectorAll('[data-mega]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.mega;
@@ -1417,80 +946,82 @@
         activeMega = key;
         document.querySelectorAll('[data-mega]').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
         const d = MEGA_DATA[key];
-        megaContent.innerHTML = `
-          <div class="mega-hub">
-            <div>
-              <span class="mono" style="color:var(--brand-indigo);">РОЗДІЛ</span>
-              <h3 style="margin:0.35rem 0 0.5rem; font-size:1.35rem;">${d.title}</h3>
-              <p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">${d.desc}</p>
-            </div>
-            <button type="button" class="util-btn" onclick="document.getElementById('mega-curtain').hidden=true;">Закрити меню ✕</button>
-          </div>
-          <ul class="mega-links">
-            ${d.links.map(l => `<li><a href="#main-content" onclick="document.getElementById('mega-curtain').hidden=true;"><span>${l}</span><span>→</span></a></li>`).join('')}
-          </ul>`;
+        megaContent.innerHTML = `<div class="mega-hub"><div><span class="mono" style="color:var(--brand-indigo);">РОЗДІЛ</span><h3 style="margin:0.35rem 0 0.5rem; font-size:1.35rem;">${d.title}</h3><p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">${d.desc}</p></div><button type="button" class="util-btn" onclick="document.getElementById('mega-curtain').hidden=true;">Закрити меню ✕</button></div><ul class="mega-links">${d.links.map(l => `<li><a href="#main-content" onclick="document.getElementById('mega-curtain').hidden=true;"><span>${l}</span><span>→</span></a></li>`).join('')}</ul>`;
         curtain.hidden = false;
       });
     });
 
-    // 5. Blueprint Interactive Switcher
-    const BP_SLIDES = [
-      { badge: '01 / СПАДЩИНА', title: 'Головний корпус та кампус', desc: 'Неоренесансна архітектурна точність Юліана Захарієвича, поєднана з цифровою швидкістю нового покоління.' },
-      { badge: '02 / ВСТУП', title: 'Зимовий вступ та НМТ 2026–2027', desc: 'Інтерактивний підбір освітніх програм, вартість контракту та прохідні бали у чистому HTML без PDF-бар’єрів.' },
-      { badge: '03 / РЕЙТИНГИ', title: 'Times Higher Education WUR 2027', desc: 'Позиція 1801–2000 у світі та №3 серед усіх закладів вищої освіти України за міжнародною оцінкою.' },
-      { badge: '04 / ІННОВАЦІЇ', title: 'Tech Startup School та SID City', desc: 'Повний цикл інновацій: від студентських стартап-ідей до наукового парку та партнерства з індустрією.' }
+    // 6. Hero 3-Slide Spotlight Switcher with Pause Control
+    const SPOTLIGHTS = [
+      { badge: '01 / ВСТУП 2026–2027', title: 'Зимовий вступ та відкритий підбір спеціальностей', desc: 'Порівнюйте умови прийому, предмети НМТ та вартість контракту у чистому HTML без завантаження PDF.', href: '#admissions', linkText: 'Перейти до програм вступу →', img: './assets/hero-campus.jpg' },
+      { badge: '02 / НАУКА ТА РОБОТИ', title: 'Студентські лабораторії та прототипи майбутнього', desc: 'Команди ІКНІ, ІКТА та ІЕСК здобули першість у конкурсі прикладних наукових проєктів.', href: '#news', linkText: 'Читати новину →', img: './assets/news-robotics.jpg' },
+      { badge: '03 / THE WUR 2027', title: '№3 серед усіх університетів України', desc: 'Позиція 1801–2000 у світовому рейтингу Times Higher Education WUR 2027 та сильні позиції у QS.', href: '#highlights', linkText: 'Переглянути рейтинги →', img: './assets/news-campus-life.jpg' }
     ];
-    document.querySelectorAll('.bp-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.bp-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
-        const s = BP_SLIDES[Number(tab.dataset.bp)];
-        document.getElementById('bp-badge').textContent = s.badge;
-        document.getElementById('bp-title').textContent = s.title;
-        document.getElementById('bp-desc').textContent = s.desc;
-      });
+    let spIdx = 0;
+    let spPaused = false;
+    function setSpotlight(idx) {
+      spIdx = idx;
+      const s = SPOTLIGHTS[idx];
+      document.getElementById('sp-badge').textContent = s.badge;
+      document.getElementById('sp-title').textContent = s.title;
+      document.getElementById('sp-desc').textContent = s.desc;
+      const link = document.getElementById('sp-link');
+      link.href = s.href;
+      link.textContent = s.linkText;
+      document.getElementById('hero-bg-img').src = s.img;
+      document.querySelectorAll('.sp-tab').forEach(t => t.setAttribute('aria-selected', String(Number(t.dataset.sp) === idx)));
+    }
+    document.querySelectorAll('.sp-tab').forEach(t => t.addEventListener('click', () => setSpotlight(Number(t.dataset.sp))));
+    const spPauseBtn = document.getElementById('sp-pause');
+    spPauseBtn.addEventListener('click', () => {
+      spPaused = !spPaused;
+      spPauseBtn.setAttribute('aria-pressed', String(spPaused));
+      spPauseBtn.textContent = spPaused ? 'Старт' : 'Пауза';
     });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      setInterval(() => { if (!spPaused) setSpotlight((spIdx + 1) % SPOTLIGHTS.length); }, 7000);
+    }
 
-    // 6. Ctrl+K Instant Search Modal
+    // 7. Ctrl+K Instant Search Modal with Facets
     const dialog = document.getElementById('search-dialog');
     const searchInput = document.getElementById('search-input');
     const searchResults = document.getElementById('search-results');
     const searchTiming = document.getElementById('search-timing');
+    let activeFacet = 'all';
 
     function runSearch(query) {
       const t0 = performance.now();
       const q = query.trim().toLowerCase();
-      const matches = q
-        ? SEARCH_INDEX.filter(item => (item.title + ' ' + item.meta + ' ' + item.type).toLowerCase().includes(q))
-        : SEARCH_INDEX.slice(0, 6);
+      const matches = SEARCH_INDEX.filter(item => {
+        const facetOk = activeFacet === 'all' || item.type === activeFacet;
+        const textOk = !q || (item.title + ' ' + item.meta + ' ' + item.type).toLowerCase().includes(q);
+        return facetOk && textOk;
+      }).slice(0, 10);
       const elapsed = Math.max(1, Math.round(performance.now() - t0));
       searchTiming.textContent = `${elapsed} мс · ${matches.length} рез.`;
       searchResults.innerHTML = matches.length
-        ? matches.map(m => `<a class="result-row" href="${m.url}"><div><strong>${m.title}</strong><div class="mono" style="color:var(--ink-muted);">${m.meta}</div></div><span class="ochre-tag">${m.type}</span></a>`).join('')
+        ? matches.map(m => `<a class="result-row" href="${m.url}" onclick="document.getElementById('search-dialog').close();"><div><strong>${m.title}</strong><div class="mono" style="color:var(--ink-muted);">${m.meta}</div></div><span class="ochre-tag">${m.type}</span></a>`).join('')
         : '<p style="margin:0.5rem 0; color:var(--ink-secondary);">Нічого не знайдено. Спробуйте: «ІКНІ», «комп’ютерні науки», «вступ».</p>';
     }
-
-    function openSearch() {
-      closeMega();
-      dialog.showModal();
-      runSearch(searchInput.value);
-      searchInput.focus();
-    }
-    ['open-search-btn', 'hero-search-trigger', 'hero-search-go'].forEach(id => {
-      document.getElementById(id).addEventListener('click', openSearch);
-    });
+    function openSearch() { closeMega(); dialog.showModal(); runSearch(searchInput.value); searchInput.focus(); }
+    ['open-search-btn', 'hero-search-trigger', 'hero-search-go'].forEach(id => document.getElementById(id).addEventListener('click', openSearch));
     document.getElementById('close-search-btn').addEventListener('click', () => dialog.close());
     searchInput.addEventListener('input', e => runSearch(e.target.value));
+    document.querySelectorAll('.search-facet').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.search-facet').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        activeFacet = btn.dataset.sfacet;
+        runSearch(searchInput.value);
+      });
+    });
     window.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        dialog.open ? dialog.close() : openSearch();
-      } else if (e.key === 'Escape') {
-        closeMega();
-      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dialog.open ? dialog.close() : openSearch(); }
+      else if (e.key === 'Escape') { closeMega(); }
     });
 
-    // 7. Mobile Drawer & Ribbon Pause Toggle
+    // 8. Mobile Drawer, Ribbon Pause & Scroll-Reveal Choreography
     const mobileBtn = document.getElementById('mobile-menu-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
     mobileBtn.addEventListener('click', () => {
@@ -1506,6 +1037,16 @@
       ribbonBtn.setAttribute('aria-pressed', String(paused));
       ribbonBtn.textContent = paused ? 'Відновити стрічку' : 'Призупинити стрічку';
     });
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-visible'));
+    }
   </script>
 </body>
 </html>

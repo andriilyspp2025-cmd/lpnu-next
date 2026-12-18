@@ -1,11 +1,21 @@
 # Design System Specification — `lpnu-next`
 
-**Art Direction:** *Neo-Academic Architectural Precision (1816 × 2026)*  
-Inspired by Julian Zachariewicz's Neo-Renaissance Main Building (warm architectural limestone, carved stone proportions, drafting hairlines) fused with ETH Zurich / MIT Media Lab / Aalto Swiss editorial clarity.
+**Art Direction:** *Neo-Academic Architectural Precision (1816 × 2026) — Living Editorial Edition*  
+Inspired by Julian Zachariewicz's Neo-Renaissance Main Building (warm architectural limestone, carved stone proportions, drafting hairlines) fused with top global academic benchmarks.
 
 ---
 
-## 1. Anti-Slop Ban List (Non-Negotiable)
+## 1. Benchmark Synthesis & Anti-Slop Ban List
+
+### 1.1. Benchmark Synthesis (What We Adopt & Reject)
+- **ETH Zurich (`ethz.ch`):** Monumental full-bleed architectural photography hero + crisp Swiss engineering gravitas.
+- **Stanford (`stanford.edu`):** Cinematic editorial pacing + magazine-grade visual News Grid with rich documentary photography.
+- **Aalto (`aalto.fi`):** Dynamic creative energy, vibrant accent hierarchy (`#2D5BFF` Cobalt + `#C9922B` Ochre + `#D95338` Coral), tactile hover choreography.
+- **Georgia Tech (`gatech.edu`):** Effortless clarity and scannability—**rejecting** page-freezing side-drawer menus (retain our non-freezing top architectural Curtain Mega-Menu).
+- **UCU (`ucu.edu.ua`):** Authentic Ukrainian academic warmth and dignified restraint on solemn blocks (`"Книга пам'яті"`, `"Політехніки – для перемоги"`).
+- **MIT (`mit.edu`):** Interactive Spotlight discovery & search-first entry—**rejecting** visual clutter via generous editorial whitespace.
+
+### 1.2. Anti-Slop Ban List (Non-Negotiable)
 
 - **Forbid** neon gradients, dark-purple glassmorphism cards, or floating WebGL blobs obscuring text.
 - **Forbid** generic 3-card pastel SaaS icon grids or drop-shadow clutter (`1px` structural hairlines replace heavy shadows).
@@ -48,8 +58,10 @@ Load **local variable fonts ONLY** (`@fontsource-variable/*`); zero external Goo
 | `--ink-secondary` | `#484C63` | `> 7.2:1` WCAG AAA body copy and metadata |
 | `--ink-muted` | `#666A80` | `>= 4.8:1` WCAG AA captions and mono indices |
 | `--brand-indigo` | `#2E3192` / `#1B1E66` | LPNU Heritage Indigo crest, active borders, primary CTAs |
+| `--brand-cobalt` | `#2D5BFF` | Aalto-inspired dynamic accent for kinetic tags, highlights, active indicators |
 | `--brand-signal` | `#0076A8` | Interactive links and active focus accents |
-| `--brand-ochre` | `#B8862B` | Scholarly Drafting Ochre—strictly for rankings, `1816` heritage, badges |
+| `--brand-ochre` | `#C9922B` | Scholarly Drafting Ochre—rankings, `1816` heritage, institutional badges |
+| `--brand-coral` | `#D95338` | Live event & admissions deadline indicators only (strictly sparing) |
 | `[data-contrast="high"]` | `#000000` / `#FFFFFF` / `#FFE600` | Native WCAG AAA High-Contrast mode (`2px` crisp borders & focus rings) |
 
 ---
@@ -65,20 +77,21 @@ Load **local variable fonts ONLY** (`@fontsource-variable/*`); zero external Goo
 ## 5. Dynamic Motion Choreography (Awards-Grade Craft + WCAG)
 
 - **Master Curve:** `--ease-arch: cubic-bezier(0.22, 1, 0.36, 1)` (decisive architectural deceleration; zero cartoon overshoot).
-- **6 Purposeful Interactions:**
-  1. **Hairline Draw:** Section dividers animate `scaleX(0 -> 1)` along `--ease-arch`.
-  2. **Masked Reveal:** Hero headline lines reveal via `clip-path` / `translateY` (`<= 650ms`).
-  3. **Tactile Index Rows:** 17-institute table rows shift indigo accent rule + mono index on hover.
-  4. **Full-Width Architectural Curtain Mega-Menu:** Clean grid overlay revealing multi-column hubs + direct parent links.
-  5. **`Ctrl+K` Instant Command Search:** Instantaneous client/Meilisearch filtering with live facet pills and elapsed ms telemetry.
-  6. **Pausable Gallery Trust Ribbon:** Smooth infinite partner marquee (`Tech Startup School`, `Tech Business School`, `SID City`, `ISO 9001:2015`, `Erasmus+`) with explicit Pause/Resume toggle and hover-pause.
+- **7 Purposeful Dynamic Interactions & Photography Rules:**
+  1. **Photography Art Direction:** 16:9 full-bleed & editorial cards with masked hover zoom (`scale(1.04)` over `620ms` `--ease-arch`) and soft directional dark-indigo hero scrim (`>= 7:1` text contrast); zero text-highlight markers over faces.
+  2. **Scroll-Reveal Stagger (`IntersectionObserver`):** Subtle `16px` rise + fade (`is-visible`) on editorial cards and KPI count-up strip.
+  3. **Hairline Draw:** Section dividers animate `scaleX(0 -> 1)` along `--ease-arch`.
+  4. **Hero 3-Slide Spotlight Switcher:** Interactive architectural/editorial switcher with animated progress rule and Pause/Play control.
+  5. **Tactile Index Rows:** 17-institute table rows shift indigo accent rule + mono index on hover.
+  6. **Full-Width Architectural Curtain Mega-Menu:** Non-freezing grid overlay revealing multi-column hubs + direct parent links.
+  7. **`Ctrl+K` Instant Command Search & Pausable Gallery Ribbon:** Instant client/Meilisearch filtering + infinite partner marquee (`Tech Startup School`, `Tech Business School`, `SID City`, `ISO 9001:2015`, `Erasmus+`) with Pause/Resume toggle.
 - **Hard Guardrails:** Solemn Zone Restraint (zero playful motion on memorial sections) + `@media (prefers-reduced-motion: reduce)` disables all transitions and animations globally.
 
 ---
 
 ## 6. Key Template Visual Blueprints
 
-- **Home (`/` & `/en`):** Asymmetrical 12-col hero (left: heritage mono eyebrow, `<h1>`, inline command search, 4 role pills; right: interactive architectural elevation blueprint with 4 switches) + bottom 4-cell KPI strip (`1816`, `17`, `32 651`, `#3`), interactive 17-institute Swiss Index, Admissions Anti-PDF table, Solemn Obsidian band, Asymmetric editorial news/events grid, Pausable trust ribbon, Unified footer.
+- **Home (`/` & `/en`):** Full-bleed photographic Hero (`ETH Zurich` × `Stanford` × `MIT` with 3-slide Spotlight switcher, `Ctrl+K` bar, 4 role pills) + 4-cell KPI strip (`1816`, `17`, `32 651`, `#3`), Filterable University News Magazine Grid, Upcoming Events Calendar Strip, 4 Signature Institutional Highlights Bento, Interactive 17-institute Swiss Index, Admissions Anti-PDF table, Solemn Obsidian band, Pausable trust ribbon, Unified footer.
 - **Admissions (`/vstupnyku`):** Interactive `ProgramFinder` + `NmtCalculator` + HTML comparison tables + timeline + `FAQPage` schema.
 - **17 Institutes (`/[institute]`):** Unified editorial header, breadcrumbs, localized dean contacts, department grid, program list, news.
 - **Rankings (`/rankings`):** Sortable HTML tables with ochre rank badges and explicit `dateModified`.
