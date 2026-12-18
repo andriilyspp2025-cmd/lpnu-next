@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
+import RankingsTable from '@/components/islands/RankingsTable.svelte';
 import { getCms } from '@/lib/cms/adapter';
 import type { Locale } from '@/lib/i18n/navigation';
 
@@ -36,36 +37,7 @@ const rankings = await getCms().getRankings();
 
   <section class="bg-[var(--surface-card)] py-14 sm:py-20">
     <div class="max-w-[1440px] mx-auto px-[var(--gutter)]">
-      <div class="overflow-x-auto border border-[var(--border-hairline)]">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-[var(--surface-canvas)] border-b border-[var(--border-hairline)] text-[0.8125rem] font-semibold text-[var(--ink-muted)]">
-            <tr>
-              <th class="p-4">{uk ? 'Рейтинг' : 'Ranking System'}</th>
-              <th class="p-4">{uk ? 'Рік' : 'Year'}</th>
-              <th class="p-4">{uk ? 'Позиція' : 'Rank'}</th>
-              <th class="p-4">{uk ? 'Діапазон / Охоплення' : 'Global Band'}</th>
-              <th class="p-4">{uk ? 'Коментар' : 'Summary'}</th>
-              <th class="p-4">{uk ? 'Джерело' : 'Source'}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border-hairline)] text-[0.9375rem]">
-            {rankings.map((r) => (
-              <tr class="hover:bg-[var(--surface-canvas)] transition-colors">
-                <td class="p-4 font-semibold text-[var(--ink-primary)]">{uk ? r.systemUk : r.systemEn}</td>
-                <td class="p-4 tabular-nums text-[var(--ink-secondary)]">{r.year}</td>
-                <td class="p-4 font-semibold text-[var(--brand-brass-text)]">{r.rank}</td>
-                <td class="p-4 tabular-nums text-[var(--ink-primary)]">{uk ? r.scopeUk : r.scopeEn}</td>
-                <td class="p-4 text-[var(--ink-secondary)]">{uk ? r.noteUk : r.noteEn}</td>
-                <td class="p-4 whitespace-nowrap">
-                  <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)]">
-                    {uk ? 'Перевірити ↗' : 'Verify ↗'}
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <RankingsTable client:load locale={locale} rankings={rankings} />
       <div class="mt-8">
         <a href={`${pre}/transparency`} class="text-[0.9375rem] font-semibold text-[var(--brand-navy)] hover:text-[var(--brand-brass-text)] no-underline">
           {uk ? 'Публічна інформація та система якості ISO 9001 →' : 'Public Information & ISO 9001 Quality System →'}

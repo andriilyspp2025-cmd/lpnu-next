@@ -189,7 +189,7 @@ async function main() {
   // Check external lpnu.ua links added in compliance/community/pages data
   if (process.env.CHECK_EXTERNAL === '1') {
     const extUrls = new Set();
-    for (const f of ['src/data/compliance.ts', 'src/data/pages-community.ts', 'src/data/pages.ts']) {
+    for (const f of ['src/data/compliance.ts', 'src/data/pages-community.ts', 'src/data/pages.ts', 'src/data/erasmus.ts']) {
       const txt = fs.readFileSync(path.join(process.cwd(), f), 'utf8');
       for (const m of txt.matchAll(/https:\/\/lpnu\.ua[^\s'"`]+/g)) extUrls.add(m[0]);
     }

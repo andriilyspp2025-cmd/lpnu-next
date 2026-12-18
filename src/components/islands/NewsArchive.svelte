@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { FullNewsItem, NewsCategory } from '@/lib/cms/types';
   import type { Locale } from '@/lib/i18n/navigation';
+  import { imageSources } from '@/lib/ui/media';
 
   let { locale, items }: { locale: Locale; items: FullNewsItem[] } = $props();
   let filter = $state<'all' | NewsCategory>('all');
@@ -48,10 +49,11 @@
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
       {#each visible as item}
+        {@const img = imageSources(item.image)}
         <article class="group flex flex-col justify-between border-b border-[var(--border-hairline)] pb-6">
           <div>
             <a href={`${pre}/news/${item.slug}`} class="block overflow-hidden aspect-[16/10] bg-[var(--surface-stone)] mb-4">
-              <img src={item.image} alt={uk ? item.altUk : item.altEn} width="720" height="450" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+              <picture class="contents"><source srcset={img.avif} type="image/avif" /><source srcset={img.webp} type="image/webp" /><img src={img.fallback} alt={uk ? item.altUk : item.altEn} width="720" height="450" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" /></picture>
             </a>
             <div class="flex items-center gap-3 text-[0.8125rem] mb-2">
               <span class="font-semibold text-[var(--brand-brass-text)]">{uk ? item.badgeUk : item.badgeEn}</span>

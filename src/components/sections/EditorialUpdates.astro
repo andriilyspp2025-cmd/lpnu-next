@@ -2,6 +2,7 @@
 import { getCms } from '@/lib/cms/adapter';
 import { formatEventCards, formatNewsCards, getHeritageLinks } from '@/lib/data/newsroom';
 import type { Locale } from '@/lib/i18n/navigation';
+import { imageSources } from '@/lib/ui/media';
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,8 @@ const uk = locale === 'uk';
 const cms = getCms();
 const [newsItems, eventItems] = await Promise.all([cms.getNews(), cms.getEvents()]);
 const [leadStory, ...secondaryStories] = formatNewsCards(newsItems, locale);
+const leadSrc = imageSources(leadStory.image);
+const hallSrc = imageSources('/images/lpnu-assembly-hall.jpg');
 const events = formatEventCards(eventItems, locale);
 const heritageLinks = getHeritageLinks(locale);
 ---
@@ -42,7 +45,7 @@ const heritageLinks = getHeritageLinks(locale);
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-10">
         <article class="lg:col-span-7 group reveal-stagger" style="--stagger-idx: 0">
           <a href={leadStory.href} class="block overflow-hidden aspect-[16/10] bg-[var(--surface-stone)] mb-5">
-            <img src={leadStory.image} alt={leadStory.alt} width="960" height="600" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <picture class="contents"><source srcset={leadSrc.avif} type="image/avif" /><source srcset={leadSrc.webp} type="image/webp" /><img src={leadSrc.fallback} alt={leadStory.alt} width="960" height="600" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" /></picture>
           </a>
           <div class="flex items-center gap-4 text-[0.875rem] mb-3">
             <span class="font-semibold text-[var(--brand-brass-text)]">{leadStory.badge}</span>
@@ -58,24 +61,27 @@ const heritageLinks = getHeritageLinks(locale);
         </article>
 
         <div class="lg:col-span-5 lg:border-l border-[var(--border-hairline)] lg:pl-8 divide-y divide-[var(--border-hairline)]">
-          {secondaryStories.map((item, idx) => (
-            <article class:list={['group reveal-stagger', idx === 0 ? 'pb-7' : 'pt-7']} style={`--stagger-idx: ${idx + 1}`}>
-              <a href={item.href} class="block overflow-hidden aspect-[16/9] bg-[var(--surface-stone)] mb-4">
-                <img src={item.image} alt={item.alt} width="720" height="405" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
-              </a>
-              <div class="flex items-center gap-3 text-[0.8125rem] mb-2">
-                <span class="font-semibold text-[var(--brand-brass-text)]">{item.badge}</span>
-                <span aria-hidden="true" class="w-px h-3 bg-[var(--border-strong)]"></span>
-                <time class="text-[var(--ink-muted)] tabular-nums">{item.date}</time>
-              </div>
-              <h3 class="text-[1.125rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
-                <a href={item.href} class="no-underline text-inherit group-hover:text-[var(--brand-navy)] group-hover:underline">
-                  {item.title}
+          {secondaryStories.map((item, idx) => {
+            const img = imageSources(item.image);
+            return (
+              <article class:list={['group reveal-stagger', idx === 0 ? 'pb-7' : 'pt-7']} style={`--stagger-idx: ${idx + 1}`}>
+                <a href={item.href} class="block overflow-hidden aspect-[16/9] bg-[var(--surface-stone)] mb-4">
+                  <picture class="contents"><source srcset={img.avif} type="image/avif" /><source srcset={img.webp} type="image/webp" /><img src={img.fallback} alt={item.alt} width="720" height="405" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" /></picture>
                 </a>
-              </h3>
-              <p class="text-[0.9375rem] text-[var(--ink-secondary)] leading-relaxed mt-2 mb-0">{item.summary}</p>
-            </article>
-          ))}
+                <div class="flex items-center gap-3 text-[0.8125rem] mb-2">
+                  <span class="font-semibold text-[var(--brand-brass-text)]">{item.badge}</span>
+                  <span aria-hidden="true" class="w-px h-3 bg-[var(--border-strong)]"></span>
+                  <time class="text-[var(--ink-muted)] tabular-nums">{item.date}</time>
+                </div>
+                <h3 class="text-[1.125rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
+                  <a href={item.href} class="no-underline text-inherit group-hover:text-[var(--brand-navy)] group-hover:underline">
+                    {item.title}
+                  </a>
+                </h3>
+                <p class="text-[0.9375rem] text-[var(--ink-secondary)] leading-relaxed mt-2 mb-0">{item.summary}</p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -120,7 +126,7 @@ const heritageLinks = getHeritageLinks(locale);
 
       <div class="lg:col-span-5 navy-atmosphere text-white flex flex-col justify-between">
         <div class="relative z-10 aspect-[16/7] overflow-hidden bg-black/20">
-          <img src="/images/lpnu-assembly-hall.jpg" alt={uk ? 'Актова зала Головного корпусу Львівської політехніки' : 'Assembly Hall of Lviv Polytechnic'} width="1200" height="525" loading="lazy" class="w-full h-full object-cover opacity-90" />
+          <picture class="contents"><source srcset={hallSrc.avif} type="image/avif" /><source srcset={hallSrc.webp} type="image/webp" /><img src={hallSrc.fallback} alt={uk ? 'Актова зала Головного корпусу Львівської політехніки' : 'Assembly Hall of Lviv Polytechnic'} width="1200" height="525" loading="lazy" class="w-full h-full object-cover opacity-90" /></picture>
         </div>
         <div class="relative z-10 p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
           <div>
