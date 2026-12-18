@@ -329,7 +329,7 @@ const COMPLIANCE_PAGES: Record<string, CompliancePageDef> = {
         bodyEn: 'When navigating to authenticated portals (student.lpnu.ua, vns.lpnu.ua, vstup.edbo.gov.ua), their respective institutional privacy notices govern session handling. Minimal server access logs are retained strictly for cybersecurity defense and availability.',
         links: [
           { labelUk: 'Політика інформаційної безпеки НУ «ЛП»', labelEn: 'LPNU Information Security Policy', href: 'https://lpnu.ua/polityka-informatsiinoi-bezpeky', external: true },
-          { labelUk: 'Політика розкриття вразливостей (security.txt)', labelEn: 'Security Disclosure Policy (security.txt)', href: '/.well-known/security.txt' }
+          { labelUk: 'Політика розкриття вразливостей (security.txt)', labelEn: 'Security Disclosure Policy (security.txt)', href: '/.well-known/security.txt', external: true }
         ]
       },
       {

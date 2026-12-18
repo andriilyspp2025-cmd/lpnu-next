@@ -23,20 +23,21 @@ Institutional academic and engineering portal grounded in authentic university i
 
 ## Operating Context
 
-- **Framework & Stack:** `Astro 5` SSR (`@astrojs/node`), `Svelte 5` Runes interactive islands, `Tailwind CSS v4`, self-hosted fonts only (`IBM Plex Sans`, `IBM Plex Mono`).
+- **Framework & Stack:** `Astro 5` SSR (`@astrojs/node`), `Svelte 5` Runes interactive islands, `Tailwind CSS v4`, self-hosted fonts only (`Inter Tight`, `Cormorant Garamond`, `IBM Plex Mono`).
 - **Subdomain Ecosystem:** `directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`, `ena.lpnu.ua`, `tsus.lpnu.ua`.
 - **Viewports:** Desktop `1440px`, Laptop `1280px`, Mobile `375px` (`0px` horizontal overflow).
 
 ## Capabilities and Constraints
 
-- Preserve all 17 canonical short institute slugs (`/ikni`, `/ikta`, `/ikte`, `/imfn`, `/iard`, `/ibib`, `/igdg`, `/iesk`, `/imit`, `/ikhkht`, `/ipmt`, `/inem`, `/ivbi`, `/igsn`, `/ippo`, `/ipro`, `/miok`) across UK/EN parity.
+- Preserve all 17 canonical short institute slugs (`/ikni`, `/ikta`, `/ikte`, `/imfn`, `/iard`, `/ibib`, `/igdg`, `/iesk`, `/imit`, `/ikhkht`, `/ipmt`, `/inem`, `/ivbi`, `/igsn`, `/ippo`, `/ipro`, `/miok`), 125 department subpages, and 2026 NMT weights calculator across UK/EN parity.
+- Maintain statutory compliance pages (`/accessibility` for `ДСТУ EN 301 549:2022` / `WCAG 2.1 AA`, `/transparency` for Art. 30 Law of Ukraine on Education, `/privacy` for GDPR & Ukrainian Law No. 2297-VI), dynamic `/sitemap.xml` (350 routes), and `src/middleware.ts` HTTP security headers.
 - Keep zero technical decorative kickers (`EST. 1816`, GPS coordinates, numeric `01..17` prefixes, `SRV-01`, raw slugs in UI cards).
 - Every `.astro` and `.svelte` component file strictly `<= 160` lines; `Svelte 5` Runes only (`$props`, `$state`, `$derived`, `$effect`).
-- Zero horizontal scroll (`scrollWidth <= innerWidth`), working `Ctrl+K` instant directory, non-colliding `A` / `A+` / `A++` font scaling, high-contrast theme, and reduced-motion compliance.
+- Zero horizontal scroll (`scrollWidth <= innerWidth`), working `Ctrl+K` instant directory with keyboard focus-trap, non-colliding `A` / `A+` / `A++` (`100%/150%/200%`) font scaling, high-contrast theme, wide spacing, reading ruler, 4 vision palettes, and `localStorage`-only persistence.
 
 ## Brand Commitments
 
-- **Official SVG Emblems:** `public/images/nulp-logo-ukr.svg`, `public/images/nulp-logo-eng.svg`, and inverse white variants (`-white.svg`) from `lpnu.ua`.
+- **Official SVG Emblems:** `public/images/nulp-logo-ukr.svg`, `public/images/nulp-logo-eng.svg`, inverse white variants (`-white.svg`), and 15 vectorized institute emblems (`public/images/institutes/*.svg` + `-hero.svg`).
 - **Official Colors:** Midnight Navy (`#0B132B` / `#0F1A36`), Royal Navy (`#162F6A`), Architectural Brass (`#C5A059` / `#9E7B34`), Warm Architectural Stone (`#F6F4EF`).
 - **Verbatim Ukrainian Entities:** `Національний університет «Львівська політехніка»`, `Вступнику`, `Студенту`, `Працівнику`, `Випускнику`, `Книга пам'яті`, `Політехніки – для перемоги`, `Зимовий вступ`, `З ректорського столу`, `Tech Startup School`, `SID City`.
 
@@ -50,7 +51,7 @@ Institutional academic and engineering portal grounded in authentic university i
 
 1. Direct task entry (admissions, programs, institutes, student portal) within one screen without bureaucratic noise.
 2. Sharp European academic and architectural precision over SaaS cards or rounded pill badges.
-3. True `WCAG 2.1 AA` resilience across `100%`, `125%` (`A+`), `150%` (`A++`), and high-contrast viewing modes.
+3. True `WCAG 2.1 AA` resilience across `100%`, `150%` (`A+`), `200%` (`A++`), and high-contrast viewing modes.
 
 ## Accessibility & Inclusion
 

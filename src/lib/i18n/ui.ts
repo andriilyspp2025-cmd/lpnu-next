@@ -94,7 +94,7 @@ const DICT: Record<Locale, UiDictionary> = {
       { label: 'Інклюзивний освітній центр', href: '/inkliuzyvnyi-osvitnii-tsentr' },
       { label: 'Психологічна служба', href: '/ps' },
       { label: 'YouTube (@lpnu_official)', href: 'https://www.youtube.com/@lpnu_official', external: true },
-      { label: 'Політика безпеки (security.txt)', href: '/.well-known/security.txt' }
+      { label: 'Політика безпеки (security.txt)', href: '/.well-known/security.txt', external: true }
     ],
     legalLinks: [
       { label: 'Заява про доступність', href: '/accessibility' },
@@ -157,7 +157,7 @@ const DICT: Record<Locale, UiDictionary> = {
       { label: 'Inclusive Education Center', href: '/en/inclusive-center' },
       { label: 'Psychological Support Service', href: '/en/psychological-service' },
       { label: 'YouTube (@lpnu_official)', href: 'https://www.youtube.com/@lpnu_official', external: true },
-      { label: 'Security Policy (security.txt)', href: '/.well-known/security.txt' }
+      { label: 'Security Policy (security.txt)', href: '/.well-known/security.txt', external: true }
     ],
     legalLinks: [
       { label: 'Accessibility Statement', href: '/en/accessibility' },
