@@ -18,24 +18,25 @@ Inspired by Julian Zachariewicz's Neo-Renaissance Main Building (warm architectu
 ### 1.2. Anti-Slop Ban List (Non-Negotiable)
 
 - **Forbid** AI-generated imagery of university buildings, campus, students, or staff; use authentic open-licensed (`Wikimedia Commons`) or official LPNU media-bank photographs attributed in `design/assets/CREDITS.md`.
+- **Forbid** technical decorative kickers (`EST. 1816`, GPS coordinates over photos, uppercase monospace labels with middle dots `·`), raw URL paths inside UI cards, or custom house placeholder icons instead of the official LPNU SVG emblem (`nulp-logo-ukr.svg` / `nulp-logo-eng.svg`).
 - **Forbid** neon gradients, dark-purple glassmorphism cards, or floating WebGL blobs obscuring text.
-- **Forbid** generic 3-card pastel SaaS icon grids or drop-shadow clutter (`1px` structural hairlines replace heavy shadows).
+- **Forbid** flat lifeless table grids without visual depth or tonal contrast between sections; pair warm paper/stone surfaces with royal indigo (`#1E1B5E`) bands and layered tinted card shadows.
 - **Forbid** scroll-jacking, parallax lag, or layout shifts (`CLS = 0`).
 - **Forbid** solid marker highlight boxes overlapping human faces or photography.
 - **Forbid** playful animations, bounce physics, or decorative motion inside solemn zones (`"Книга пам'яті"`, `"Політехніки – для перемоги"`).
 
 ---
 
-## 2. Four-Voice Designer Typography System
+## 2. Typography System
 
 Load **local fonts ONLY** (`@fontsource-variable/unbounded`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-serif`, `@fontsource/ibm-plex-mono`); zero external Google Fonts requests.
 
 | Voice | Font Family | Role & Usage | Key Styling |
 |---|---|---|---|
-| **Architectural Display** | `Unbounded Variable` | Hero `<h1>`, section `<h2>`, KPI numerals, event date stamps | Ukrainian-co-designed geometric display, `letter-spacing: -0.03em`, `line-height: 1.06` |
-| **Swiss UI & Body** | `IBM Plex Sans` | Navigation, buttons, tables, body prose | Crisp technical legibility, balanced Cyrillic metrics |
-| **Editorial Heritage Serif** | `IBM Plex Serif` | `1816` prestige accents, `"З ректорського столу"`, `"Книга пам'яті"`, quotes | Warm academic gravitas |
-| **Precision Technical Mono** | `IBM Plex Mono` | Indices (`01 / ІКНІ`), codes (`F2 / 121`), NMT scores, `49.8355° N 24.0144° E`, `Ctrl+K`, `12 ms` | Tabular numerals (`font-variant-numeric: tabular-nums`) |
+| **Display** | `Unbounded Variable` | Hero `<h1>`, section `<h2>`, KPI numerals | Ukrainian-co-designed geometric display, `letter-spacing: -0.025em`, `line-height: 1.08` |
+| **UI & Body** | `IBM Plex Sans` | Navigation, cards, badges, buttons, body prose (`tabular-nums` for figures) | Crisp Cyrillic legibility, comfortable `1rem` body copy |
+| **Editorial Serif** | `IBM Plex Serif` | Lead editorial prose & quotes | Warm academic gravitas |
+| **Keyboard Hint Mono** | `IBM Plex Mono` | Strictly `<kbd>Ctrl+K</kbd>` and `ESC` hints only | Never used as decorative kickers or eyebrows |
 
 ### Fluid Scale (`clamp()`)
 
@@ -51,18 +52,20 @@ Load **local fonts ONLY** (`@fontsource-variable/unbounded`, `@fontsource/ibm-pl
 
 | Token | Value | Contrast / Purpose |
 |---|---|---|
-| `--surface-canvas` | `#FAF9F6` | Warm Editorial Paper primary page canvas |
-| `--surface-card` | `#FFFFFF` | Pure crisp surface for cards, tables, modals |
-| `--surface-stone` | `#F2F1EC` | Subtle stone band for utility strips, filters, tabs |
-| `--surface-obsidian` | `#0C1226` | Solemn Ultramarine-Obsidian band (`"Книга пам'яті"`, `"Політехніки – для перемоги"`) & footer |
-| `--border-hairline` | `rgba(17, 19, 24, 0.10)` | Barely-there 1px Swiss structural grid lines |
-| `--ink-primary` | `#111318` | `> 17:1` WCAG AAA deep graphite primary text |
-| `--ink-secondary` | `#3E4352` | `> 9:1` WCAG AAA body copy and metadata |
-| `--ink-muted` | `#5C6275` | `>= 5.7:1` WCAG AA captions and mono indices |
-| `--brand-indigo` | `#1434A4` | Single ultramarine engineering accent (crest, primary CTAs, active indicators) |
-| `--brand-indigo-deep` | `#0E2370` | Deeper shade of the same ultramarine hue for hover/active states |
-| `--brand-cobalt` | `#2349C7` | Lighter ultramarine tint within the same hue |
-| `--brand-indigo-soft` | `#EEF2FB` | Subtle single-hue tint for active menu items and hover cells |
+| `--surface-canvas` | `#F7F5F0` | Warm Architectural Paper primary page canvas |
+| `--surface-card` | `#FFFFFF` | Elevated white cards, modals, controls |
+| `--surface-stone` | `#EFECE4` | Warm stone contrasting section band for the 17-institute directory |
+| `--surface-royal` | `#1E1B5E` | Deep LPNU Royal Indigo impact band for KPIs and digital ecosystem |
+| `--surface-obsidian` | `#14123D` | Deep midnight indigo footer & solemn heritage surfaces |
+| `--border-hairline` | `rgba(21, 22, 33, 0.09)` | Crisp structural hairlines |
+| `--ink-primary` | `#151621` | `> 16:1` WCAG AAA primary text |
+| `--ink-secondary` | `#45485C` | `> 8.5:1` WCAG AAA body copy and descriptions |
+| `--ink-muted` | `#656980` | `>= 5.2:1` WCAG AA subtle captions |
+| `--brand-indigo` | `#312783` | Official Lviv Polytechnic emblem indigo (links, CTAs, active controls) |
+| `--brand-indigo-deep` | `#1E1B5E` | Hover & deeper brand surface tone |
+| `--brand-cobalt` | `#463BA8` | Lifted indigo accent |
+| `--brand-indigo-soft` | `#EFEEF8` | Soft indigo tint for pills and hover states |
+| `--brand-gold` | `#D4A952` | Restrained scholarly highlight on dark royal indigo only |
 | `[data-contrast="high"]` | `#000000` / `#FFFFFF` / `#FFE600` | Native WCAG AAA High-Contrast mode (`2px–3px` crisp focus rings & borders) |
 
 ---

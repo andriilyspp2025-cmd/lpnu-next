@@ -28,12 +28,8 @@
   }
 
   $effect(() => {
-    function onKeydown(e: KeyboardEvent) {
-      if (e.key === 'Escape') closeAll();
-    }
-    function onPointer(e: MouseEvent) {
-      if (navEl && !navEl.contains(e.target as Node)) activeId = null;
-    }
+    const onKeydown = (e: KeyboardEvent) => { if (e.key === 'Escape') closeAll(); };
+    const onPointer = (e: MouseEvent) => { if (navEl && !navEl.contains(e.target as Node)) activeId = null; };
     window.addEventListener('keydown', onKeydown);
     document.addEventListener('click', onPointer);
     return () => {
@@ -51,7 +47,7 @@
           type="button"
           onclick={() => toggleDesktop(group.id)}
           aria-expanded={activeId === group.id}
-          class="min-h-11 px-3.5 py-2 border border-transparent text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] aria-expanded:bg-[var(--brand-indigo-soft)] aria-expanded:text-[var(--brand-indigo)] aria-expanded:border-[var(--border-hairline)] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+          class="min-h-11 px-3.5 py-2 rounded-lg border border-transparent text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] hover:bg-[var(--brand-indigo-soft)] aria-expanded:bg-[var(--brand-indigo-soft)] aria-expanded:text-[var(--brand-indigo)] aria-expanded:border-[var(--border-hairline)] cursor-pointer inline-flex items-center gap-1.5 transition-colors ease-editorial"
         >
           <span>{group.label}</span>
           <span aria-hidden="true" class="text-[0.7rem] opacity-70">{activeId === group.id ? '▴' : '▾'}</span>
@@ -66,17 +62,17 @@
     aria-expanded={mobileOpen}
     aria-controls="lpnu-mobile-drawer"
     aria-label={mobileOpen ? menuCloseLabel : menuOpenLabel}
-    class="lg:hidden min-w-11 min-h-11 px-2.5 sm:px-3.5 border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
+    class="lg:hidden min-w-11 min-h-11 px-2.5 sm:px-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)] text-[0.9375rem] font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
   >
     <span class="hidden sm:inline">{mobileOpen ? menuCloseLabel : menuOpenLabel}</span>
     <span aria-hidden="true">{mobileOpen ? '✕' : '≡'}</span>
   </button>
 
   {#if activeGroup}
-    <div class="hidden lg:block fixed left-0 right-0 top-[72px] z-50 bg-[var(--surface-card)] border-y border-[var(--border-hairline)] shadow-popover">
+    <div class="hidden lg:block fixed left-0 right-0 top-[76px] z-50 bg-[var(--surface-card)] border-y border-[var(--border-hairline)] shadow-popover">
       <div class="max-w-[1440px] mx-auto px-[var(--gutter)] py-8 grid grid-cols-[320px_1fr] gap-12">
         <div class="pr-8 border-r border-[var(--border-hairline)]">
-          <div class="mono-num text-[0.75rem] tracking-[0.14em] uppercase text-[var(--brand-indigo)] mb-2">{sectionLabel}</div>
+          <div class="text-[0.8125rem] font-semibold text-[var(--brand-indigo)] mb-2">{sectionLabel}</div>
           <a
             href={activeGroup.hubHref}
             onclick={closeAll}
@@ -95,7 +91,7 @@
           </a>
         </div>
 
-        <ul class="grid grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-2 list-none m-0 p-0 content-start">
+        <ul class="grid grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-2 list-none m-0 p-0 content-start">
           {#each activeGroup.items as item}
             <li>
               <a
@@ -103,10 +99,10 @@
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 onclick={closeAll}
-                class="flex items-center justify-between gap-2 min-h-11 px-3 py-2 border border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--brand-indigo-soft)] no-underline text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] transition-colors"
+                class="flex items-center justify-between gap-2 min-h-11 px-3.5 py-2 rounded-lg border border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--brand-indigo-soft)] no-underline text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] transition-colors ease-editorial"
               >
                 <span>{item.label}</span>
-                <span aria-hidden="true" class="mono-num text-[0.75rem] text-[var(--ink-muted)]">{item.external ? '↗' : '→'}</span>
+                <span aria-hidden="true" class="text-[0.875rem] text-[var(--ink-muted)]">{item.external ? '↗' : '→'}</span>
               </a>
             </li>
           {/each}
@@ -116,7 +112,7 @@
   {/if}
 
   {#if mobileOpen}
-    <div id="lpnu-mobile-drawer" class="lg:hidden fixed inset-x-0 top-[72px] max-h-[calc(100vh-72px)] overflow-y-auto z-50 bg-[var(--surface-card)] border-b border-[var(--border-strong)] px-[var(--gutter)] py-4 shadow-popover">
+    <div id="lpnu-mobile-drawer" class="lg:hidden fixed inset-x-0 top-[76px] max-h-[calc(100vh-76px)] overflow-y-auto z-50 bg-[var(--surface-card)] border-b border-[var(--border-strong)] px-[var(--gutter)] py-4 shadow-popover">
       <div class="divide-y divide-[var(--border-hairline)]">
         {#each groups as group}
           <div class="py-2">

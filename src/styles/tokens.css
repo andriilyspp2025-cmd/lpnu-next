@@ -1,48 +1,44 @@
 :root {
-  /* Palette — Single-hue Swiss Engineering & Warm Paper Editorial */
-  --surface-canvas: #FAF9F6;
+  /* Palette — Official Lviv Polytechnic Heritage Indigo & Warm Architectural Surfaces */
+  --surface-canvas: #F7F5F0;
   --surface-card: #FFFFFF;
-  --surface-stone: #F2F1EC;
-  --surface-obsidian: #0C1226;
+  --surface-stone: #EFECE4;
+  --surface-royal: #1E1B5E;
+  --surface-obsidian: #14123D;
 
-  --ink-primary: #111318;
-  --ink-secondary: #3E4352;
-  --ink-muted: #5C6275;
+  --ink-primary: #151621;
+  --ink-secondary: #45485C;
+  --ink-muted: #656980;
   --ink-inverse: #FAF9F6;
-  --ink-inverse-muted: rgba(250, 249, 246, 0.74);
+  --ink-inverse-muted: rgba(250, 249, 246, 0.78);
+
+  /* Brand Identity — LPNU Emblem Royal Indigo (#312783 / #1E1B5E) */
+  --brand-indigo: #312783;
+  --brand-indigo-deep: #1E1B5E;
+  --brand-cobalt: #463BA8;
+  --brand-indigo-soft: #EFEEF8;
+  --brand-gold: #D4A952;
+
+  /* Structural Hairlines */
+  --border-hairline: rgba(21, 22, 33, 0.09);
+  --border-strong: rgba(21, 22, 33, 0.20);
   --border-obsidian: rgba(250, 249, 246, 0.16);
 
-  /* Single Accent Hue: Ultramarine / Cobalt (#1434A4) */
-  --brand-indigo: #1434A4;
-  --brand-indigo-deep: #0E2370;
-  --brand-cobalt: #2349C7;
-  --brand-indigo-soft: #EEF2FB;
-  --brand-signal: #1434A4;
-  --brand-ochre: #1434A4;
-  --brand-coral: #2349C7;
-
-  /* Barely-there 1px Structural Grid Lines */
-  --border-hairline: rgba(17, 19, 24, 0.10);
-  --border-strong: rgba(17, 19, 24, 0.22);
-
-  /* Tinted Shadows (Ultramarine-Obsidian Hue, Never Muddy Black) */
-  --shadow-subtle:
-    0 1px 2px rgba(20, 52, 164, 0.04),
-    0 8px 24px -12px rgba(12, 18, 38, 0.08);
+  /* Multi-layered Tinted Depth Shadows (Never Flat, Never Muddy Black) */
+  --shadow-card:
+    0 1px 2px rgba(30, 27, 94, 0.04),
+    0 8px 24px -8px rgba(30, 27, 94, 0.09);
+  --shadow-card-hover:
+    0 4px 12px rgba(30, 27, 94, 0.07),
+    0 20px 40px -12px rgba(30, 27, 94, 0.17);
+  --shadow-hero-photo:
+    0 24px 60px -20px rgba(30, 27, 94, 0.28),
+    0 8px 20px -8px rgba(20, 18, 61, 0.12);
   --shadow-popover:
-    0 4px 12px rgba(20, 52, 164, 0.06),
-    0 20px 44px -16px rgba(12, 18, 38, 0.14);
+    0 8px 24px -4px rgba(20, 18, 61, 0.12),
+    0 24px 48px -12px rgba(20, 18, 61, 0.20);
 
-  /* Multi-stop Eased Bottom-Edge Scrim for Architectural Photography */
-  --scrim-photo-bottom: linear-gradient(
-    180deg,
-    rgba(12, 18, 38, 0) 0%,
-    rgba(12, 18, 38, 0.04) 45%,
-    rgba(12, 18, 38, 0.28) 72%,
-    rgba(12, 18, 38, 0.72) 100%
-  );
-
-  /* Typography Scale (Minimum Readable Weight & Size) */
+  /* Typography */
   --font-display: 'Unbounded Variable', 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
@@ -50,13 +46,10 @@
 
   --text-body: 1rem;
   --text-sm: 0.9375rem;
-  --text-mono: 0.875rem;
 
-  /* Spacing & Layout */
+  /* Spacing & Rhythm */
   --gutter: clamp(1.25rem, 3.5vw, 3rem);
-  --header-height: 72px;
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --header-height: 76px;
 }
 
 /* Native WCAG AAA High-Contrast Mode */
@@ -64,6 +57,7 @@ html[data-contrast='high'] {
   --surface-canvas: #000000;
   --surface-card: #09090B;
   --surface-stone: #121216;
+  --surface-royal: #000000;
   --surface-obsidian: #000000;
 
   --ink-primary: #FFFFFF;
@@ -71,20 +65,24 @@ html[data-contrast='high'] {
   --ink-muted: #D4D4D8;
   --ink-inverse: #FFFFFF;
   --ink-inverse-muted: #E4E4E7;
-  --border-obsidian: rgba(255, 255, 255, 0.45);
 
   --brand-indigo: #FFE600;
   --brand-indigo-deep: #E5CF00;
   --brand-cobalt: #FFE600;
   --brand-indigo-soft: #1C1C22;
-  --brand-signal: #FFE600;
-  --brand-ochre: #FFE600;
-  --brand-coral: #FFE600;
+  --brand-gold: #FFE600;
 
   --border-hairline: rgba(255, 255, 255, 0.42);
   --border-strong: rgba(255, 230, 0, 0.85);
-  --shadow-subtle: none;
+  --border-obsidian: rgba(255, 255, 255, 0.45);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.45);
+  --shadow-card-hover: 0 0 0 2px #FFE600;
+  --shadow-hero-photo: 0 0 0 2px #FFE600;
   --shadow-popover: 0 0 0 2px #FFE600;
+}
+
+html[data-contrast='high'] .lpnu-logo-light {
+  filter: brightness(0) invert(1);
 }
 
 html[data-font-scale='125'] {
@@ -113,6 +111,7 @@ html[data-contrast='high'] :focus-visible {
   left: var(--gutter);
   z-index: 100;
   padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
   background: var(--brand-indigo);
   color: #FFFFFF;
   font-family: var(--font-sans);
@@ -130,7 +129,7 @@ html[data-contrast='high'] .skip-link {
   color: #000000;
 }
 
-/* Controlled 60fps Scroll Reveal (Transform + Opacity Only, Zero Layout Shift) */
+/* Tactile Smooth Motion (60fps GPU-Only) */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 14px, 0);

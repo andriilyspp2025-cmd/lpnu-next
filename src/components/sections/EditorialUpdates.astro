@@ -1,4 +1,5 @@
 ---
+import { getEvents, getHeritageLinks, getNews } from '@/lib/data/newsroom';
 import type { Locale } from '@/lib/i18n/navigation';
 
 interface Props {
@@ -7,139 +8,140 @@ interface Props {
 
 const { locale } = Astro.props;
 const uk = locale === 'uk';
-const pre = uk ? '' : '/en';
-
-const stories = [
-  {
-    tag: uk ? 'З РЕКТОРСЬКОГО СТОЛУ' : "FROM THE RECTOR'S DESK",
-    date: '18.12.2026',
-    title: uk
-      ? 'Стратегія 2030: оновлення дослідницьких лабораторій, дуальна освіта та міжнародні гранти Horizon Europe'
-      : 'Strategy 2030: Research laboratory upgrades, dual education, and Horizon Europe grants',
-    href: `${pre}/lvivska-politekhnika#strategy`,
-    img: '/images/lpnu-assembly-hall.jpg',
-    alt: uk ? 'Актова зала Головного корпусу Львівської політехніки' : 'Assembly Hall of Lviv Polytechnic Main Building'
-  },
-  {
-    tag: uk ? 'ЗИМОВИЙ ВСТУП · ІННОВАЦІЇ' : 'WINTER ADMISSIONS · INNOVATION',
-    date: '15.12.2026',
-    title: uk
-      ? 'Зимовий вступ та інноваційна екосистема Tech Startup School і наукового парку SID City'
-      : 'Winter Admissions and the Tech Startup School / SID City innovation ecosystem',
-    href: `${pre}/vstupnyku`,
-    img: '/images/lpnu-library.jpg',
-    alt: uk ? 'Науково-технічна бібліотека Львівської політехніки' : 'Scientific and Technical Library of Lviv Polytechnic'
-  }
-];
-
-const events = [
-  {
-    date: '24.01',
-    type: uk ? 'АБІТУРІЄНТАМ' : 'ADMISSIONS',
-    title: uk ? 'День відкритих дверей ІКНІ, ІКТА та ІКТЕ у Головному корпусі' : 'ICSIT, ICTA & ICTE Open Day at the Main Building',
-    href: `${pre}/vstupnyku`
-  },
-  {
-    date: '06.02',
-    type: uk ? 'НАУКА' : 'RESEARCH',
-    title: uk ? 'Симпозіум молодих дослідників НТСА та конкурс інженерних стартапів' : 'NTSA Young Researchers Symposium and Engineering Startup Pitch',
-    href: `${pre}/nauka`
-  },
-  {
-    date: '18.02',
-    type: 'ERASMUS+',
-    title: uk ? 'Презентація 12 міжнародних освітніх проєктів та програм мобільності' : 'Showcase of 12 International Erasmus+ Mobility and Grant Projects',
-    href: `${pre}/projects`
-  }
-];
+const news = getNews(locale);
+const events = getEvents(locale);
+const heritageLinks = getHeritageLinks(locale);
 ---
 
-<section class="max-w-[1440px] mx-auto px-[var(--gutter)] pt-4 pb-16 reveal">
-  <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[var(--border-hairline)]">
+<section class="bg-[var(--surface-canvas)] py-14 sm:py-20 reveal">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] space-y-12">
     <div>
-      <div class="mono-num text-[0.875rem] tracking-[0.12em] uppercase font-medium text-[var(--brand-indigo)] mb-2">
-        {uk ? 'АКТУАЛЬНО · КАМПУС І НАУКА' : 'NEWSROOM · CAMPUS & RESEARCH'}
-      </div>
-      <h2 class="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-bold tracking-tight text-[var(--ink-primary)] m-0">
-        {uk ? 'Події, новини та пам’ять університету' : 'University Updates, Events & Heritage'}
-      </h2>
-    </div>
-    <a href={`${pre}/projects`} class="mono-num text-[0.875rem] font-semibold text-[var(--brand-indigo)] no-underline hover:underline">
-      {uk ? 'Усі події та проєкти →' : 'All news and projects →'}
-    </a>
-  </div>
-
-  <div class="grid lg:grid-cols-12 bg-[var(--border-hairline)] gap-px border-x border-b border-[var(--border-hairline)]">
-    <div class="lg:col-span-8 grid sm:grid-cols-2 bg-[var(--border-hairline)] gap-px">
-      {stories.map((story) => (
-        <article class="bg-[var(--surface-card)] flex flex-col justify-between">
-          <a href={story.href} class="block overflow-hidden aspect-[16/10] bg-[var(--surface-stone)]">
-            <img
-              src={story.img}
-              alt={story.alt}
-              width="1200"
-              height="750"
-              loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-            />
-          </a>
-          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mono-num text-[0.8125rem] text-[var(--ink-muted)] mb-3">
-                <span class="font-semibold text-[var(--brand-indigo)]">{story.tag}</span>
-                <span>{story.date}</span>
-              </div>
-              <h3 class="text-[1.0625rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
-                <a href={story.href} class="no-underline text-inherit hover:text-[var(--brand-indigo)] transition-colors">
-                  {story.title}
-                </a>
-              </h3>
-            </div>
-            <a href={story.href} class="mono-num text-[0.875rem] font-medium text-[var(--brand-indigo)] no-underline hover:underline">
-              {uk ? 'Читати далі →' : 'Read overview →'}
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <div class="lg:col-span-4 bg-[var(--surface-card)] flex flex-col justify-between">
-      <div class="p-6 divide-y divide-[var(--border-hairline)]">
-        <div class="pb-3 mono-num text-[0.8125rem] font-semibold tracking-[0.1em] uppercase text-[var(--ink-secondary)]">
-          {uk ? 'КАЛЕНДАР ПОДІЙ' : 'UPCOMING SCHEDULE'}
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-[clamp(1.5rem,2.8vw,2.25rem)] font-bold tracking-tight text-[var(--ink-primary)] m-0">
+            {uk ? 'Новини та життя університету' : 'University News & Highlights'}
+          </h2>
+          <p class="text-[1rem] text-[var(--ink-secondary)] mt-2 mb-0">
+            {uk
+              ? 'Актуальні події спільноти, міжнародні ініціативи та наукові досягнення Львівської політехніки.'
+              : 'Recent stories, European partnerships, and research milestones across Lviv Polytechnic.'}
+          </p>
         </div>
-        {events.map((ev) => (
-          <a href={ev.href} class="block py-4 no-underline group">
-            <div class="flex items-center gap-3 mono-num text-[0.8125rem] text-[var(--brand-indigo)] mb-1">
-              <span class="font-bold">{ev.date}</span>
-              <span class="text-[var(--ink-muted)]">· {ev.type}</span>
+        <a
+          href={uk ? 'https://lpnu.ua/news' : 'https://lpnu.ua/en/news'}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-semibold text-[0.9375rem] text-[var(--brand-indigo)] no-underline hover:underline"
+        >
+          <span>{uk ? 'Усі новини на lpnu.ua' : 'All news on lpnu.ua'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        {news.map((item) => (
+          <article class="bg-[var(--surface-card)] rounded-2xl overflow-hidden border border-[var(--border-hairline)] card-elevated hover:-translate-y-1 flex flex-col justify-between group">
+            <div>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" class="block overflow-hidden aspect-[16/10] bg-[var(--surface-stone)]">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="960"
+                  height="600"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
+                />
+              </a>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <span class="px-2.5 py-1 rounded-full bg-[var(--brand-indigo-soft)] text-[0.8125rem] font-semibold text-[var(--brand-indigo)]">
+                    {item.badge}
+                  </span>
+                  <time class="text-[0.8125rem] text-[var(--ink-muted)] tabular-nums">{item.date}</time>
+                </div>
+                <h3 class="text-[1.0625rem] font-semibold leading-snug text-[var(--ink-primary)] m-0">
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" class="no-underline text-inherit group-hover:text-[var(--brand-indigo)] group-hover:underline">
+                    {item.title}
+                  </a>
+                </h3>
+                <p class="text-[0.9375rem] text-[var(--ink-secondary)] leading-relaxed mt-2.5 mb-0">{item.summary}</p>
+              </div>
             </div>
-            <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] leading-snug">
-              {ev.title}
+            <div class="px-6 pb-5 pt-2">
+              <a href={item.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[var(--brand-indigo)] no-underline hover:underline">
+                <span>{uk ? 'Читати новину' : 'Read article'}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
-          </a>
+          </article>
         ))}
       </div>
+    </div>
 
-      <div class="bg-[var(--surface-obsidian)] text-white p-6 space-y-3 border-t border-[var(--border-hairline)]">
-        <div class="mono-num text-[0.75rem] tracking-[0.12em] uppercase text-white/70">
-          {uk ? 'ПАМ’ЯТЬ ТА СТІЙКІСТЬ' : 'MEMORY & RESILIENCE'}
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 bg-[var(--surface-card)] rounded-2xl border border-[var(--border-hairline)] card-elevated p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <h3 class="font-display text-xl font-bold text-[var(--ink-primary)] m-0">
+            {uk ? 'Найближчі події' : 'Upcoming Events'}
+          </h3>
+          <a href={uk ? 'https://lpnu.ua/events' : 'https://lpnu.ua/en/events'} target="_blank" rel="noopener noreferrer" class="text-[0.875rem] font-semibold text-[var(--brand-indigo)] no-underline hover:underline">
+            {uk ? 'Календар ↗' : 'Calendar ↗'}
+          </a>
         </div>
-        <div class="grid gap-2">
-          <a
-            href={uk ? '/knyha-pamiati' : '/en/memory-book'}
-            class="flex items-center justify-between py-2 border-b border-white/15 text-[0.9375rem] font-medium text-white no-underline hover:text-[#FFE600]"
-          >
-            <span>«Книга пам'яті»</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            href={uk ? '/politekhniky-dlia-peremohy' : '/en/for-victory'}
-            class="flex items-center justify-between py-2 text-[0.9375rem] font-medium text-white no-underline hover:text-[#FFE600]"
-          >
-            <span>«Політехніки – для перемоги»</span>
-            <span aria-hidden="true">→</span>
-          </a>
+        <div class="divide-y divide-[var(--border-hairline)]">
+          {events.map((ev) => (
+            <a href={ev.href} target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 py-3.5 no-underline group">
+              <div class="w-16 shrink-0 rounded-xl bg-[var(--brand-indigo-soft)] py-2 text-center">
+                <div class="font-display text-lg font-bold text-[var(--brand-indigo)] leading-none tabular-nums">{ev.day}</div>
+                <div class="text-[0.75rem] font-medium text-[var(--ink-secondary)] mt-0.5">{ev.month}</div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="text-[0.8125rem] font-semibold text-[var(--brand-indigo)]">{ev.category}</span>
+                <div class="text-[0.9375rem] font-medium text-[var(--ink-primary)] group-hover:text-[var(--brand-indigo)] group-hover:underline leading-snug mt-0.5">
+                  {ev.title}
+                </div>
+              </div>
+              <span aria-hidden="true" class="text-[var(--ink-muted)] group-hover:text-[var(--brand-indigo)]">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-gradient-to-br from-[var(--surface-royal)] to-[var(--surface-obsidian)] text-white card-elevated flex flex-col justify-between">
+        <div class="aspect-[16/7] overflow-hidden bg-black/20">
+          <img
+            src="/images/lpnu-assembly-hall.jpg"
+            alt={uk ? 'Актова зала Головного корпусу Львівської політехніки' : 'Assembly Hall of Lviv Polytechnic'}
+            width="1200"
+            height="525"
+            loading="lazy"
+            class="w-full h-full object-cover opacity-90"
+          />
+        </div>
+        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="font-display text-xl font-bold text-white m-0 mb-2">
+              {uk ? 'Традиція, пам’ять та інновації' : 'Heritage, Memory & Innovation'}
+            </h3>
+            <p class="text-[0.9375rem] text-white/80 m-0 leading-relaxed">
+              {uk
+                ? 'Історія спільноти, ветеранська підтримка та проєкти технологічного відновлення України.'
+                : 'University resilience initiatives, veteran support, and innovation ecosystem.'}
+            </p>
+          </div>
+          <div class="grid gap-1.5 border-t border-white/15 pt-4">
+            {heritageLinks.map((item) => (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="flex items-center justify-between py-2 text-[0.9375rem] font-medium text-white no-underline hover:text-[var(--brand-gold)]"
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">{item.external ? '↗' : '→'}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>

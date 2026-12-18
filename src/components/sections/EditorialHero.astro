@@ -10,93 +10,88 @@ const uk = locale === 'uk';
 const pre = uk ? '' : '/en';
 
 const copy = {
-  eyebrow: uk ? 'EST. 1816 · ЛЬВІВ · 17 ІНСТИТУТІВ' : 'EST. 1816 · LVIV · 17 INSTITUTES',
+  badge: uk ? 'Національний дослідницький університет' : 'National Research University',
   title: uk ? 'Національний університет «Львівська політехніка»' : 'Lviv Polytechnic National University',
   lead: uk
-    ? 'Провідний технічний і дослідницький університет України: фундаментальна наука, архітектура, інженерія та високі технології.'
-    : 'Ukraine’s flagship engineering and research university: fundamental science, architecture, engineering, and deep technology.',
-  primaryCta: uk ? 'Вступнику 2027' : 'Admissions 2027',
+    ? 'Провідний технічний і дослідницький університет України у Львові: інженерія, комп’ютерні науки, архітектура, високі технології та міжнародна наука.'
+    : 'Ukraine’s flagship engineering and research university in Lviv: computer science, architecture, sustainable power, and global research.',
+  primaryCta: uk ? 'Обрати спеціальність' : 'Explore Programs',
   primaryHref: `${pre}/vstupnyku`,
-  rolesLabel: uk ? 'Швидкий перехід за ролями' : 'Quick navigation by role',
+  secondaryCta: uk ? 'Каталог програм' : 'Program Directory',
+  secondaryHref: 'https://directory.lpnu.ua',
+  rolesLabel: uk ? 'Швидкий вхід за ролями' : 'Quick navigation by role',
   roles: [
     { label: uk ? 'Студенту' : 'Students', href: `${pre}/studentu` },
     { label: uk ? 'Працівнику' : 'Faculty & Staff', href: `${pre}/pratsivnyku` },
     { label: uk ? 'Випускнику' : 'Alumni', href: `${pre}/vypusknyku` }
   ],
   imgAlt: uk
-    ? 'Головний корпус Національного університету «Львівська політехніка» з написом Litteris et Artibus, Львів'
-    : 'Main Building of Lviv Polytechnic National University inscribed Litteris et Artibus, Lviv',
-  plateLabel: uk ? 'ГОЛОВНИЙ КОРПУС · LITTERIS ET ARTIBUS' : 'MAIN BUILDING · LITTERIS ET ARTIBUS',
-  coords: '49°50′07″N · 24°00′52″E'
+    ? 'Головний корпус Національного університету «Львівська політехніка» на вулиці Степана Бандери, 12 у Львові'
+    : 'Main Building of Lviv Polytechnic National University at 12 Stepana Bandery Street, Lviv'
 };
 ---
 
-<section class="border-b border-[var(--border-hairline)]">
-  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] grid lg:grid-cols-12 lg:min-h-[calc(100svh-72px)]">
-    <div class="lg:col-span-6 py-8 sm:py-12 lg:py-14 lg:pr-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)]">
-      <div>
-        <div class="mono-num text-[0.875rem] tracking-[0.14em] uppercase font-medium text-[var(--brand-indigo)] mb-6">
-          {copy.eyebrow}
-        </div>
-
-        <h1 class="font-display hanging-punct text-[clamp(2rem,4.1vw,3.75rem)] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--ink-primary)] m-0">
-          {copy.title}
-        </h1>
-
-        <p class="font-serif-editorial text-[1.125rem] sm:text-[1.25rem] text-[var(--ink-secondary)] leading-[1.55] max-w-[44ch] mt-6 mb-0">
-          {copy.lead}
-        </p>
+<section class="bg-[var(--surface-canvas)] py-10 sm:py-14 lg:py-16">
+  <div class="max-w-[1440px] mx-auto px-[var(--gutter)] grid lg:grid-cols-12 items-center gap-8 lg:gap-12">
+    <div class="lg:col-span-6 space-y-6">
+      <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[var(--brand-indigo-soft)] text-[0.875rem] font-semibold text-[var(--brand-indigo)]">
+        {copy.badge}
       </div>
 
-      <div class="pt-8 lg:pt-10 space-y-5">
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href={copy.primaryHref}
-            class="min-h-12 px-6 py-3.5 bg-[var(--brand-indigo)] hover:bg-[var(--brand-indigo-deep)] text-white btn-primary font-semibold text-[1rem] inline-flex items-center gap-3 no-underline transition-colors"
-          >
-            <span>{copy.primaryCta}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
+      <h1 class="font-display hanging-punct text-[clamp(2rem,3.9vw,3.45rem)] font-bold tracking-[-0.025em] leading-[1.08] text-[var(--ink-primary)] m-0">
+        {copy.title}
+      </h1>
 
-        <nav aria-label={copy.rolesLabel} class="pt-5 border-t border-[var(--border-hairline)]">
-          <div class="inline-flex max-w-full items-center divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--surface-card)]">
-            {copy.roles.map((role) => (
-              <a
-                href={role.href}
-                class="min-h-11 px-3 sm:px-4 inline-flex items-center text-[0.875rem] sm:text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:bg-[var(--brand-indigo-soft)] hover:text-[var(--brand-indigo)] no-underline whitespace-nowrap transition-colors"
-              >
-                {role.label}
-              </a>
-            ))}
-          </div>
-        </nav>
+      <p class="font-serif-editorial text-[1.125rem] sm:text-[1.2rem] text-[var(--ink-secondary)] leading-[1.6] max-w-[46ch] m-0">
+        {copy.lead}
+      </p>
+
+      <div class="pt-1 flex flex-wrap items-center gap-3">
+        <a
+          href={copy.primaryHref}
+          class="min-h-12 px-6 py-3 rounded-xl bg-[var(--brand-indigo)] hover:bg-[var(--brand-indigo-deep)] text-white btn-primary font-semibold text-[1rem] inline-flex items-center gap-2.5 no-underline shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all ease-editorial hover:-translate-y-0.5"
+        >
+          <span>{copy.primaryCta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={copy.secondaryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-12 px-5 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] hover:border-[var(--brand-indigo)] text-[var(--ink-primary)] hover:text-[var(--brand-indigo)] font-semibold text-[0.9375rem] inline-flex items-center gap-2 no-underline transition-all ease-editorial"
+        >
+          <span>{copy.secondaryCta}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
+
+      <nav aria-label={copy.rolesLabel} class="pt-2">
+        <div class="inline-flex max-w-full items-center rounded-xl divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[var(--shadow-card)] overflow-hidden">
+          {copy.roles.map((role) => (
+            <a
+              href={role.href}
+              class="min-h-11 px-3.5 sm:px-4 inline-flex items-center text-[0.875rem] sm:text-[0.9375rem] font-medium text-[var(--ink-primary)] hover:bg-[var(--brand-indigo-soft)] hover:text-[var(--brand-indigo)] no-underline whitespace-nowrap transition-colors"
+            >
+              {role.label}
+            </a>
+          ))}
+        </div>
+      </nav>
     </div>
 
-    <div class="lg:col-span-6 py-6 lg:py-8 lg:pl-10 flex flex-col">
-      <figure class="relative flex-1 min-h-[300px] sm:min-h-[420px] lg:min-h-0 m-0 border border-[var(--border-hairline)] overflow-hidden bg-[var(--surface-stone)]">
+    <div class="lg:col-span-6">
+      <div class="rounded-2xl overflow-hidden shadow-[var(--shadow-hero-photo)] aspect-[4/3] lg:aspect-[6/5] bg-[var(--surface-stone)]">
         <img
+          data-hero-parallax
           src="/images/lpnu-main-building.jpg"
           alt={copy.imgAlt}
           width="1600"
           height="1067"
           loading="eager"
           fetchpriority="high"
-          class="w-full h-full object-cover object-center"
+          class="w-full h-full object-cover object-center will-change-transform transition-transform duration-300 ease-editorial"
         />
-        <div
-          aria-hidden="true"
-          class="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-          style="background: var(--scrim-photo-bottom);"
-        ></div>
-        <figcaption class="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 text-white">
-          <span class="mono-num text-[0.78rem] sm:text-[0.8125rem] tracking-[0.12em] uppercase font-medium">
-            {copy.plateLabel}
-          </span>
-          <span class="mono-num text-[0.78rem] opacity-90">{copy.coords}</span>
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </div>
 </section>

@@ -28,14 +28,8 @@ interface Props {
 }
 
 const {
-  locale,
-  title,
-  description,
-  canonicalPath,
-  alternatePath,
-  ogImage = '/images/lpnu-main-building.jpg',
-  breadcrumbs,
-  noindex = false
+  locale, title, description, canonicalPath, alternatePath,
+  ogImage = '/images/lpnu-main-building.jpg', breadcrumbs, noindex = false
 } = Astro.props;
 
 const ui = getUi(locale);
@@ -66,7 +60,7 @@ const ogImageUrl = `${origin}${ogImage}`;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : 'en_US'} />
-    <meta name="theme-color" content="#1434A4" />
+    <meta name="theme-color" content="#312783" />
     <script is:inline>
       try {
         const c = localStorage.getItem('lpnu-contrast');
@@ -89,27 +83,32 @@ const ogImageUrl = `${origin}${ogImage}`;
     <Footer locale={locale} />
     <script is:inline>
       (() => {
-        const nodes = document.querySelectorAll('.reveal');
-        if (!nodes.length) return;
         const reduced =
           document.documentElement.getAttribute('data-reduce-motion') === 'true' ||
           window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const nodes = document.querySelectorAll('.reveal');
         if (reduced || !('IntersectionObserver' in window)) {
           nodes.forEach((el) => el.classList.add('is-visible'));
-          return;
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
+        } else if (nodes.length) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
             });
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-        );
-        nodes.forEach((el) => observer.observe(el));
+          }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+          nodes.forEach((el) => obs.observe(el));
+        }
+
+        const heroImg = document.querySelector('[data-hero-parallax]');
+        if (!reduced && heroImg) {
+          let raf = 0;
+          const update = () => {
+            raf = 0;
+            const y = Math.min(window.scrollY, 640);
+            const scale = 1.02 + y * 0.0001;
+            heroImg.style.transform = `translate3d(0, ${(y * 0.05).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+          };
+          window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        }
       })();
     </script>
   </body>
