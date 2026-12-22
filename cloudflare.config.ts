@@ -5,6 +5,8 @@ export default defineConfig({
     name: 'lpnu-next',
     compatibilityDate: '2026-12-01',
     compatibilityFlags: ['nodejs_compat'],
-    entrypoint: '@astrojs/cloudflare/entrypoints/server'
+    entrypoint: '@astrojs/cloudflare/entrypoints/server',
+    workersDev: true,
+    previewUrls: true
   }
 });
