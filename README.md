@@ -1,121 +1,149 @@
 # lpnu-next
 
-Сучасний, надшвидкий, інклюзивний та AI-ready концепт вебпорталу для **Національного університету «Львівська політехніка»**.
+> **Нуль змін для редакторів • Нуль простою • Поетапне впровадження**
 
-Проєкт створюється як еталонний decoupled-фронтенд, пошуковий рушій та архітектурний каркас нового покоління, сумісний із наявною університетською інфраструктурою (включно з **Drupal 11 JSON:API** або альтернативною Headless CMS на TypeScript).
+Сучасна decoupled-вітрина, інклюзивний інтерфейс та AI-ready шар для **Національного університету «Львівська політехніка»**, спроєктовані для безпечної співпраці з наявною університетською інфраструктурою (**Drupal 11 JSON:API** за VPN) без заміни звичних робочих процесів кафедр і пресцентру.
 
----
-
-## Навіщо цей проєкт
-
-Мета `lpnu-next` — показати практичний, готовий до поетапного впровадження перехід від застарілого новинно-монолітного підходу до сучасного сервісно-орієнтованого університетського порталу:
-
-1. **Екстремальна швидкодія та миттєвий пошук:**
-   - Серверний рендеринг з мінімальним JavaScript (`Astro 5 Islands`) та агресивним кешуванням на Cloudflare Edge (`20–60 мс` TTFB).
-   - Заміна повільного SQL-пошуку на фасетний пошук **Meilisearch (`5–20 мс`)** з виправленням одруківок українською й англійською мовами, фільтрацією за інститутами, ступенями освіти та роками.
-2. **Task-First UX та цілісна навігація:**
-   - Інтерактивний хаб для абітурієнта (`/vstupnyku`) з живим підбором освітніх програм, вартістю навчання, прохідними балами та калькулятором НМТ у структурованому HTML (замість пошуку інформації по PDF-додатках).
-   - Клікабельне Mega-Menu, наскрізні хлібні крихти (`breadcrumbs`) та єдиний верхній `Ecosystem Bar` для безшовного переходу між ресурсами університету (`directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`).
-   - Інтерактивна карта кампусу (навчальні корпуси, гуртожитки, деканати, укриття).
-3. **Безбар'єрність (WCAG 2.1 AA / ДСТУ EN 301 549):**
-   - Вбудована панель доступності (перемикач високої контрастності, масштабування шрифту, режим для комфортного читання).
-   - Чиста семантична структура (`<main>`, коректна ієрархія `h1–h3`, `aria`-мітки), зони натискання на мобільних пристроях `≥ 48px` і повна підтримка масштабування сторінок (pinch-to-zoom).
-4. **SEO, GEO та пряма інтеграція з університетським ШІ-асистентом:**
-   - Автоматична генерація `Schema.org JSON-LD` (`CollegeOrUniversity`, `WebSite`, `Course`, `Event`, `NewsArticle`, `FAQPage`, `BreadcrumbList`).
-   - Повноцінна синхронізована двомовність (`UK` / `EN`) з коректними `hreflang` і `x-default`.
-   - Динамічні `/llms.txt`, `/llms-full.txt` та чистий JSON/Markdown API-фід `/api/v1/rag-feed.json` із підтримкою Webhooks — університетські ШІ-боти та пошукові системи отримують верифіковані дані за `< 30 мс` без скрейпінгу HTML або PDF.
-5. **Security by Design:**
-   - Повна мережева ізоляція CMS-адмінки у внутрішній мережі / VPN (Cloudflare Zero Trust + 2FA) — публічний фронтенд не має прямих точок входу до бази даних.
-   - Чистий `webroot` без службових і конфігураційних файлів у публічному доступі.
-   - Суворі заголовки безпеки (`Strict-Transport-Security`, `Content-Security-Policy`, `Referrer-Policy`, `Permissions-Policy`), стандарт `/.well-known/security.txt` (RFC 9116) та автоматичний аудит залежностей у CI/CD.
+- **Живе демо (Cloudflare Workers):** [https://lpnu-next.2007andrii-lys.workers.dev](https://lpnu-next.2007andrii-lys.workers.dev)
+- **Стан збірки:** `CI / verify` зелений (`astro check`, Node та Cloudflare Workers білди, `audit:links`, Playwright + `axe-core`)
+- **Продуктивність деплою (Cloudflare Workers):** `Building` ~5 с • `Worker Startup Time` ~36 мс • активні `env.ASSETS` та `env.SESSION`
 
 ---
 
-## Архітектура та технологічний стек
+## Чому ця архітектура зручна для ІОЦ «ЦІЗ»
 
-```mermaid
-flowchart LR
-    User["Користувач / Пошуковий бот / ШІ-агент"] --> CF["Cloudflare Edge (CDN, WAF, Zero Trust)"]
-    CF --> Astro["Astro 5 SSR + Svelte 5 Islands (Node/Docker)"]
-    Astro --> Meili["Meilisearch (Пошук 5-20 мс)"]
-    Astro --> Cache["Valkey / Redis (Кеш)"]
-    Astro --> Adapter["CMS Adapter Layer (src/lib/cms)"]
-    Adapter --> Drupal["Drupal 11 JSON:API (Ізольована мережа / VPN)"]
-    Adapter --> Payload["Payload CMS 3 / PostgreSQL 17 (Альтернатива на TS)"]
-    Astro --> RagAPI["/llms.txt та /api/v1/rag-feed.json"]
-    RagAPI --> AI["Університетський ШІ-асистент (RAG)"]
-```
+Класичний монолітний портал поєднує в одному контурі редакторську роботу, пошук і високе публічне навантаження. Розділення шарів вирішує ці об’єктивні архітектурні компроміси без перебудови внутрішньої системи університету:
 
-| Шар системи | Обрана технологія | Роль у проєкті |
+1. **Нуль змін для редакторів на старті:** працівники 125 кафедр і 17 інститутів продовжують працювати у звичному **Drupal 11 за VPN**; перенавчання чи міграція адмінки на старті не потрібні.
+2. **Закон і безбар’єрність:** вбудована відповідність **`WCAG 2.1 AA` / `ДСТУ EN 301 549:2022`** (панель доступності з масштабуванням до `200%`, 5 палітр включно з контрастною, читацька лінійка, клавіатурна навігація, `/accessibility`) та сторінки прозорості (`/transparency`, `/privacy`).
+3. **Економія ресурсів і стійкість у пік вступу:** гібридний рендеринг + Edge-кешування (`s-maxage` + `stale-while-revalidate`) дозволяють зняти `95%+` зовнішнього трафіку з університетських PHP-серверів без закупівлі нового обладнання.
+4. **Суверенітет даних і безпека:** база даних та адмінка фізично залишаються в ІОЦ «ЦІЗ» за VPN; на публічну вітрину потрапляє лише відкрита інформація; застосовано суворі HTTP-заголовки безпеки (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `/.well-known/security.txt`).
+5. **Низький bus factor і прогнозованість бюджету:** стандартний стек, мінімальні експлуатаційні витрати (**`$0/міс`** на Cloudflare Workers Static Assets або повністю локальний on-prem запуск на серверах ЦІС) — без валютних сюрпризів pay-as-you-go для Держказначейства.
+
+---
+
+## Реалізований технологічний стек (Фаза 0)
+
+| Шар | Технологія (фактичні версії з `package.json`) | Роль |
 |---|---|---|
-| **Фронтенд / SSR** | **Astro 5** (`output: 'server'`, TypeScript strict) | Нульовий JS-оверхед на контентних сторінках, миттєвий HTML, вбудований i18n та оптимізація зображень (`AVIF`/`WebP`). |
-| **Інтерактивні віджети** | **Svelte 5** (`@astrojs/svelte`, Runes) | Надлегкі ізольовані «острівці» лише для інтерактиву: пошук `Ctrl+K`, підбір спеціальностей, карта кампусу, панель доступності. |
-| **Стилізація** | **Tailwind CSS v4** + Design Tokens | Сучасна дизайн-система у фірмовій палітрі Політехніки (`#2e3192`), локальні шрифти (`@fontsource`). |
-| **Пошуковий рушій** | **Meilisearch** | Пошук по всьому порталу з виправленням одруківок і фасетами за `5–20 мс`. |
-| **Контент-бекенд (CMS)** | **CMS Adapter (`Drupal 11 JSON:API` / `Payload CMS 3`)** | Безболісна інтеграція з уже впровадженим в університеті Drupal 11 або повністю TypeScript-рішенням на PostgreSQL 17. |
-| **Інфраструктура** | **Docker Compose + Caddy / Nginx + Valkey + Cloudflare** | Відтворюваний запуск однією командою, авто-HTTPS, суворі заголовки безпеки, Strangler Fig деплой. |
+| **Фреймворк / Hybrid SSR** | **Astro `7.5.3`** (`output: 'server'`, TypeScript `strict`) | Zero-JS за замовчуванням, пререндеринг чисто статичних маршрутів (`/rankings`, `/en/rankings`), вбудований i18n (`UK` / `EN`) |
+| **Збирач** | **Vite `8.4.5`** (Rolldown) | Швидка детермінована збірка клієнтського та серверного бандлів |
+| **Інтерактивні острівці** | **Svelte `5.63.0`** (`@astrojs/svelte` `9.1.7`, Runes) | 10 ізольованих острівців лише для інтерактиву (пошук `Ctrl+K`, калькулятор НМТ, карта кампусу, панель доступності) |
+| **Стилізація** | **Tailwind CSS `4.3.5`** (`@tailwindcss/vite`) + локальні шрифти | Дизайн-система з `@fontsource` (`Inter Tight Variable`, `Cormorant Garamond`, `IBM Plex Mono`) без зовнішніх запитів |
+| **Edge-деплой** | **`@astrojs/cloudflare` `15.0.0`** + **`cf` `1.3.0`** | Cloudflare Workers + Static Assets (`cloudflare.config.ts`, `env.ASSETS`, `env.SESSION`, `public/_headers`) |
+| **On-prem fallback** | **`@astrojs/node` `11.2.2`** + Docker / Caddy | Повноцінний запуск у локальному контурі ЦІС або контейнері (`Dockerfile`, `docker-compose.yml`, `Caddyfile`) |
+| **CMS-контракт** | **`src/lib/cms/`** (`local` \| `drupal11` \| `payload`) | Типізований адаптер, що перемикається через `CMS_PROVIDER` (Фаза 1 підключає Drupal 11 JSON:API) |
+| **Пошук і GEO/AI** | **`src/lib/search/meili.ts`** (з fallback) + **`src/lib/seo/`** | `/api/search.json`, `/llms.txt`, `/llms-full.txt`, `/api/v1/rag-feed.json`, `Schema.org JSON-LD`, `/sitemap.xml` |
+| **Якість і тести** | **Playwright `1.66.1`** + **`@axe-core/playwright` `4.14.1`** | E2E-тести, перевірка доступності `WCAG 2.1 AA`, `scripts/audit-links.mjs`, GitHub Actions CI |
+
+> **Статус наповнення:** на поточному етапі (Фаза 0) у репозиторії реалізовано повний фронтенд-каркас на локальному типізованому датасеті (`17` інститутів, `125` кафедр, `66` об’єктів кампусу, калькулятор НМТ, `UK`/`EN` паритет, `10` Svelte-острівців). Підключення до бойового Drupal 11 заплановано на **Фазу 1**, локальний Docker-sidecar пошуку та ШІ — на **Фазу 2**, опціональна модернізація CMS (`PostgreSQL` + `Directus`) — на **Фазу 3**.
 
 ---
 
-## Запланована структура проєкту
+## Навігація по документації
+
+| Документ | Для кого / що всередині |
+|---|---|
+| **[`docs/PROPOSAL_CZI.md`](./docs/PROPOSAL_CZI.md)** | Короткий Executive Summary пілоту для керівництва ІОЦ «ЦІЗ» та кафедри |
+| **[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)** | 5-шарова архітектура, схема потоків даних, кешування, Failure Isolation, безпека та примітка щодо CSP |
+| **[`docs/ROADMAP.md`](./docs/ROADMAP.md)** | Єдиний поетапний план (`Фаза 0` → `Фаза 3`) з оцінками, ризиками та точками безпечної зупинки |
+| **[`docs/AI_INTEGRATION.md`](./docs/AI_INTEGRATION.md)** | Конвеєр «1 індексатор → 2 споживачі», уже готові RAG-ендпоінти, MCP-інструменти та `docker-compose` Фази 2 |
+| **[`docs/ADR/`](./docs/ADR/001-strangler-fig-over-drupal.md)** | 4 Architecture Decision Records: Strangler Fig · Astro 7 + Workers · Sidecar vs Lambda · Альтернативи стека |
+| **[`docs/DESIGN-SYSTEM.md`](./docs/DESIGN-SYSTEM.md)** | Кольорові токени, типографіка та принципи дизайн-системи |
+| **[`docs/DEPLOY-CLOUD-RUN.md`](./docs/DEPLOY-CLOUD-RUN.md)** | Довідковий runbook контейнерного деплою (`Dockerfile`, `PORT=8080`, `/api/health`) |
+
+Окремі рішення ADR:
+- [`001-strangler-fig-over-drupal.md`](./docs/ADR/001-strangler-fig-over-drupal.md)
+- [`002-astro7-svelte5-cloudflare-workers.md`](./docs/ADR/002-astro7-svelte5-cloudflare-workers.md)
+- [`003-sidecar-search-ai-vs-lambdas.md`](./docs/ADR/003-sidecar-search-ai-vs-lambdas.md)
+- [`004-stack-alternatives-evaluation.md`](./docs/ADR/004-stack-alternatives-evaluation.md)
+
+---
+
+## Фактична структура репозиторію
 
 ```text
 lpnu-next/
-├── docker-compose.yml              # Оркестрація контейнерів (Astro, Meilisearch, Valkey, CMS, Caddy)
-├── Caddyfile                       # TLS та базові заголовки безпеки
+├── .github/workflows/ci.yml      # GitHub Actions CI (check, Node + Workers builds, audit, Playwright)
+├── astro.config.mjs              # Перемикач адаптерів Cloudflare Workers / Node standalone
+├── cloudflare.config.ts          # Типізована конфігурація Workers (@cloudflare/config)
+├── Dockerfile                    # Багатоетапна збірка Node для on-prem / контейнерного запуску
+├── docker-compose.yml            # Локальний стек (astro, meilisearch, valkey, caddy)
+├── Caddyfile                     # Reverse-proxy та заголовки безпеки для on-prem
+├── .env.example                  # Документовані змінні середовища
+├── public/
+│   ├── _headers                  # Заголовки безпеки та immutable-кеш для статичних асетів Workers
+│   ├── .well-known/security.txt  # Контакт безпеки (RFC 9116)
+│   ├── images/                   # Автентичні фото кампусу та векторні емблеми (див. CREDITS.md)
+│   └── robots.txt
+├── scripts/
+│   ├── audit-links.mjs           # Аудит посилань, заголовків, SEO та security headers
+│   └── index-meili.ts            # Скрипт індексації пошукового корпусу в Meilisearch
 ├── src/
-│   ├── lib/
-│   │   ├── cms/
-│   │   │   ├── types.ts            # Суворі TS-інтерфейси (Institute, Program, News, Ranking, Event)
-│   │   │   ├── adapter.ts          # Універсальний контракт CMS
-│   │   │   ├── payload.ts          # Адаптер під Payload CMS / локальні дані для демо
-│   │   │   └── drupal11.ts         # Адаптер під Drupal 11 JSON:API
-│   │   ├── search/meili.ts         # Клієнт та індексатор Meilisearch
-│   │   └── seo/schema.ts           # Генератор Schema.org JSON-LD
+│   ├── middleware.ts             # Security headers, Edge Cache-Control та gzip для Node runtime
 │   ├── components/
-│   │   ├── layout/                 # EcosystemBar, Header, Footer, Breadcrumbs
-│   │   └── islands/                # Інтерактивні Svelte 5 острівці:
-│   │       ├── InstantSearch.svelte
-│   │       ├── ProgramFinder.svelte
-│   │       ├── MegaMenu.svelte
-│   │       ├── AccessibilityBar.svelte
-│   │       └── CampusMap.svelte
+│   │   ├── islands/              # 10 Svelte 5 острівців (AccessibilityPopover, CampusMap, CommandPalette,
+│   │   │                         # InstituteIndex, MegaMenu, NewsArchive, NmtCalculator, ProgramCatalog,
+│   │   │                         # RankingsTable, SearchPage)
+│   │   ├── layout/               # BaseLayout-елементи: Header, Footer, Breadcrumbs
+│   │   ├── sections/             # Статичні секції сторінок
+│   │   └── templates/            # Повні шаблони подань (UK/EN)
+│   ├── data/                     # Типізовані локальні дані для Фази 0 (інститути, кафедри, НМТ, кампус)
+│   ├── lib/
+│   │   ├── cms/                  # adapter.ts, types.ts, local.ts, drupal11.ts, payload.ts, env.ts
+│   │   ├── search/               # corpus.ts, fallback.ts, meili.ts, types.ts
+│   │   └── seo/                  # schema.ts (JSON-LD), geo.ts (llms.txt + RAG feed)
 │   └── pages/
-│       ├── index.astro             # Головна сторінка (UK)
-│       ├── en/index.astro          # Англомовна головна (EN)
-│       ├── vstupnyku.astro         # Хаб вступника
-│       ├── institutes/[slug].astro # Уніфікований шаблон 17 інститутів
-│       ├── rankings.astro          # HTML-таблиці рейтингів із датами оновлення
-│       ├── search.astro            # Фасетний пошук
-│       ├── 404.astro               # Інформативна сторінка 404 із пошуком
-│       ├── llms.txt.ts             # Динамічний індекс для AI-агентів
-│       └── api/v1/rag-feed.json.ts # Чистий структурований фід для RAG-пайплайнів
-└── README.md
+│       ├── index.astro, en/      # Двомовні головні та внутрішні сторінки
+│       ├── [slug].astro          # Хаби та інститути (/ikni–/miok, /admissions, /students, /about...)
+│       ├── rankings/             # Пререндерені статичні маршрути (prerender = true)
+│       ├── llms.txt.ts           # Компактний індекс для ШІ-асистентів
+│       ├── llms-full.txt.ts      # Повний Markdown-контекст для RAG
+│       ├── sitemap.xml.ts        # Динамічна карта сайту
+│       └── api/                  # health.ts, search.json.ts, v1/rag-feed.json.ts
+└── tests/e2e/                    # Playwright + @axe-core/playwright (a11y, mobile, interactions, api-geo)
 ```
 
 ---
 
-## Очікувані цільові метрики
+## Швидкий старт
 
-| Метрика / Характеристика | Поточний стан (орієнтир) | Ціль `lpnu-next` |
-|---|---|---|
-| **Внутрішній пошук** | `2.4 – 6.2 с` (послідовні запити до `12 с`) | **`5 – 20 мс`** (Meilisearch) |
-| **Кешований TTFB (Edge HIT)** | `~2 – 3 с` | **`20 – 60 мс`** |
-| **Некешований TTFB (SSR)** | До `~11 с` | **`50 – 150 мс`** |
-| **Lighthouse Mobile Performance** | Неоптимізований растр (`0` WebP/AVIF, `0` lazy) | **`98 – 100 / 100`** (`AVIF`/`WebP`, `CLS = 0`) |
-| **Доступність** | Відсутня панель контрастності, дрібні мобільні зони | **Повна відповідність `WCAG 2.1 AA`** |
-| **SEO та GEO** | Неповні метатеги, `0` JSON-LD, недоступний `/llms.txt` | **Автоматичний `Schema.org` + `/llms.txt` + RAG API** |
+**Вимоги:** Node.js **`>=22.23.4`** (зафіксовано в `.nvmrc`: **`22.24.0`**).
 
----
+```bash
+# 1. Встановлення залежностей
+npm ci
 
-## Дорожня карта (Roadmap)
+# 2. Локальний сервер розробки
+npm run dev
 
-Детальна матриця **100% збереження функціоналу** поточного порталу та покрокова розбивка по файлах і критеріях готовності описані в окремому документі: **[Детальний 6-етапний план розвитку та матриця функціоналу (`docs/ROADMAP.md`)](./docs/ROADMAP.md)**.
+# 3. Перевірка типів і продакшн-збірка (Node standalone)
+npm run check
+npm run build
+npm run start
 
-- [x] **Етап 0:** Повний аудит UI/UX, навігації, доступності, SEO, GEO та архітектури порталу; формування концепції та ініціалізація репозиторію.
-- [x] **Етап 1:** Фундамент, дизайн-система (`Tailwind v4`) та безбар'єрний Layout (`Astro 5` + `Svelte 5`).
-- [ ] **Етап 2:** Типізована контент-модель, CMS Adapter (`Local` / `Drupal 11 JSON:API` / `Payload CMS 3`) та реальні дані НУЛП.
-- [ ] **Етап 3:** Флагманські сторінки (`/`, `/en`, `/vstupnyku`, 17 маршрутів інститутів, `/rankings`, `/studentu` із картою кампусу, `/404`).
-- [ ] **Етап 4:** Миттєвий пошук `Meilisearch` (`5–20 мс`), `Schema.org JSON-LD`, `/llms.txt` та `/api/v1/rag-feed.json`.
-- [ ] **Етап 5:** Автотести `Playwright` + `axe-core`, оптимізація `Lighthouse ≥ 95/100` і пітч-стенд.
-- [ ] **Етап 6:** Інтеграція з бойовою CMS, карта 301-редиректів і поетапний Strangler Fig реліз через Cloudflare.
+# 4. E2E-тести та аудит посилань (на запущеному Node-сервері)
+npm run audit:links
+npm run test:e2e
+```
+
+### Збірка та деплой на Cloudflare Workers
+
+```bash
+# Linux / macOS
+DEPLOY_TARGET=cloudflare npm run build
+npm run deploy:cf   # виконує cf deploy
+
+# Windows PowerShell
+$env:DEPLOY_TARGET='cloudflare'
+npm run build
+npm run deploy:cf
+```
+
+### On-prem запуск через Docker Compose (сервери ЦІС)
+
+```bash
+docker compose up --build -d
+```
+
+Усі змінні оточення (`CMS_PROVIDER`, `DRUPAL_BASE_URL`, `MEILI_HOST` тощо) описані в [`.env.example`](./.env.example).
