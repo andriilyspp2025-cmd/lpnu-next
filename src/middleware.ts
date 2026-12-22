@@ -22,24 +22,31 @@ function applySecurityHeaders(headers: Headers): void {
   headers.set('Content-Security-Policy', CSP);
 }
 
+function applyEdgeCacheHeader(
+  headers: Headers,
+  pathname: string,
+  method: string,
+  status: number,
+  contentType: string
+): void {
+  if (method !== 'GET' || status !== 200 || headers.has('cache-control')) return;
+  if (!/^text\/html\b/i.test(contentType)) return;
+  if (pathname === '/search' || pathname === '/en/search') {
+    headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+    return;
+  }
+  headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
+}
+
 interface ProcessLike {
   env?: Record<string, string | undefined>;
 }
 
-interface CloudflareLocalsLike {
-  runtime?: {
-    cf?: unknown;
-    env?: unknown;
-  };
-}
-
-function isCloudflareRuntime(locals: unknown): boolean {
-  const runtime = (locals as CloudflareLocalsLike | undefined)?.runtime;
-  if (runtime && ('cf' in runtime || 'env' in runtime)) return true;
+function isCloudflareRuntime(): boolean {
   if (typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers') return true;
   if ('WebSocketPair' in globalThis) return true;
   const env = (globalThis as { process?: ProcessLike }).process?.env;
-  if (env?.CF_PAGES || env?.DEPLOY_TARGET === 'cloudflare') return true;
+  if (env?.CF_PAGES || env?.WORKERS_CI || env?.DEPLOY_TARGET === 'cloudflare') return true;
   return false;
 }
 
@@ -48,7 +55,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const acceptEncoding = context.request.headers.get('accept-encoding') ?? '';
   const contentType = response.headers.get('content-type') ?? '';
   const canGzip =
-    !isCloudflareRuntime(context.locals) &&
+    !isCloudflareRuntime() &&
     typeof CompressionStream !== 'undefined' &&
     context.request.method === 'GET' &&
     response.status === 200 &&
@@ -60,6 +67,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (canGzip && response.body) {
     const headers = new Headers(response.headers);
     applySecurityHeaders(headers);
+    applyEdgeCacheHeader(headers, context.url.pathname, context.request.method, response.status, contentType);
     headers.delete('content-length');
     headers.set('Content-Encoding', 'gzip');
     headers.append('Vary', 'Accept-Encoding');
@@ -69,6 +77,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const headers = new Headers(response.headers);
   applySecurityHeaders(headers);
+  applyEdgeCacheHeader(headers, context.url.pathname, context.request.method, response.status, contentType);
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
