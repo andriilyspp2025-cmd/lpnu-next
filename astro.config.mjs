@@ -5,7 +5,9 @@ import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 
 const isCloudflare =
-  process.env.DEPLOY_TARGET === 'cloudflare' || Boolean(process.env.CF_PAGES);
+  process.env.DEPLOY_TARGET === 'cloudflare' ||
+  Boolean(process.env.CF_PAGES) ||
+  Boolean(process.env.WORKERS_CI);
 
 export default defineConfig({
   site: 'https://lpnu.ua',
