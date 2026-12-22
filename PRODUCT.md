@@ -23,7 +23,7 @@ Institutional academic and engineering portal grounded in authentic university i
 
 ## Operating Context
 
-- **Framework & Stack:** `Astro 5` SSR (`@astrojs/node`), `Svelte 5` Runes interactive islands, `Tailwind CSS v4`, self-hosted fonts only (`Inter Tight`, `Cormorant Garamond`, `IBM Plex Mono`).
+- **Framework & Stack:** `Astro 7.5.3` Hybrid SSR (`Vite 8` / Rolldown, `@astrojs/cloudflare` v15 Workers Static Assets + `@astrojs/node` v11 fallback), `Svelte 5.63` Runes interactive islands, `Tailwind CSS v4.3.5`, self-hosted fonts only (`Inter Tight`, `Cormorant Garamond`, `IBM Plex Mono`).
 - **Subdomain Ecosystem:** `directory.lpnu.ua`, `vstup.lpnu.ua`, `student.lpnu.ua`, `library.lpnu.ua`, `ena.lpnu.ua`, `tsus.lpnu.ua`.
 - **Viewports:** Desktop `1440px`, Laptop `1280px`, Mobile `375px` (`0px` horizontal overflow).
 

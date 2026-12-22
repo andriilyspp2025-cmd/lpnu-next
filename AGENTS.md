@@ -7,7 +7,7 @@ Mandatory rules for all AI agents and engineers working in `d:\project\lpnu-next
 ## 0. Language Policy (Top-Level Mandatory Rule)
 
 1. **Chat Communication (Ukrainian ONLY):** Always communicate with the user in Ukrainian (status updates, questions, summaries, explanations).
-2. **Repository & Engineering Artifacts (English ONLY):** Write all docs, code comments, JSDoc, Git commit messages, technical plans, and internal notes strictly in concise English.
+2. **Repository & Engineering Artifacts:** Write code comments, JSDoc, Git commit messages, `AGENTS.md`, and `PRODUCT.md` in concise English. Stakeholder-facing docs (`README.md`, `docs/PROPOSAL_CZI.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/AI_INTEGRATION.md`, `docs/ADR/`) are written in Ukrainian with English technical terms.
 3. **Website Content & Proper Nouns (Verbatim Original):** Never translate official Ukrainian UI labels or university entities. Keep verbatim in quotes:
    - `Національний університет «Львівська політехніка»`
    - Top nav & roles: `"Політехніка"`, `"Інститути"`, `"Освіта"`, `"Наука"`, `"Проєкти"`, `"Вступнику"`, `"Студенту"`, `"Працівнику"`, `"Випускнику"`
@@ -35,9 +35,9 @@ Full command reference: `docs/CONTEXT-PROTOCOL.md`.
 
 ## 3. Tech Stack & Coding Standards
 
-- **Astro 5** (`output: 'server'`, `@astrojs/node`, TS `strict: true`): All static/content layouts and pages in `.astro` (Zero-JS default).
-- **Svelte 5** (`@astrojs/svelte`): Interactive islands ONLY (`InstantSearch`, `ProgramFinder`, `NmtCalculator`, `MegaMenu`, `AccessibilityBar`, `CampusMap`). Use **Svelte 5 Runes ONLY** (`$state`, `$derived`, `$effect`, `$props`); forbid `export let` and `$:`.
-- **Tailwind CSS v4 + Design Tokens:** Define palette (`#2e3192`, `#0076A8`) and a11y states (`[data-contrast="high"]`, `[data-font-scale="125|150"]`) in `src/styles/tokens.css`. Bundle local fonts ONLY (`@fontsource-variable/unbounded`, `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-serif`, `@fontsource/ibm-plex-mono`); forbid external Google Fonts. Follow `docs/DESIGN-SYSTEM.md` (Neo-Academic Architectural Precision—zero generic AI-slop UI).
+- **Astro 7.5.3** (`output: 'server'`, Vite 8 / Rolldown, `@astrojs/cloudflare` v15 for Workers Static Assets via `cloudflare.config.ts` + `cf` CLI, `@astrojs/node` v11 for Docker/on-prem fallback, TS `strict: true`): Static/content layouts and pages in `.astro` (Zero-JS default), hybrid `prerender = true` on purely static routes (`/rankings`, `/en/rankings`).
+- **Svelte 5.63** (`@astrojs/svelte` v9): Interactive islands ONLY (10 islands: `AccessibilityPopover`, `CampusMap`, `CommandPalette`, `InstituteIndex`, `MegaMenu`, `NewsArchive`, `NmtCalculator`, `ProgramCatalog`, `RankingsTable`, `SearchPage`). Use **Svelte 5 Runes ONLY** (`$state`, `$derived`, `$effect`, `$props`); forbid `export let` and `$:`.
+- **Tailwind CSS v4.3.5 + Design Tokens:** Define palette and a11y states in `src/styles/tokens.css`. Bundle local fonts ONLY (`@fontsource-variable/inter-tight`, `@fontsource/cormorant-garamond`, `@fontsource/ibm-plex-mono`); forbid external Google Fonts. Follow `docs/DESIGN-SYSTEM.md` (Neo-Academic Architectural Precision—zero generic AI-slop UI).
 - **CMS Adapter (`src/lib/cms/`):** Forbid hardcoded content arrays in components. Fetch all data via typed `CmsProvider` (`adapter.ts`, `local.ts`, `drupal11.ts`, `payload.ts`), switched via `CMS_PROVIDER`.
 - **Search (`Meilisearch`):** Route all search/filtering via `src/lib/search/meili.ts` (`< 20 ms`, UK/EN typo-tolerant, faceted).
 
