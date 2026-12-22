@@ -26,20 +26,11 @@ interface ProcessLike {
   env?: Record<string, string | undefined>;
 }
 
-interface CloudflareLocalsLike {
-  runtime?: {
-    cf?: unknown;
-    env?: unknown;
-  };
-}
-
-function isCloudflareRuntime(locals: unknown): boolean {
-  const runtime = (locals as CloudflareLocalsLike | undefined)?.runtime;
-  if (runtime && ('cf' in runtime || 'env' in runtime)) return true;
+function isCloudflareRuntime(): boolean {
   if (typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers') return true;
   if ('WebSocketPair' in globalThis) return true;
   const env = (globalThis as { process?: ProcessLike }).process?.env;
-  if (env?.CF_PAGES || env?.DEPLOY_TARGET === 'cloudflare') return true;
+  if (env?.CF_PAGES || env?.WORKERS_CI || env?.DEPLOY_TARGET === 'cloudflare') return true;
   return false;
 }
 
@@ -48,7 +39,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const acceptEncoding = context.request.headers.get('accept-encoding') ?? '';
   const contentType = response.headers.get('content-type') ?? '';
   const canGzip =
-    !isCloudflareRuntime(context.locals) &&
+    !isCloudflareRuntime() &&
     typeof CompressionStream !== 'undefined' &&
     context.request.method === 'GET' &&
     response.status === 200 &&
