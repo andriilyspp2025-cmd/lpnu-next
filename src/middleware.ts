@@ -14,12 +14,15 @@ const CSP = [
 
 const COMPRESSIBLE_RE = /^(?:text\/|application\/(?:json|xml|javascript|ld\+json)|image\/svg\+xml)/i;
 
-function applySecurityHeaders(headers: Headers): void {
+function applySecurityHeaders(headers: Headers, hostname: string): void {
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('X-Frame-Options', 'SAMEORIGIN');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   headers.set('Content-Security-Policy', CSP);
+  if (hostname.endsWith('.workers.dev')) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
 }
 
 function applyEdgeCacheHeader(
@@ -29,7 +32,7 @@ function applyEdgeCacheHeader(
   status: number,
   contentType: string
 ): void {
-  if (method !== 'GET' || status !== 200 || headers.has('cache-control')) return;
+  if ((method !== 'GET' && method !== 'HEAD') || status !== 200 || headers.has('cache-control')) return;
   if (!/^text\/html\b/i.test(contentType)) return;
   if (pathname === '/search' || pathname === '/en/search') {
     headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
@@ -66,7 +69,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   if (canGzip && response.body) {
     const headers = new Headers(response.headers);
-    applySecurityHeaders(headers);
+    applySecurityHeaders(headers, context.url.hostname);
     applyEdgeCacheHeader(headers, context.url.pathname, context.request.method, response.status, contentType);
     headers.delete('content-length');
     headers.set('Content-Encoding', 'gzip');
@@ -76,7 +79,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const headers = new Headers(response.headers);
-  applySecurityHeaders(headers);
+  applySecurityHeaders(headers, context.url.hostname);
   applyEdgeCacheHeader(headers, context.url.pathname, context.request.method, response.status, contentType);
   return new Response(response.body, {
     status: response.status,
