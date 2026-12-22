@@ -20,7 +20,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: '.nvmrc'
           cache: npm
 
       - name: Install dependencies
@@ -48,6 +48,11 @@ jobs:
 
       - name: Run Playwright E2E and axe-core tests
         run: npm run test:e2e
+
+      - name: Verify Cloudflare Workers build
+        env:
+          DEPLOY_TARGET: cloudflare
+        run: npm run build
 
       - name: Upload Playwright report on failure
         if: failure()
